@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لیگ فیفا PS5 — مدیریت لیگ، حذفی و ترکیبی</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a33;
+      --panel-2: #182342;
+      --text: #eef2ff;
+      --muted: #9aa7cc;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(255,255,255,0.1);
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Tahoma, "Vazirmatn", system-ui, sans-serif;
+      background: radial-gradient(circle at top right, #1b2a52, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, 0.85);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
+    .badge { background: rgba(56,189,248,0.15); color: var(--accent); border: 1px solid rgba(56,189,248,0.35); padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; }
+    nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    button {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: rgba(255,255,255,0.28); }
+    button.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border: none; font-weight: 700; }
+    button.success { background: linear-gradient(135deg, #16a34a, #15803d); border: none; font-weight: 700; }
+    button.warn { background: rgba(245,158,11,0.18); color: #fcd34d; border-color: rgba(245,158,11,0.4); }
+    button.danger { background: rgba(239,68,68,0.18); color: #fca5a5; border-color: rgba(239,68,68,0.4); }
+    button.active { background: var(--accent); color: #061021; font-weight: 700; border-color: transparent; }
+
+    main { max-width: 1180px; margin: 22px auto; padding: 0 16px 60px; }
+    section { display: none; }
+    section.active { display: block; }
+
+    .card {
+      background: rgba(18, 26, 51, 0.9);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    h2, h3 { margin: 0 0 12px; font-size: 1.08rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .players-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+
+    label { display: block; font-size: 0.86rem; color: var(--muted); margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      background: #0c1328;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+    .stepper { display: inline-flex; align-items: center; gap: 8px; }
+    .stepper span { min-width: 34px; text-align: center; font-weight: 700; font-size: 1.05rem; }
+
+    .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mode-pill {
+      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: #0c1328; cursor: pointer; font-weight: 600;
+    }
+    .mode-pill.selected { border-color: var(--accent); background: rgba(56,189,248,0.16); color: var(--accent); }
+
+    .team-inputs { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+    .team-row { display: flex; gap: 6px; align-items: center; }
+    .team-num { font-size: 0.78rem; color: var(--muted); width: 22px; text-align: center; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--border); text-align: center; }
+    th { color: var(--muted); font-weight: 700; background: rgba(255,255,255,0.03); }
+    td.name-col { text-align: right; font-weight: 600; }
+
+    .match-card {
+      background: #0c1328;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+    .side { display: flex; flex-direction: column; gap: 2px; }
+    .side.right { text-align: right; }
+    .side.left { text-align: left; }
+    .player-tag { font-size: 0.76rem; color: var(--accent); }
+    .score-box { display: flex; align-items: center; gap: 6px; justify-content: center; }
+    .score-box input { width: 52px; text-align: center; padding: 6px; font-weight: 700; }
+    .pen-note { font-size: 0.74rem; color: var(--warn); text-align: center; margin-top: 4px; }
+
+    .bracket { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 10px; }
+    .round { min-width: 250px; flex: 1; }
+    .round-title { text-align: center; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .stat-box { background: #0c1328; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .stat-val { font-size: 1.35rem; font-weight: 700; color: var(--accent-2); margin-top: 4px; }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    @media (max-width: 640px) {
+      .match-card { grid-template-columns: 1fr; text-align: center; }
+      .side.right, .side.left { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>⚽ لیگ فیفا PS5</span>
+      <span class="badge" id="modeBadge">حالت: ترکیبی</span>
+    </div>
+    <nav>
+      <button class="active" data-tab="setup">تنظیمات</button>
+      <button data-tab="league">جدول لیگ</button>
+      <button data-tab="fixtures">بازی‌ها</button>
+      <button data-tab="bracket">حذفی</button>
+      <button data-tab="stats">آمار</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SETUP -->
+    <section id="tab-setup" class="active">
+      <div class="card">
+        <h2>تنظیمات تورنمنت</h2>
+        <div class="grid-2">
+          <div>
+            <label>تعداد نفرات (۲ تا ۱۲ نفر)</label>
+            <div class="stepper">
+              <button type="button" id="decPlayers">-</button>
+              <span id="playerCountLabel">4</span>
+              <button type="button" id="incPlayers">+</button>
+            </div>
+          </div>
+          <div>
+            <label>تعداد تیم برای هر نفر (پیشنهادی هوشمند + قابل تغییر)</label>
+            <div class="stepper">
+              <button type="button" id="decTeams">-</button>
+              <span id="teamsPerPlayerLabel">3</span>
+              <button type="button" id="incTeams">+</button>
+              <button type="button" class="warn" id="applySuggestedBtn">اعمال پیشنهاد</button>
+            </div>
+            <div class="muted" id="suggestionHint"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 14px;">
+          <label>نوع تورنمنت</label>
+          <div class="mode-pills" id="modePills">
+            <div class="mode-pill" data-mode="league">فقط لیگ</div>
+            <div class="mode-pill" data-mode="knockout">فقط حذفی</div>
+            <div class="mode-pill selected" data-mode="hybrid">ترکیبی (لیگ + حذفی)</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 14px;">
+          <div>
+            <label>در حالت ترکیبی، چند تیم برتر به حذفی بروند؟</label>
+            <select id="qualifiersSelect">
+              <option value="2">۲ تیم برتر</option>
+              <option value="4" selected>۴ تیم برتر</option>
+              <option value="8">۸ تیم برتر</option>
+            </select>
+          </div>
+          <div>
+            <label>نوع بازی لیگ</label>
+            <select id="leagueTypeSelect">
+              <option value="single" selected>رفت (تک‌دور)</option>
+              <option value="double">رفت و برگشت</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="toolbar">
+          <h3 style="margin:0">اسامی بازیکنان و تیم‌ها</h3>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" id="fillSampleTeamsBtn">پر کردن تیم‌های پیشنهادی</button>
+            <button type="button" class="primary" id="generateBtn">ساخت برنامه و قرعه‌کشی</button>
+          </div>
+        </div>
+        <div class="players-grid" id="playersContainer"></div>
+      </div>
+
+      <div class="card">
+        <h3>پشتیبان‌گیری و ریست</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" id="exportJsonBtn">دانلود بکاپ JSON</button>
+          <button type="button" id="importJsonBtn">وارد کردن JSON</button>
+          <input type="file" id="importFileInput" accept=".json" style="display:none" />
+          <button type="button" class="danger" id="resetAllBtn">پاک کردن همه اطلاعات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEAGUE -->
+    <section id="tab-league">
+      <div class="card">
+        <div class="toolbar">
+          <h2 style="margin:0">جدول رده‌بندی بازیکنان</h2>
+          <button type="button" class="success" id="promoteToKnockoutBtn">ارسال نفرات برتر به مرحله حذفی</button>
+        </div>
+        <div style="overflow-x:auto">
+          <table id="playerStandingsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>بازیکن</th>
+                <th>بازی</th>
+                <th>برد</th>
+                <th>مساوی</th>
+                <th>باخت</th>
+                <th>گل زده</th>
+                <th>گل خورده</th>
+                <th>تفاضل</th>
+                <th>امتیاز</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>جدول عملکرد تیم‌ها</h2>
+        <div style="overflow-x:auto">
+          <table id="teamStandingsTable">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>تیم</th>
+                <th>مالک</th>
+                <th>بازی</th>
+                <th>برد</th>
+                <th>مساوی</th>
+                <th>باخت</th>
+                <th>تفاضل</th>
+                <th>امتیاز</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIXTURES -->
+    <section id="tab-fixtures">
+      <div class="card">
+        <div class="toolbar">
+          <h2 style="margin:0">برنامه و نتایج بازی‌های لیگ</h2>
+          <div style="display:flex; gap:8px;">
+            <select id="filterPlayerSelect" style="width:auto">
+              <option value="all">همه بازیکنان</option>
+            </select>
+            <button type="button" class="warn" id="reshuffleBtn">قرعه‌کشی مجدد</button>
+          </div>
+        </div>
+        <div id="fixturesContainer"></div>
+      </div>
+    </section>
+
+    <!-- BRACKET -->
+    <section id="tab-bracket">
+      <div class="card">
+        <div class="toolbar">
+          <h2 style="margin:0">نمودار حذفی (Knockout Bracket)</h2>
+          <button type="button" class="primary" id="buildDirectKnockoutBtn">ساخت حذفی مستقیم از بازیکنان</button>
+        </div>
+        <div class="muted" style="margin-bottom:12px">در صورت مساوی شدن در حذفی، برنده پنالتی را در کادر پنالتی وارد کنید تا به مرحله بعد صعود کند.</div>
+        <div class="bracket" id="bracketContainer"></div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="tab-stats">
+      <div class="card">
+        <h2>آمار و ترین‌های تورنمنت</h2>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = 'fifa_ps5_league_v2';
+    const SAMPLE_TEAMS = [
+      'رئال مادرید', 'منچستر سیتی', 'بایرن مونیخ', 'لیورپول',
+      'اینتر', 'آرسنال', 'بارسلونا', 'پاری سن ژرمن',
+      'ناپولی', 'یوونتوس', 'دورتموند', 'آث میلان',
+      'اتلتیکو مادرید', 'چلسی', 'تاتنهام', 'لورکوزن'
+    ];
+    const DEFAULT_NAMES = ['عرشیا', 'پسر عمه', 'پسر خاله', 'برادر', 'دوست ۱', 'دوست ۲', 'دوست ۳', 'دوست ۴'];
+
+    function suggestedTeamsPerPlayer(playerCount) {
+      if (playerCount <= 2) return 4;
+      if (playerCount <= 4) return 3;
+      if (playerCount <= 6) return 2;
+      if (playerCount <= 8) return 2;
+      return 1;
+    }
+
+    function createDefaultState() {
+      const playerCount = 4;
+      const tpp = suggestedTeamsPerPlayer(playerCount);
+      return {
+        mode: 'hybrid',
+        leagueType: 'single',
+        qualifiers: 4,
+        playerCount,
+        teamsPerPlayer: tpp,
+        manualTeamsOverride: false,
+        players: Array.from({ length: playerCount }, (_, i) => ({
+          id: 'p_' + i,
+          name: DEFAULT_NAMES[i] || `بازیکن ${i + 1}`,
+          teams: Array.from({ length: tpp }, (_, t) => SAMPLE_TEAMS[(i * tpp + t) % SAMPLE_TEAMS.length])
+        })),
+        leagueMatches: [],
+        knockoutRounds: []
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        return { ...createDefaultState(), ...JSON.parse(raw) };
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function syncPlayersArray() {
+      const tpp = state.teamsPerPlayer;
+      const next = [];
+      for (let i = 0; i < state.playerCount; i++) {
+        const existing = state.players[i];
+        const name = existing ? existing.name : (DEFAULT_NAMES[i] || `بازیکن ${i + 1}`);
+        const teams = [];
+        for (let t = 0; t < tpp; t++) {
+          teams.push(existing?.teams?.[t] || SAMPLE_TEAMS[(i * tpp + t) % SAMPLE_TEAMS.length]);
+        }
+        next.push({ id: existing?.id || 'p_' + i, name, teams });
+      }
+      state.players = next;
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function generateLeagueMatches() {
+      const entries = [];
+      state.players.forEach(p => {
+        p.teams.forEach((teamName, idx) => {
+          entries.push({
+            key: `${p.id}__${idx}`,
+            playerId: p.id,
+            playerName: p.name,
+            teamName: (teamName || '').trim() || `تیم ${idx + 1}`
+          });
+        });
+      });
+
+      const pairs = [];
+      for (let i = 0; i < entries.length; i++) {
+        for (let j = i + 1; j < entries.length; j++) {
+          if (entries[i].playerId === entries[j].playerId) continue; // جلوگیری از بازی دو تیم یک نفر با هم
+          pairs.push([entries[i], entries[j]]);
+          if (state.leagueType === 'double') {
+            pairs.push([entries[j], entries[i]]);
+          }
+        }
+      }
+
+      // چیدمان متعادل با حداقل تکرار پیاپی بازیکن
+      let pool = shuffle(pairs);
+      const ordered = [];
+      let lastPlayers = new Set();
+
+      while (pool.length) {
+        let idx = pool.findIndex(([a, b]) => !lastPlayers.has(a.playerId) && !lastPlayers.has(b.playerId));
+        if (idx === -1) idx = 0;
+        const [home, away] = pool.splice(idx, 1)[0];
+        ordered.push({
+          id: 'm_' + ordered.length + '_' + Math.random().toString(36).slice(2, 6),
+          homePlayerId: home.playerId,
+          homePlayerName: home.playerName,
+          homeTeam: home.teamName,
+          awayPlayerId: away.playerId,
+          awayPlayerName: away.playerName,
+          awayTeam: away.teamName,
+          homeGoals: '',
+          awayGoals: ''
+        });
+        lastPlayers = new Set([home.playerId, away.playerId]);
+      }
+
+      state.leagueMatches = ordered;
+    }
+
+    function computeStandings() {
+      const playerMap = new Map();
+      const teamMap = new Map();
+
+      state.players.forEach(p => {
+        playerMap.set(p.id, { id: p.id, name: p.name, mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 });
+        p.teams.forEach((t, idx) => {
+          const teamName = (t || '').trim() || `تیم ${idx + 1}`;
+          const key = `${p.id}__${teamName}`;
+          teamMap.set(key, { key, teamName, owner: p.name, mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, gd: 0, pts: 0 });
+        });
+      });
+
+      state.leagueMatches.forEach(m => {
+        if (m.homeGoals === '' || m.awayGoals === '') return;
+        const hg = Number(m.homeGoals), ag = Number(m.awayGoals);
+        if (Number.isNaN(hg) || Number.isNaN(ag)) return;
+
+        const hp = playerMap.get(m.homePlayerId);
+        const ap = playerMap.get(m.awayPlayerId);
+        if (hp && ap) {
+          hp.mp++; ap.mp++;
+          hp.gf += hg; hp.ga += ag;
+          ap.gf += ag; ap.ga += hg;
+          if (hg > ag) { hp.w++; hp.pts += 3; ap.l++; }
+          else if (ag > hg) { ap.w++; ap.pts += 3; hp.l++; }
+          else { hp.d++; ap.d++; hp.pts += 1; ap.pts += 1; }
+        }
+
+        const ht = teamMap.get(`${m.homePlayerId}__${m.homeTeam}`);
+        const at = teamMap.get(`${m.awayPlayerId}__${m.awayTeam}`);
+        if (ht && at) {
+          ht.mp++; at.mp++;
+          ht.gf += hg; ht.ga += ag;
+          at.gf += ag; at.ga += hg;
+          if (hg > ag) { ht.w++; ht.pts += 3; at.l++; }
+          else if (ag > hg) { at.w++; at.pts += 3; ht.l++; }
+          else { ht.d++; at.d++; ht.pts += 1; at.pts += 1; }
+        }
+      });
+
+      const sortFn = (a, b) => (b.pts - a.pts) || ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf) || a.name.localeCompare(b.name, 'fa');
+      const players = Array.from(playerMap.values()).map(x => ({ ...x, gd: x.gf - x.ga })).sort(sortFn);
+      const teams = Array.from(teamMap.values()).map(x => ({ ...x, gd: x.gf - x.ga })).sort((a, b) => (b.pts - a.pts) || (b.gd - a.gd) || (b.gf - a.gf));
+      return { players, teams };
+    }
+
+    function buildKnockoutFromEntrants(entrants) {
+      const list = shuffle(entrants);
+      let size = 2;
+      while (size < list.length) size *= 2;
+      while (list.length < size) list.push({ label: 'استراحت (BYE)', sub: '', isBye: true });
+
+      const rounds = [];
+      const firstMatches = [];
+      for (let i = 0; i < size; i += 2) {
+        const a = list[i], b = list[i + 1];
+        const autoWinner = a.isBye ? b : (b.isBye ? a : null);
+        firstMatches.push({
+          id: `r0_m${i / 2}`,
+          a, b,
+          hg: '', ag: '',
+          penA: '', penB: '',
+          winner: autoWinner && !autoWinner.isBye ? autoWinner : null
+        });
+      }
+      rounds.push({ name: roundName(size), matches: firstMatches });
+
+      let curSize = size / 2;
+      let rIdx = 1;
+      while (curSize >= 1) {
+        const matches = [];
+        for (let i = 0; i < curSize; i++) {
+          matches.push({ id: `r${rIdx}_m${i}`, a: null, b: null, hg: '', ag: '', penA: '', penB: '', winner: null });
+        }
+        rounds.push({ name: roundName(curSize * 2), matches });
+        curSize = Math.floor(curSize / 2);
+        rIdx++;
+      }
+
+      state.knockoutRounds = rounds;
+      propagateKnockout();
+    }
+
+    function roundName(count) {
+      if (count === 2) return 'فینال';
+      if (count === 4) return 'نیمه‌نهایی';
+      if (count === 8) return 'یک‌چهارم نهایی';
+      if (count === 16) return 'یک‌هشتم نهایی';
+      return `مرحله ${count} تیمی`;
+    }
+
+    function propagateKnockout() {
+      for (let r = 0; r < state.knockoutRounds.length - 1; r++) {
+        const curr = state.knockoutRounds[r];
+        const next = state.knockoutRounds[r + 1];
+        curr.matches.forEach((m, idx) => {
+          const targetMatch = next.matches[Math.floor(idx / 2)];
+          if (!targetMatch) return;
+          if (idx % 2 === 0) targetMatch.a = m.winner || null;
+          else targetMatch.b = m.winner || null;
+        });
+      }
+    }
+
+    function renderAll() {
+      const sug = suggestedTeamsPerPlayer(state.playerCount);
+      document.getElementById('playerCountLabel').textContent = state.playerCount;
+      document.getElementById('teamsPerPlayerLabel').textContent = state.teamsPerPlayer;
+      document.getElementById('suggestionHint').textContent =
+        `پیشنهاد معقول برای ${state.playerCount} نفر: ${sug} تیم برای هر نفر (مجموع ${state.playerCount * state.teamsPerPlayer} تیم)`;
+
+      const modeNames = { league: 'فقط لیگ', knockout: 'فقط حذفی', hybrid: 'ترکیبی (لیگ + حذفی)' };
+      document.getElementById('modeBadge').textContent = 'حالت: ' + modeNames[state.mode];
+      document.querySelectorAll('.mode-pill').forEach(el => {
+        el.classList.toggle('selected', el.dataset.mode === state.mode);
+      });
+      document.getElementById('qualifiersSelect').value = String(state.qualifiers);
+      document.getElementById('leagueTypeSelect').value = state.leagueType;
+
+      // Players setup
+      const container = document.getElementById('playersContainer');
+      container.innerHTML = '';
+      state.players.forEach((p, pIdx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.margin = '0';
+        card.innerHTML = `
+          <label>نام بازیکن ${pIdx + 1}</label>
+          <input type="text" value="${escapeAttr(p.name)}" data-pidx="${pIdx}" class="player-name-input" />
+          <div class="team-inputs">
+            ${p.teams.map((t, tIdx) => `
+              <div class="team-row">
+                <span class="team-num">${tIdx + 1}</span>
+                <input type="text" value="${escapeAttr(t)}" data-pidx="${pIdx}" data-tidx="${tIdx}" class="team-name-input" placeholder="نام تیم" />
+              </div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // Standings
+      const { players, teams } = computeStandings();
+      document.querySelector('#playerStandingsTable tbody').innerHTML = players.map((p, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="name-col">${escapeHtml(p.name)}</td>
+          <td>${p.mp}</td><td>${p.w}</td><td>${p.d}</td><td>${p.l}</td>
+          <td>${p.gf}</td><td>${p.ga}</td><td>${p.gd}</td><td><strong>${p.pts}</strong></td>
+        </tr>
+      `).join('');
+
+      document.querySelector('#teamStandingsTable tbody').innerHTML = teams.map((t, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td class="name-col">${escapeHtml(t.teamName)}</td>
+          <td>${escapeHtml(t.owner)}</td>
+          <td>${t.mp}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td>
+          <td>${t.gd}</td><td><strong>${t.pts}</strong></td>
+        </tr>
+      `).join('');
+
+      // Filter dropdown
+      const filterSel = document.getElementById('filterPlayerSelect');
+      const prevFilter = filterSel.value;
+      filterSel.innerHTML = '<option value="all">همه بازیکنان</option>' +
+        state.players.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
+      if ([...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
+
+      // Fixtures
+      const fContainer = document.getElementById('fixturesContainer');
+      const filtered = state.leagueMatches.filter(m =>
+        filterSel.value === 'all' || m.homePlayerId === filterSel.value || m.awayPlayerId === filterSel.value
+      );
+      fContainer.innerHTML = filtered.length ? filtered.map(m => `
+        <div class="match-card">
+          <div class="side right">
+            <strong>${escapeHtml(m.homeTeam)}</strong>
+            <span class="player-tag">${escapeHtml(m.homePlayerName)}</span>
+          </div>
+          <div class="score-box">
+            <input type="number" min="0" value="${m.homeGoals}" data-mid="${m.id}" data-side="homeGoals" class="league-score" />
+            <span>-</span>
+            <input type="number" min="0" value="${m.awayGoals}" data-mid="${m.id}" data-side="awayGoals" class="league-score" />
+          </div>
+          <div class="side left">
+            <strong>${escapeHtml(m.awayTeam)}</strong>
+            <span class="player-tag">${escapeHtml(m.awayPlayerName)}</span>
+          </div>
+        </div>
+      `).join('') : '<div class="muted">هنوز برنامه‌ای ساخته نشده است. از تب تنظیمات روی «ساخت برنامه و قرعه‌کشی» بزنید.</div>';
+
+      // Bracket
+      const bContainer = document.getElementById('bracketContainer');
+      bContainer.innerHTML = state.knockoutRounds.length ? state.knockoutRounds.map((r, rIdx) => `
+        <div class="round">
+          <div class="round-title">${escapeHtml(r.name)}</div>
+          ${r.matches.map((m, mIdx) => {
+            const aLabel = m.a ? m.a.label : 'در انتظار...';
+            const bLabel = m.b ? m.b.label : 'در انتظار...';
+            const canEdit = m.a && m.b && !m.a.isBye && !m.b.isBye;
+            return `
+              <div class="match-card" style="grid-template-columns:1fr">
+                <div><strong>${escapeHtml(aLabel)}</strong> <span class="player-tag">${escapeHtml(m.a?.sub || '')}</span></div>
+                <div class="score-box">
+                  <input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${m.hg}" data-r="${rIdx}" data-m="${mIdx}" data-f="hg" class="ko-score" />
+                  <span>-</span>
+                  <input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${m.ag}" data-r="${rIdx}" data-m="${mIdx}" data-f="ag" class="ko-score" />
+                </div>
+                <div><strong>${escapeHtml(bLabel)}</strong> <span class="player-tag">${escapeHtml(m.b?.sub || '')}</span></div>
+                ${canEdit && m.hg !== '' && m.ag !== '' && Number(m.hg) === Number(m.ag) ? `
+                  <div class="pen-note">
+                    پنالتی:
+                    <input type="number" min="0" style="width:46px;display:inline" value="${m.penA}" data-r="${rIdx}" data-m="${mIdx}" data-f="penA" class="ko-score" />
+                    -
+                    <input type="number" min="0" style="width:46px;display:inline" value="${m.penB}" data-r="${rIdx}" data-m="${mIdx}" data-f="penB" class="ko-score" />
+                  </div>
+                ` : ''}
+                ${m.winner ? `<div class="pen-note" style="color:var(--accent-2)">برنده: ${escapeHtml(m.winner.label)}</div>` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('') : '<div class="muted">نمودار حذفی هنوز ساخته نشده است.</div>';
+
+      // Stats
+      const played = state.leagueMatches.filter(m => m.homeGoals !== '' && m.awayGoals !== '');
+      const totalGoals = played.reduce((s, m) => s + Number(m.homeGoals) + Number(m.awayGoals), 0);
+      const leader = players[0];
+      const topTeam = teams[0];
+      const champion = state.knockoutRounds.at(-1)?.matches?.[0]?.winner;
+      document.getElementById('statsGrid').innerHTML = `
+        <div class="stat-box"><div class="muted">بازی‌های انجام‌شده</div><div class="stat-val">${played.length} / ${state.leagueMatches.length}</div></div>
+        <div class="stat-box"><div class="muted">مجموع گل‌ها</div><div class="stat-val">${totalGoals}</div></div>
+        <div class="stat-box"><div class="muted">صدرنشین لیگ</div><div class="stat-val">${leader ? escapeHtml(leader.name) : '-'}</div></div>
+        <div class="stat-box"><div class="muted">بهترین تیم لیگ</div><div class="stat-val">${topTeam ? escapeHtml(topTeam.teamName) : '-'}</div></div>
+        <div class="stat-box"><div class="muted">قهرمان حذفی</div><div class="stat-val">${champion ? escapeHtml(champion.label) : '-'}</div></div>
+      `;
+
+      saveState();
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+    function escapeAttr(s) { return escapeHtml(s); }
+
+    // Events
+    document.querySelectorAll('nav button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    document.getElementById('decPlayers').onclick = () => {
+      if (state.playerCount > 2) {
+        state.playerCount--;
+        if (!state.manualTeamsOverride) state.teamsPerPlayer = suggestedTeamsPerPlayer(state.playerCount);
+        syncPlayersArray();
+        renderAll();
+      }
+    };
+    document.getElementById('incPlayers').onclick = () => {
+      if (state.playerCount < 12) {
+        state.playerCount++;
+        if (!state.manualTeamsOverride) state.teamsPerPlayer = suggestedTeamsPerPlayer(state.playerCount);
+        syncPlayersArray();
+        renderAll();
+      }
+    };
+    document.getElementById('decTeams').onclick = () => {
+      if (state.teamsPerPlayer > 1) {
+        state.teamsPerPlayer--;
+        state.manualTeamsOverride = true;
+        syncPlayersArray();
+        renderAll();
+      }
+    };
+    document.getElementById('incTeams').onclick = () => {
+      if (state.teamsPerPlayer < 6) {
+        state.teamsPerPlayer++;
+        state.manualTeamsOverride = true;
+        syncPlayersArray();
+        renderAll();
+      }
+    };
+    document.getElementById('applySuggestedBtn').onclick = () => {
+      state.teamsPerPlayer = suggestedTeamsPerPlayer(state.playerCount);
+      state.manualTeamsOverride = false;
+      syncPlayersArray();
+      renderAll();
+    };
+
+    document.querySelectorAll('.mode-pill').forEach(pill => {
+      pill.onclick = () => {
+        state.mode = pill.dataset.mode;
+        renderAll();
+      };
+    });
+    document.getElementById('qualifiersSelect').onchange = e => { state.qualifiers = Number(e.target.value); saveState(); };
+    document.getElementById('leagueTypeSelect').onchange = e => { state.leagueType = e.target.value; saveState(); };
+
+    document.addEventListener('input', e => {
+      if (e.target.classList.contains('player-name-input')) {
+        state.players[Number(e.target.dataset.pidx)].name = e.target.value;
+        saveState();
+      } else if (e.target.classList.contains('team-name-input')) {
+        state.players[Number(e.target.dataset.pidx)].teams[Number(e.target.dataset.tidx)] = e.target.value;
+        saveState();
+      } else if (e.target.classList.contains('league-score')) {
+        const m = state.leagueMatches.find(x => x.id === e.target.dataset.mid);
+        if (m) {
+          m[e.target.dataset.side] = e.target.value === '' ? '' : Math.max(0, Number(e.target.value));
+          renderAll();
+        }
+      } else if (e.target.classList.contains('ko-score')) {
+        const r = Number(e.target.dataset.r), mIdx = Number(e.target.dataset.m), f = e.target.dataset.f;
+        const match = state.knockoutRounds[r].matches[mIdx];
+        match[f] = e.target.value === '' ? '' : Math.max(0, Number(e.target.value));
+        if (match.hg !== '' && match.ag !== '') {
+          if (Number(match.hg) > Number(match.ag)) match.winner = match.a;
+          else if (Number(match.ag) > Number(match.hg)) match.winner = match.b;
+          else if (match.penA !== '' && match.penB !== '' && Number(match.penA) !== Number(match.penB)) {
+            match.winner = Number(match.penA) > Number(match.penB) ? match.a : match.b;
+          } else {
+            match.winner = null;
+          }
+        } else {
+          match.winner = null;
+        }
+        propagateKnockout();
+        renderAll();
+      }
+    });
+
+    document.getElementById('fillSampleTeamsBtn').onclick = () => {
+      let k = 0;
+      state.players.forEach(p => {
+        p.teams = p.teams.map(() => SAMPLE_TEAMS[k++ % SAMPLE_TEAMS.length]);
+      });
+      renderAll();
+    };
+
+    document.getElementById('generateBtn').onclick = () => {
+      if (state.mode !== 'knockout') {
+        generateLeagueMatches();
+      }
+      if (state.mode === 'knockout') {
+        const entrants = state.players.map(p => ({ label: p.name, sub: p.teams[0] || '' }));
+        buildKnockoutFromEntrants(entrants);
+        document.querySelector('nav button[data-tab="bracket"]').click();
+      } else {
+        document.querySelector('nav button[data-tab="fixtures"]').click();
+      }
+      renderAll();
+    };
+
+    document.getElementById('reshuffleBtn').onclick = () => {
+      generateLeagueMatches();
+      renderAll();
+    };
+
+    document.getElementById('filterPlayerSelect').onchange = renderAll;
+
+    document.getElementById('promoteToKnockoutBtn').onclick = () => {
+      const { players } = computeStandings();
+      const top = players.slice(0, Math.min(state.qualifiers, players.length)).map(p => ({ label: p.name, sub: 'صعود از لیگ' }));
+      if (top.length < 2) return alert('حداقل ۲ بازیکن باید در جدول باشند.');
+      buildKnockoutFromEntrants(top);
+      renderAll();
+      document.querySelector('nav button[data-tab="bracket"]').click();
+    };
+
+    document.getElementById('buildDirectKnockoutBtn').onclick = () => {
+      const entrants = state.players.map(p => ({ label: p.name, sub: p.teams[0] || '' }));
+      buildKnockoutFromEntrants(entrants);
+      renderAll();
+    };
+
+    document.getElementById('exportJsonBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'fifa-league-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    document.getElementById('importJsonBtn').onclick = () => document.getElementById('importFileInput').click();
+    document.getElementById('importFileInput').onchange = async e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        state = { ...createDefaultState(), ...parsed };
+        renderAll();
+      } catch {
+        alert('فایل JSON معتبر نیست.');
+      }
+    };
+
+    document.getElementById('resetAllBtn').onclick = () => {
+      if (!confirm('همه اطلاعات و نتایج پاک شوند؟')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = createDefaultState();
+      renderAll();
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
