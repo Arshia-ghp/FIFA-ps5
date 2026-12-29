@@ -566,6 +566,19 @@ html[data-appearance-mode="light"] .odds-recommendation{background:#f6f9fd!impor
 html[data-appearance-mode="light"] .palette-option.active{background:color-mix(in srgb,var(--accent) 9%,white)!important}
 html[data-appearance-mode="light"] .workspace-nav button.active{color:#142237!important}
 html[data-appearance-mode="light"] .empty-hub{background:#fff!important;color:#17263b!important;border-color:#c5d2e1!important}
+
+html[data-appearance-mode="light"] .brand>span:first-child,
+html[data-appearance-mode="light"] .app-header .brand{color:#17263b!important}
+html[data-appearance-mode="light"] .brand small{color:var(--accent)!important}
+html[data-appearance-mode="light"] .badge{background:color-mix(in srgb,var(--accent) 10%,white)!important;color:var(--accent)!important;border-color:color-mix(in srgb,var(--accent) 30%,white)!important}
+html[data-appearance-mode="light"] .pen-note{color:#966015!important}
+html[data-appearance-mode="light"] .ko-tag{color:#62738a!important}
+html[data-appearance-mode="light"] .team-num{color:#61728a!important}
+html[data-appearance-mode="light"] .stat-val{color:var(--accent)!important;text-shadow:none!important}
+html[data-appearance-mode="light"] .odds-recommendation strong{color:#17263b!important}
+html[data-appearance-mode="light"] .local-storage-status strong{color:#263b54!important}
+html[data-appearance-mode="light"] .hero-visual .hero-ball{filter:drop-shadow(0 14px 18px rgba(31,51,77,.16))}
+html[data-appearance-mode="light"] body:before{opacity:.05}
 </style>
 </head>
 <body>
@@ -582,7 +595,7 @@ html[data-appearance-mode="light"] .empty-hub{background:#fff!important;color:#1
   </header>
   <main class="app-main">
     <div id="app-home" class="app-screen active">
-      <section class="hub-hero">
+      <div class="hub-hero">
         <div class="hub-hero-copy">
           <div class="eyebrow">THE ULTIMATE LOCAL TOURNAMENT MANAGER</div>
           <h1>رقابت را بساز. <span>قهرمان را مشخص کن.</span></h1>
@@ -597,7 +610,7 @@ html[data-appearance-mode="light"] .empty-hub{background:#fff!important;color:#1
           <div class="hero-ball">⚽</div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
           <div class="hero-visual-caption">MATCH DAY / READY</div>
         </div>
-      </section>
+      </div>
       <div class="hub-section-heading">
         <div><div class="eyebrow">YOUR COMPETITIONS</div><h2>تورنتمنت‌های من</h2><p class="muted">هر تورنمنت فضای مستقل و تاریخچهٔ مخصوص خودش را دارد.</p></div>
         <button type="button" class="primary" id="newTournamentListBtn">＋ تورنمنت جدید</button>
