@@ -270,6 +270,67 @@
       .players-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
 .ko-leg-title{margin:8px 0 3px;padding:5px 8px;border-radius:7px;background:rgba(67,213,255,.08);color:#65ddff;font-size:.78rem;font-weight:800}.ko-card .pen-note{font-size:.78rem;padding:7px 3px;color:#c5d5ef}
+
+/* ===== ARENA REDESIGN · premium esports visual system ===== */
+:root{--bg:#070b13;--panel:#101827;--panel-2:#172235;--text:#f4f7fb;--muted:#91a0b7;--accent:#27e0d0;--accent-2:#c5ff4a;--warn:#ffb84d;--danger:#ff5573;--border:rgba(151,177,207,.16);--radius:16px;--arena-cyan:#27e0d0;--arena-lime:#c5ff4a;--arena-blue:#4c8dff;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 12% -8%,rgba(39,224,208,.16),transparent 34%),radial-gradient(ellipse at 94% 5%,rgba(76,141,255,.16),transparent 32%),radial-gradient(ellipse at 55% 100%,rgba(197,255,74,.045),transparent 42%),#070b13;background-attachment:fixed;letter-spacing:-.012em}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;opacity:.16;background-image:linear-gradient(rgba(132,160,193,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(132,160,193,.08) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 82%)}
+header{padding:12px clamp(14px,3vw,34px);gap:18px;background:rgba(7,11,19,.86);border-bottom:1px solid rgba(39,224,208,.2);box-shadow:0 12px 38px rgba(0,0,0,.32),0 1px 0 rgba(255,255,255,.025) inset}
+.brand{font-size:1.04rem;gap:12px;letter-spacing:0}
+.brand>span:first-child{display:inline-flex;align-items:center;gap:9px}
+.brand>span:first-child:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;transform:rotate(45deg);background:var(--arena-lime);box-shadow:0 0 16px rgba(197,255,74,.65)}
+.badge{background:rgba(39,224,208,.1);color:var(--arena-cyan);border-color:rgba(39,224,208,.28);font-weight:800}
+nav{gap:7px}
+nav button{border-radius:11px;padding:9px 14px;background:rgba(19,31,49,.86);border-color:rgba(151,177,207,.14);color:#b8c5d7}
+nav button:hover{border-color:rgba(39,224,208,.42);color:#fff;transform:translateY(-1px)}
+nav button.active,button.active{background:linear-gradient(120deg,#0d827f,#1766a5);color:#fff;border-color:rgba(39,224,208,.48);box-shadow:0 7px 22px rgba(20,184,166,.18),inset 0 1px rgba(255,255,255,.12)}
+main{max-width:1360px;margin:24px auto;padding:0 clamp(12px,2.2vw,28px) 72px}
+.card{position:relative;overflow:hidden;padding:clamp(14px,1.5vw,22px);margin-bottom:15px;background:linear-gradient(145deg,rgba(18,29,46,.97),rgba(11,19,32,.98));border:1px solid rgba(151,177,207,.15);border-radius:18px;box-shadow:0 18px 48px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)}
+.card:after{content:"";position:absolute;top:0;right:18px;width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--arena-cyan),transparent);opacity:.55}
+h2,h3{letter-spacing:-.025em;color:#f5f8fc}.muted{color:#91a0b7}
+button{border-radius:11px;background:linear-gradient(145deg,#1b2a40,#111d2e);border-color:rgba(151,177,207,.2);color:#eaf2fb;font-weight:750;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--arena-cyan);outline-offset:2px}
+button.primary{background:linear-gradient(115deg,#0ea5a4,#1676c5 65%,#3159c9);box-shadow:0 8px 24px rgba(14,165,164,.2)}
+button.success{background:linear-gradient(115deg,#5b9e18,#9abf25);color:#101807;box-shadow:0 8px 20px rgba(154,191,37,.14)}
+button.warn{background:rgba(255,158,74,.12);color:#ffc27e;border-color:rgba(255,158,74,.34)}
+button.danger{background:rgba(255,85,115,.12);color:#ff9aaa;border-color:rgba(255,85,115,.32)}
+input,select{background:#0a1321;border:1px solid rgba(132,160,193,.23);border-radius:11px;color:#f4f7fb;accent-color:var(--arena-cyan)}
+input::placeholder{color:#64748b}input:focus,select:focus{border-color:var(--arena-cyan);box-shadow:0 0 0 3px rgba(39,224,208,.11)}
+.mode-pills{gap:12px}
+.mode-pill{position:relative;overflow:hidden;border-radius:15px;padding:15px 16px;background:linear-gradient(145deg,#111e31,#0b1422);border-color:rgba(132,160,193,.17);transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.mode-pill:hover{transform:translateY(-2px);border-color:rgba(39,224,208,.42)}
+.mode-pill.selected{color:#eaffff;border-color:rgba(39,224,208,.72);background:linear-gradient(125deg,rgba(13,130,127,.23),rgba(22,102,165,.18));box-shadow:0 10px 26px rgba(14,165,164,.12),inset 0 0 0 1px rgba(39,224,208,.12)}
+.mode-pill.selected:after{content:"";position:absolute;right:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:var(--arena-lime);box-shadow:0 0 12px rgba(197,255,74,.5)}
+.mode-count{color:var(--arena-lime);font-size:.92rem}.mode-sub{color:#91a0b7}
+.players-grid{gap:14px}.players-grid>.card{background:linear-gradient(145deg,#152238,#0e1929);border-color:rgba(132,160,193,.16)}
+.team-row input{min-width:0}
+.stat-box{background:linear-gradient(145deg,#142238,#0b1524);border:1px solid rgba(39,224,208,.15);border-radius:14px;padding:16px;box-shadow:inset 0 1px rgba(255,255,255,.025)}
+.stat-val{color:var(--arena-lime);text-shadow:0 0 20px rgba(197,255,74,.16);font-variant-numeric:tabular-nums}
+.match-card,.ko-card{background:linear-gradient(145deg,#111e31,#0a1422);border-color:rgba(132,160,193,.18);border-radius:14px;box-shadow:0 7px 20px rgba(0,0,0,.13)}
+.match-card{padding:14px}.match-card:focus-within,.ko-card:focus-within{border-color:rgba(39,224,208,.62);box-shadow:0 0 0 1px rgba(39,224,208,.1),0 10px 24px rgba(0,0,0,.2)}
+.score-box input,.ko-inputs input{background:#07111e;border:1px solid rgba(39,224,208,.25);color:var(--arena-lime);font-size:1rem;font-weight:900;font-variant-numeric:tabular-nums}
+.ko-row{background:rgba(255,255,255,.025);border-color:rgba(151,177,207,.1)}
+.ko-row.winner-row{border-color:rgba(197,255,74,.48);background:rgba(130,180,31,.1)}
+.ko-leg-title{padding:7px 10px;border-radius:9px;background:linear-gradient(90deg,rgba(39,224,208,.12),rgba(39,224,208,.035));border-right:3px solid var(--arena-cyan);color:#7ef4e9;font-size:.8rem;font-weight:900}
+.round-title{color:#6ceee4;text-shadow:0 0 18px rgba(39,224,208,.16);font-size:1rem}
+.analytics-card{background:linear-gradient(145deg,rgba(16,35,51,.98),rgba(12,21,36,.98));border-color:rgba(39,224,208,.22)}
+.odds-track{height:11px;background:#07111e;border-color:rgba(132,160,193,.18)}
+.odds-fill{background:linear-gradient(90deg,#19c9c0,#4c8dff 70%,#c5ff4a);box-shadow:0 0 14px rgba(39,224,208,.2)}
+.odds-pct{color:var(--arena-lime)}
+.phase-chip{border-color:rgba(197,255,74,.25);background:rgba(151,199,46,.1);color:#d8ff87}
+table{border-collapse:separate;border-spacing:0;overflow:hidden}
+th{background:#142238;color:#a8b8cb}td,th{border-bottom:1px solid rgba(151,177,207,.12)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{background:rgba(39,224,208,.055)}
+.ui-scale-card{background:linear-gradient(115deg,rgba(16,39,52,.98),rgba(15,24,40,.98));border-color:rgba(39,224,208,.22)}
+.ui-scale-controls input[type=range]{accent-color:var(--arena-lime)}.ui-scale-controls button{min-width:42px}
+.bracket{scrollbar-color:#245e69 #0a1321}.bracket::-webkit-scrollbar{height:9px}.bracket::-webkit-scrollbar-track{background:#0a1321;border-radius:20px}.bracket::-webkit-scrollbar-thumb{background:linear-gradient(90deg,#0e938d,#3978bd);border-radius:20px}
+.empty{padding:18px;border:1px dashed rgba(39,224,208,.24);border-radius:13px;background:rgba(39,224,208,.035);color:#9eafc3;text-align:center}
+@media(min-width:1100px){.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.players-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#tab-bracket .card{padding:22px}.round{flex-basis:340px;width:340px;min-width:340px}}
+@media(min-width:701px) and (max-width:1099px){.players-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.round{flex-basis:300px;width:300px;min-width:300px}}
+@media(max-width:700px){body{background-attachment:scroll}header{padding:8px 10px;background:rgba(7,11,19,.96)}main{margin:10px auto;padding:0 9px 34px}.card{padding:12px;margin-bottom:10px;border-radius:14px}.card:after{right:12px;width:48px}.toolbar{align-items:flex-start}.mode-pills{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mode-pill{padding:10px 8px}.stat-box{padding:11px}.match-card{padding:9px}.ko-card{padding:9px}.bracket{padding-bottom:12px;scroll-snap-type:x proximity}.round{scroll-snap-align:start;flex-basis:min(82vw,300px);width:min(82vw,300px);min-width:min(82vw,300px)}.ko-row{align-items:center}.ko-meta strong{font-size:.78rem}.ko-inputs input{width:39px;min-width:39px}.ui-scale-controls{gap:6px}.ui-scale-controls button{min-width:36px;padding:7px 9px}table{min-width:510px}}
+@media(max-width:390px){.mode-pills{grid-template-columns:1fr}.mode-pill{display:grid;grid-template-columns:1fr auto;align-items:center}.mode-sub{grid-column:1/3}.grid-2,.players-grid{grid-template-columns:1fr}.round{flex-basis:86vw;width:86vw;min-width:86vw}}
+
 </style>
 </head>
 <body>
@@ -294,7 +355,7 @@
         <div class="toolbar"><div><h2 style="margin:0">اندازه و نمایش صفحه</h2><div class="muted">چیدمان را متناسب با گوشی یا سلیقه‌ات تنظیم کن.</div></div><span class="badge" id="uiScaleValue">۱۰۰٪</span></div>
         <div class="ui-scale-controls">
           <button type="button" id="uiScaleDown" aria-label="کوچک‌تر کردن رابط">−</button>
-          <input type="range" id="uiScaleRange" min="85" max="115" step="5" value="100" aria-label="اندازه رابط کاربری" />
+          <input type="range" id="uiScaleRange" min="80" max="120" step="5" value="100" aria-label="اندازه رابط کاربری" />
           <button type="button" id="uiScaleUp" aria-label="بزرگ‌تر کردن رابط">+</button>
           <button type="button" id="uiScaleReset">پیش‌فرض</button>
         </div>
@@ -562,10 +623,10 @@
     const UI_SCALE_KEY = 'fifa_ps5_ui_scale_v1';
     function getUiScale(){
       const n=Number(localStorage.getItem(UI_SCALE_KEY));
-      return Number.isFinite(n)&&n>=85&&n<=115?n:100;
+      return Number.isFinite(n)&&n>=80&&n<=120?n:100;
     }
     function setUiScale(value){
-      const scale=Math.max(85,Math.min(115,Math.round(Number(value)/5)*5));
+      const scale=Math.max(80,Math.min(120,Math.round(Number(value)/5)*5));
       document.documentElement.style.setProperty('--ui-scale',String(scale/100));
       localStorage.setItem(UI_SCALE_KEY,String(scale));
       const range=document.getElementById('uiScaleRange'),label=document.getElementById('uiScaleValue');
