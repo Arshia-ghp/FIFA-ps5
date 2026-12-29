@@ -793,6 +793,33 @@ html[data-palette="green"][data-appearance-mode="light"]{--accent:#347710;--acce
 html[data-palette="gold"][data-appearance-mode="light"]{--accent:#805600;--accent-2:#9a4d0a;--glow:rgba(128,86,0,.08)}
 html[data-palette="ice"][data-appearance-mode="light"]{--accent:#145f96;--accent-2:#4248a8;--glow:rgba(20,95,150,.08)}
 
+/* Selected navigation/button labels: enforce readable foreground over accent gradients.
+   Keep this after every palette and light-mode rule to prevent accent-on-accent text. */
+.global-nav button.active,
+.workspace-nav button.active,
+button.active[data-app-view],
+button.active[data-tab]{
+  color:#07111a!important;
+  -webkit-text-fill-color:#07111a!important;
+  text-shadow:0 1px 0 rgba(255,255,255,.18)!important;
+  font-weight:800!important;
+  opacity:1!important;
+}
+.global-nav button.active *,
+.workspace-nav button.active *,
+button.active[data-app-view] *,
+button.active[data-tab] *{
+  color:inherit!important;
+  -webkit-text-fill-color:inherit!important;
+}
+html[data-appearance-mode="light"] .global-nav button.active,
+html[data-appearance-mode="light"] .workspace-nav button.active,
+html[data-appearance-mode="light"] button.active[data-app-view],
+html[data-appearance-mode="light"] button.active[data-tab]{
+  color:#07111a!important;
+  -webkit-text-fill-color:#07111a!important;
+}
+
 /* Creation wizard: tournament rules and participants are separate work steps. */
 .create-wizard-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 16px}
 .create-wizard-tab{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 15px;border:1px solid var(--border)!important;border-radius:13px;background:var(--card-bg)!important;color:var(--muted)!important}
