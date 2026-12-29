@@ -263,6 +263,7 @@
       main{padding-left:12px;padding-right:12px}
       .players-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     }
+.ko-leg-title{margin:8px 0 3px;padding:5px 8px;border-radius:7px;background:rgba(67,213,255,.08);color:#65ddff;font-size:.78rem;font-weight:800}.ko-card .pen-note{font-size:.78rem;padding:7px 3px;color:#c5d5ef}
 </style>
 </head>
 <body>
@@ -735,7 +736,7 @@
         firstMatches.push({
           id: `r0_m${i / 2}`,
           a, b,
-          hg: '', ag: '',
+          hg: '', ag: '', hg2: '', ag2: '',
           penA: '', penB: '',
           winner: autoWinner && !autoWinner.isBye ? autoWinner : null
         });
@@ -745,7 +746,7 @@
       let nextEntrants=size/2,rIdx=1;
       while(nextEntrants>=2){
         const matchCount=nextEntrants/2,matches=[];
-        for(let i=0;i<matchCount;i++)matches.push({id:`r${rIdx}_m${i}`,a:null,b:null,hg:'',ag:'',penA:'',penB:'',winner:null});
+        for(let i=0;i<matchCount;i++)matches.push({id:`r${rIdx}_m${i}`,a:null,b:null,hg:'',ag:'',hg2:'',ag2:'',penA:'',penB:'',winner:null});
         rounds.push({name:roundName(nextEntrants),matches});
         nextEntrants=matchCount;rIdx++;
       }
@@ -771,7 +772,7 @@
           const target=next.matches[Math.floor(idx/2)];if(!target)return;
           const slot=idx%2===0?'a':'b',incoming=m.winner||null;
           if(!sameEntrant(target[slot],incoming)){
-            target[slot]=incoming;target.hg='';target.ag='';target.penA='';target.penB='';target.winner=null;
+            target[slot]=incoming;target.hg='';target.ag='';target.hg2='';target.ag2='';target.penA='';target.penB='';target.winner=null;
           }
         });
       }
@@ -909,11 +910,18 @@
             const aLabel = m.a ? m.a.label : 'در انتظار...';
             const bLabel = m.b ? m.b.label : 'در انتظار...';
             const canEdit = m.a && m.b && !m.a.isBye && !m.b.isBye;
-            const isDraw = canEdit && m.hg !== '' && m.ag !== '' && Number(m.hg) === Number(m.ag);
+            const isDouble = state.leagueType === 'double';
+            const hasLeg1 = m.hg !== '' && m.ag !== '';
+            const hasLeg2 = m.hg2 !== '' && m.ag2 !== '';
+            const aggregateA = isDouble && hasLeg1 && hasLeg2 ? Number(m.hg) + Number(m.ag2) : Number(m.hg);
+            const aggregateB = isDouble && hasLeg1 && hasLeg2 ? Number(m.ag) + Number(m.hg2) : Number(m.ag);
+            const isDraw = canEdit && (isDouble ? hasLeg1 && hasLeg2 && aggregateA === aggregateB : hasLeg1 && aggregateA === aggregateB);
+            const aLeg2 = m.hg2 ?? '', bLeg2 = m.ag2 ?? '';
             const aWin = m.winner && m.a && m.winner.label === m.a.label && m.winner.sub === m.a.sub;
             const bWin = m.winner && m.b && m.winner.label === m.b.label && m.winner.sub === m.b.sub;
             return `
               <div class="ko-card">
+                ${isDouble ? '<div class="ko-leg-title">بازی رفت</div>' : ''}
                 <div class="ko-row ${aWin ? 'winner-row' : ''}">
                   <div class="ko-meta">
                     <strong>${escapeHtml(aLabel)}</strong>
@@ -942,6 +950,12 @@
                     ` : ''}
                   </div>
                 </div>
+                ${isDouble ? `
+                  <div class="ko-leg-title">بازی برگشت</div>
+                  <div class="ko-row ${aWin ? 'winner-row' : ''}"><div class="ko-meta"><strong>${escapeHtml(aLabel)}</strong><span class="player-tag">${escapeHtml(m.a?.sub || '')}</span></div><div class="ko-inputs"><span class="ko-tag">گل</span><input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${aLeg2}" data-r="${rIdx}" data-m="${mIdx}" data-f="hg2" class="ko-score" /></div></div>
+                  <div class="ko-row ${bWin ? 'winner-row' : ''}"><div class="ko-meta"><strong>${escapeHtml(bLabel)}</strong><span class="player-tag">${escapeHtml(m.b?.sub || '')}</span></div><div class="ko-inputs"><span class="ko-tag">گل</span><input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${bLeg2}" data-r="${rIdx}" data-m="${mIdx}" data-f="ag2" class="ko-score" /></div></div>
+                  ${hasLeg1 && hasLeg2 ? `<div class="pen-note">مجموع دو بازی: ${escapeHtml(aLabel)} ${aggregateA} - ${aggregateB} ${escapeHtml(bLabel)}</div>` : '<div class="muted" style="padding:6px 2px">برای تعیین صعودکننده، نتیجه هر دو بازی را وارد کنید.</div>'}
+                ` : ''}
                 ${m.winner ? `<div class="pen-note" style="color:var(--accent-2)">صعودکننده: ${escapeHtml(m.winner.label)} (${escapeHtml(m.winner.sub || '')})</div>` : ''}
               </div>
             `;
@@ -1058,17 +1072,16 @@
         const r = Number(e.target.dataset.r), mIdx = Number(e.target.dataset.m), f = e.target.dataset.f;
         const match = state.knockoutRounds[r].matches[mIdx];
         match[f] = e.target.value === '' ? '' : Math.max(0, Number(e.target.value));
-        if (match.hg !== '' && match.ag !== '') {
-          if (Number(match.hg) > Number(match.ag)) match.winner = match.a;
-          else if (Number(match.ag) > Number(match.hg)) match.winner = match.b;
-          else if (match.penA !== '' && match.penB !== '' && Number(match.penA) !== Number(match.penB)) {
-            match.winner = Number(match.penA) > Number(match.penB) ? match.a : match.b;
-          } else {
-            match.winner = null;
-          }
-        } else {
-          match.winner = null;
-        }
+        const doubleLeg=state.leagueType==='double';
+        const firstComplete=match.hg!==''&&match.ag!=='';
+        const secondComplete=match.hg2!==''&&match.ag2!=='';
+        const ready=doubleLeg?firstComplete&&secondComplete:firstComplete;
+        const totalA=doubleLeg?Number(match.hg)+Number(match.ag2):Number(match.hg);
+        const totalB=doubleLeg?Number(match.ag)+Number(match.hg2):Number(match.ag);
+        if(ready&&totalA>totalB){match.winner=match.a;match.penA='';match.penB='';}
+        else if(ready&&totalB>totalA){match.winner=match.b;match.penA='';match.penB='';}
+        else if(ready&&match.penA!==''&&match.penB!==''&&Number(match.penA)!==Number(match.penB))match.winner=Number(match.penA)>Number(match.penB)?match.a:match.b;
+        else match.winner=null;
         propagateKnockout();
         renderAll();
       }
