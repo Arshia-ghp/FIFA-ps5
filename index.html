@@ -912,7 +912,7 @@
             const canEdit = m.a && m.b && !m.a.isBye && !m.b.isBye;
             const isDouble = state.leagueType === 'double';
             const hasLeg1 = m.hg !== '' && m.ag !== '';
-            const hasLeg2 = m.hg2 !== '' && m.ag2 !== '';
+            const hasLeg2 = m.hg2 != null && m.ag2 != null && m.hg2 !== '' && m.ag2 !== '';
             const aggregateA = isDouble && hasLeg1 && hasLeg2 ? Number(m.hg) + Number(m.hg2) : Number(m.hg);
             const aggregateB = isDouble && hasLeg1 && hasLeg2 ? Number(m.ag) + Number(m.ag2) : Number(m.ag);
             const isDraw = canEdit && (isDouble ? hasLeg1 && hasLeg2 && aggregateA === aggregateB : hasLeg1 && aggregateA === aggregateB);
@@ -1074,7 +1074,7 @@
         match[f] = e.target.value === '' ? '' : Math.max(0, Number(e.target.value));
         const doubleLeg=state.leagueType==='double';
         const firstComplete=match.hg!==''&&match.ag!=='';
-        const secondComplete=match.hg2!==''&&match.ag2!=='';
+        const secondComplete=match.hg2!=null&&match.ag2!=null&&match.hg2!==''&&match.ag2!=='';
         const ready=doubleLeg?firstComplete&&secondComplete:firstComplete;
         const totalA=doubleLeg?Number(match.hg)+Number(match.hg2):Number(match.hg);
         const totalB=doubleLeg?Number(match.ag)+Number(match.ag2):Number(match.ag);
