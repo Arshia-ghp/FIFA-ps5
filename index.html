@@ -417,58 +417,212 @@ html[data-palette="gold"][data-appearance-mode="light"]{--accent:#9a6500;--accen
 html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent-2:#4c55c9}
 @media(max-width:700px){.palette-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.palette-option{padding:9px}.appearance-mode-btn{flex:1}}
 @media(max-width:360px){.palette-grid{grid-template-columns:1fr}}
+
+/* ===== PRODUCT SHELL / TOURNAMENT WORKSPACE ===== */
+.app-screen{display:none;min-height:62vh}.app-screen.active{display:block}
+.app-main{max-width:1420px;margin:24px auto;padding:0 clamp(12px,2.4vw,34px) 72px}
+.app-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(14px,3vw,38px)!important}
+.brand>span:first-child{font-size:1.12rem;letter-spacing:.02em}.brand small{font-size:.62em;letter-spacing:.18em;color:var(--accent);margin-right:5px}
+.global-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.global-nav button{padding:9px 15px;border-radius:11px}
+.global-nav button.active{background:linear-gradient(115deg,var(--accent),var(--accent-2));color:#08131d;border:0}
+.hub-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;min-height:300px;padding:clamp(24px,5vw,58px);margin:24px 0 34px;border:1px solid rgba(39,224,208,.23);border-radius:24px;background:radial-gradient(ellipse at 78% 35%,rgba(39,224,208,.13),transparent 34%),linear-gradient(115deg,#101b2b,#0a1423 65%,#101b31);box-shadow:0 26px 70px rgba(0,0,0,.24)}
+.hub-hero:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.15;background-image:linear-gradient(rgba(145,160,183,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(145,160,183,.12) 1px,transparent 1px);background-size:38px 38px;mask-image:linear-gradient(90deg,transparent,black)}
+.hub-hero-copy{max-width:720px;position:relative;z-index:2}.eyebrow{font-size:.68rem;font-weight:900;letter-spacing:.17em;color:var(--accent);margin-bottom:9px}
+.hub-hero h1{font-size:clamp(1.7rem,4vw,3.2rem);line-height:1.25;margin:0 0 14px;color:#f4f8fc;letter-spacing:-.04em}
+.hub-hero h1 span{color:var(--accent)}.hub-hero p{max-width:660px;line-height:2;color:#aebbd0;font-size:.95rem}
+.hero-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:22px}.hero-create{padding:13px 20px;font-size:.95rem}
+.hero-local-note,.local-save-indicator{display:flex;align-items:center;gap:7px;color:#aab8ca;font-size:.77rem}
+.storage-led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9cfa55;box-shadow:0 0 12px rgba(156,250,85,.55);flex:0 0 auto}
+.hero-visual{width:250px;height:220px;position:relative;flex:0 0 250px;margin:0 4%}
+.hero-ring{position:absolute;border:1px solid rgba(39,224,208,.3);border-radius:50%;inset:8px 20px;transform:rotate(-28deg) scaleY(.53)}
+.hero-ring-two{inset:20px 4px;border-color:rgba(197,255,74,.24);transform:rotate(38deg) scaleY(.55)}
+.hero-ball{position:absolute;inset:0;display:grid;place-items:center;font-size:6.5rem;filter:drop-shadow(0 15px 25px rgba(0,0,0,.4));animation:arenaFloat 5s ease-in-out infinite}
+.hero-orbit{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 22px var(--accent)}
+.orbit-a{top:28px;right:42px}.orbit-b{bottom:35px;left:28px;background:var(--accent-2);box-shadow:0 0 20px var(--accent-2)}
+.hero-visual-caption{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);font-size:.57rem;letter-spacing:.2em;color:#7d91aa;white-space:nowrap}
+@keyframes arenaFloat{50%{transform:translateY(-8px) rotate(4deg)}}
+.hub-section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 16px}
+.hub-section-heading h2{font-size:1.45rem;margin:0 0 4px}.hub-section-heading p{margin:0}
+.hub-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 20px}
+.hub-metric{padding:14px 17px;border:1px solid var(--border);border-radius:15px;background:var(--card-bg)}
+.hub-metric strong{display:block;font-size:1.35rem;color:var(--accent-2);font-variant-numeric:tabular-nums}.hub-metric span{font-size:.76rem;color:var(--muted)}
+.tournament-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tournament-card{padding:18px;border:1px solid var(--border);border-radius:17px;background:var(--card-bg);box-shadow:0 12px 35px rgba(0,0,0,.12);min-width:0;transition:transform .18s,border-color .18s}
+.tournament-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--accent) 55%,var(--border))}
+.tournament-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.tournament-card h3{margin:0 0 5px;font-size:1.08rem}.tournament-card .tournament-meta{color:var(--muted);font-size:.73rem}
+.tournament-status{font-size:.68rem;border-radius:999px;padding:4px 9px;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);white-space:nowrap}
+.tournament-progress{height:7px;border-radius:99px;background:var(--field);overflow:hidden;margin:14px 0 7px}.tournament-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px}
+.tournament-card-bottom{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--muted);font-size:.72rem}
+.tournament-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.tournament-actions button{font-size:.75rem;padding:7px 11px}
+.empty-hub{grid-column:1/-1;text-align:center;padding:38px 20px;border:1px dashed var(--border);border-radius:18px;background:var(--card-bg)}
+.empty-hub .empty-icon{font-size:2.6rem;margin-bottom:8px}.empty-hub h3{margin:0 0 6px}
+.draft-resume{margin-top:14px;padding:13px 16px;border-radius:13px;border:1px dashed var(--accent);background:color-mix(in srgb,var(--accent) 6%,var(--card-bg));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.screen-topline,.workspace-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:16px 0 18px}
+.screen-topline h1,.workspace-heading h1{font-size:1.45rem;margin:0 0 6px}.ghost-btn{background:transparent!important;border:1px solid var(--border)!important}
+.create-intro-card{border-color:color-mix(in srgb,var(--accent) 30%,var(--border))}
+.create-intro-card h2{margin:0 0 7px}.create-intro-card p{max-width:780px}
+.create-intro-card label{margin-top:13px}
+.create-intro-card input{max-width:650px}
+.workspace-heading{padding:15px 18px;border:1px solid var(--border);border-radius:18px;background:var(--card-bg)}
+.workspace-heading-main{display:flex;align-items:center;gap:16px;min-width:0}.workspace-heading-main>div{min-width:0}
+.workspace-heading h1{overflow-wrap:anywhere}.workspace-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.workspace-nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;margin-bottom:13px;scrollbar-width:thin}
+.workspace-nav button{flex:0 0 auto;padding:10px 17px}
+.workspace-content{min-width:0}.workspace-content>section{display:none}.workspace-content>section.active{display:block}
+.settings-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.local-storage-status{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:var(--field);border:1px solid var(--border);border-radius:12px;font-size:.8rem}
+.local-data-card{margin-top:15px}.local-data-card h2{margin-bottom:7px}
+.local-data-card .muted{line-height:1.9}
+.app-header .brand .badge{font-size:.6rem;letter-spacing:.1em}
+@media(max-width:760px){
+ .app-header{align-items:flex-start;flex-direction:column;padding:10px 12px!important;gap:8px}
+ .global-nav{width:100%;display:flex;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+ .global-nav button{flex:0 0 auto;font-size:.77rem;padding:8px 12px}
+ .app-main{margin:10px auto;padding:0 10px 40px}
+ .hub-hero{min-height:unset;margin:12px 0 23px;padding:22px 18px;border-radius:18px}
+ .hub-hero p{font-size:.82rem}.hero-visual{width:100px;height:110px;flex-basis:100px;margin:0}
+ .hero-ball{font-size:3.4rem}.hero-ring{inset:20px 4px}.hero-ring-two{inset:27px 0}
+ .hero-visual-caption{font-size:.43rem}
+ .hub-section-heading{align-items:flex-start}.hub-section-heading h2{font-size:1.15rem}
+ .hub-section-heading>button{font-size:.72rem;padding:8px 10px;white-space:nowrap}
+ .tournament-grid{grid-template-columns:1fr}.hub-metrics{gap:7px}
+ .hub-metric{padding:10px}.hub-metric strong{font-size:1.1rem}.hub-metric span{font-size:.67rem}
+ .workspace-heading{align-items:flex-start;flex-direction:column;padding:12px}
+ .workspace-heading-main{align-items:flex-start;flex-wrap:wrap;gap:8px}
+ .workspace-heading h1{font-size:1.15rem}
+ .workspace-tools{width:100%;justify-content:space-between}
+ .workspace-nav{gap:6px}.workspace-nav button{font-size:.76rem;padding:8px 11px}
+ .screen-topline{align-items:flex-start}.screen-topline h1{font-size:1.2rem}
+ .draft-resume{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:390px){.hub-visual{display:none}.hub-hero{padding:19px 14px}.hub-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-visual{display:none}.hub-section-heading{flex-direction:column}.workspace-heading-main>button{font-size:.7rem}}
+/* ===== LIGHT MODE: high-contrast overrides for every legacy fixed-dark component ===== */
+html[data-appearance-mode="light"]{color-scheme:light;--bg:#edf2f8;--panel:#fff;--panel-2:#e5ecf5;--text:#17263b;--muted:#56677d;--field:#f7faff;--header-bg:rgba(247,250,254,.96);--card-bg:rgba(255,255,255,.97);--border:rgba(34,55,83,.16);--glow:rgba(20,130,155,.1)}
+html[data-appearance-mode="light"] body{color:#17263b!important;background:radial-gradient(ellipse at 10% 0%,rgba(14,165,180,.1),transparent 38%),#edf2f8!important}
+html[data-appearance-mode="light"] header{background:rgba(247,250,254,.96)!important;border-color:rgba(34,55,83,.14)!important;box-shadow:0 8px 28px rgba(25,45,70,.07)!important}
+html[data-appearance-mode="light"] .card,
+html[data-appearance-mode="light"] .ko-card,
+html[data-appearance-mode="light"] .match-card,
+html[data-appearance-mode="light"] .mode-pill,
+html[data-appearance-mode="light"] .ko-row,
+html[data-appearance-mode="light"] .stat-box,
+html[data-appearance-mode="light"] .analytics-card,
+html[data-appearance-mode="light"] .players-grid>.card,
+html[data-appearance-mode="light"] .tournament-card,
+html[data-appearance-mode="light"] .hub-metric,
+html[data-appearance-mode="light"] .workspace-heading,
+html[data-appearance-mode="light"] .local-storage-status{background:#fff!important;color:#17263b!important;border-color:rgba(34,55,83,.15)!important;box-shadow:0 7px 23px rgba(24,44,69,.055)!important}
+html[data-appearance-mode="light"] h1,
+html[data-appearance-mode="light"] h2,
+html[data-appearance-mode="light"] h3,
+html[data-appearance-mode="light"] strong,
+html[data-appearance-mode="light"] .ko-meta,
+html[data-appearance-mode="light"] .side strong,
+html[data-appearance-mode="light"] .tournament-card h3{color:#17263b!important}
+html[data-appearance-mode="light"] .muted,
+html[data-appearance-mode="light"] label,
+html[data-appearance-mode="light"] .tournament-meta,
+html[data-appearance-mode="light"] .odds-foot,
+html[data-appearance-mode="light"] .odds-name small{color:#56677d!important}
+html[data-appearance-mode="light"] input,
+html[data-appearance-mode="light"] select,
+html[data-appearance-mode="light"] textarea{background:#f7faff!important;color:#17263b!important;border-color:rgba(34,55,83,.2)!important;color-scheme:light}
+html[data-appearance-mode="light"] input::placeholder{color:#8290a2!important}
+html[data-appearance-mode="light"] input:disabled,
+html[data-appearance-mode="light"] select:disabled{background:#e9eef5!important;color:#7b8796!important}
+html[data-appearance-mode="light"] button:not(.primary):not(.success):not(.danger):not(.warn):not(.active){background:#f0f4f9!important;color:#263951!important;border-color:rgba(34,55,83,.18)!important;box-shadow:none}
+html[data-appearance-mode="light"] nav button{background:#edf2f8!important;color:#34465d!important}
+html[data-appearance-mode="light"] nav button.active,
+html[data-appearance-mode="light"] .global-nav button.active,
+html[data-appearance-mode="light"] button.primary{background:linear-gradient(115deg,var(--accent),var(--accent-2))!important;color:#101b2b!important;border-color:transparent!important}
+html[data-appearance-mode="light"] button.success{color:#18310b!important}
+html[data-appearance-mode="light"] button.warn{background:#fff4e5!important;color:#93500b!important}
+html[data-appearance-mode="light"] button.danger{background:#fff0f2!important;color:#a51f3d!important}
+html[data-appearance-mode="light"] .mode-pill.selected{background:color-mix(in srgb,var(--accent) 10%,white)!important;color:#17263b!important;border-color:var(--accent)!important}
+html[data-appearance-mode="light"] .player-tag,
+html[data-appearance-mode="light"] .round-title,
+html[data-appearance-mode="light"] .ko-leg-title,
+html[data-appearance-mode="light"] .odds-pct{color:var(--accent)!important}
+html[data-appearance-mode="light"] .ko-leg-title{background:color-mix(in srgb,var(--accent) 10%,white)!important}
+html[data-appearance-mode="light"] .ko-row.winner-row{background:#eff9e9!important;border-color:#98c77a!important}
+html[data-appearance-mode="light"] .odds-track,
+html[data-appearance-mode="light"] .tournament-progress{background:#e4ebf3!important;border-color:#d5dfeb!important}
+html[data-appearance-mode="light"] th{background:#edf2f8!important;color:#4f6177!important}
+html[data-appearance-mode="light"] td{color:#24364d!important}
+html[data-appearance-mode="light"] .phase-chip{background:#eef8e8!important;color:#3e701d!important}
+html[data-appearance-mode="light"] .hub-hero{background:radial-gradient(ellipse at 78% 35%,color-mix(in srgb,var(--accent) 15%,transparent),transparent 36%),linear-gradient(115deg,#f9fcff,#e5edf6)!important;border-color:color-mix(in srgb,var(--accent) 35%,#d0dbe8)!important;box-shadow:0 18px 45px rgba(30,52,78,.09)!important}
+html[data-appearance-mode="light"] .hub-hero h1{color:#16263d!important}
+html[data-appearance-mode="light"] .hub-hero h1 span{color:var(--accent)!important}
+html[data-appearance-mode="light"] .hub-hero p,
+html[data-appearance-mode="light"] .hero-local-note,
+html[data-appearance-mode="light"] .local-save-indicator{color:#556981!important}
+html[data-appearance-mode="light"] .hub-hero:after{opacity:.08}
+html[data-appearance-mode="light"] .hero-visual-caption{color:#697e96}
+html[data-appearance-mode="light"] .appearance-preview,
+html[data-appearance-mode="light"] .palette-option,
+html[data-appearance-mode="light"] .draft-resume,
+html[data-appearance-mode="light"] .odds-recommendation{background:#f6f9fd!important;color:#273b54!important;border-color:rgba(34,55,83,.16)!important}
+html[data-appearance-mode="light"] .palette-option.active{background:color-mix(in srgb,var(--accent) 9%,white)!important}
+html[data-appearance-mode="light"] .workspace-nav button.active{color:#142237!important}
+html[data-appearance-mode="light"] .empty-hub{background:#fff!important;color:#17263b!important;border-color:#c5d2e1!important}
 </style>
 </head>
 <body>
-  <header>
+  <header class="app-header">
     <div class="brand">
-      <span>⚽ لیگ فیفا PS5</span>
-      <span class="badge" id="modeBadge">حالت: ترکیبی</span>
+      <span>⚽ FIFA PS5 <small>ARENA</small></span>
+      <span class="badge">TOURNAMENT MANAGER</span>
     </div>
-    <nav>
-      <button class="active" data-tab="setup">تنظیمات</button>
-      <button data-tab="league">جدول لیگ</button>
-      <button data-tab="fixtures">بازی‌ها</button>
-      <button data-tab="bracket">حذفی</button>
-      <button data-tab="stats">آمار</button>
-    </nav>
+    <div class="global-nav">
+      <button type="button" class="active" data-app-view="home">تورنمنت‌های من</button>
+      <button type="button" data-app-view="create">＋ تورنمنت جدید</button>
+      <button type="button" data-app-view="settings">تنظیمات</button>
+    </div>
   </header>
-
-  <main>
-    <!-- SETUP -->
-    <section id="tab-setup" class="active">
-      <div class="card appearance-card">
-        <div class="toolbar"><div><h2 style="margin:0">استایل و فضای گیمینگ</h2><div class="muted">تم دلخواهت را انتخاب کن؛ تغییرات فقط روی همین مرورگر ذخیره می‌شوند.</div></div><span class="badge" id="appearanceModeLabel">حالت تاریک</span></div>
-        <div class="appearance-mode-row">
-          <span class="appearance-label">حالت نمایش</span>
-          <div class="appearance-mode-switch" role="group" aria-label="حالت روشن یا تاریک">
-            <button type="button" class="appearance-mode-btn active" data-appearance-mode="dark">☾ تاریک</button>
-            <button type="button" class="appearance-mode-btn" data-appearance-mode="light">☀ روشن</button>
+  <main class="app-main">
+    <div id="app-home" class="app-screen active">
+      <section class="hub-hero">
+        <div class="hub-hero-copy">
+          <div class="eyebrow">THE ULTIMATE LOCAL TOURNAMENT MANAGER</div>
+          <h1>رقابت را بساز. <span>قهرمان را مشخص کن.</span></h1>
+          <p>مدیریت حرفه‌ای لیگ‌ها، جام‌های حذفی و تورنمنت‌های دوستانه؛ با کنترل کامل مسابقات و ذخیره‌سازی خصوصی روی دستگاه خودت.</p>
+          <div class="hero-actions">
+            <button type="button" class="primary hero-create" id="newTournamentHomeBtn">＋ ساخت تورنمنت جدید</button>
+            <span class="hero-local-note"><span class="storage-led"></span> بدون سرور · ذخیره روی دستگاه</span>
           </div>
         </div>
-        <div class="appearance-label" style="margin:14px 0 9px">پالت رنگی گیمری</div>
-        <div class="palette-grid" id="paletteGrid">
-          <button type="button" class="palette-option active" data-palette="cyber" aria-pressed="true"><span class="palette-swatches"><i style="background:#27e0d0"></i><i style="background:#4c8dff"></i><i style="background:#c5ff4a"></i></span><strong>Cyber Arena</strong><small>فیروزه‌ای · آبی نئونی</small></button>
-          <button type="button" class="palette-option" data-palette="purple"><span class="palette-swatches"><i style="background:#b56cff"></i><i style="background:#ff4fd8"></i><i style="background:#62d8ff"></i></span><strong>Neon Pulse</strong><small>بنفش · صورتی نئونی</small></button>
-          <button type="button" class="palette-option" data-palette="red"><span class="palette-swatches"><i style="background:#ff4d5e"></i><i style="background:#ff8a3d"></i><i style="background:#ffd166"></i></span><strong>Inferno</strong><small>قرمز · نارنجی آتشین</small></button>
-          <button type="button" class="palette-option" data-palette="green"><span class="palette-swatches"><i style="background:#a3ff12"></i><i style="background:#00d68f"></i><i style="background:#5eead4"></i></span><strong>Toxic Rush</strong><small>سبز اسیدی · زمردی</small></button>
-          <button type="button" class="palette-option" data-palette="gold"><span class="palette-swatches"><i style="background:#f5c451"></i><i style="background:#e69a36"></i><i style="background:#f5e6bd"></i></span><strong>Royal Gold</strong><small>طلایی · کهربایی</small></button>
-          <button type="button" class="palette-option" data-palette="ice"><span class="palette-swatches"><i style="background:#8bd5ff"></i><i style="background:#647bff"></i><i style="background:#c6f3ff"></i></span><strong>Arctic Ice</strong><small>یخی · آبی الکتریکی</small></button>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-ring hero-ring-one"></div><div class="hero-ring hero-ring-two"></div>
+          <div class="hero-ball">⚽</div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+          <div class="hero-visual-caption">MATCH DAY / READY</div>
         </div>
-        <div class="appearance-preview" id="appearancePreview"><span class="preview-dot"></span><span>پیش‌نمایش تم فعال</span><span class="preview-chip">MATCH READY</span></div>
+      </section>
+      <div class="hub-section-heading">
+        <div><div class="eyebrow">YOUR COMPETITIONS</div><h2>تورنتمنت‌های من</h2><p class="muted">هر تورنمنت فضای مستقل و تاریخچهٔ مخصوص خودش را دارد.</p></div>
+        <button type="button" class="primary" id="newTournamentListBtn">＋ تورنمنت جدید</button>
       </div>
-      <div class="card ui-scale-card">
-        <div class="toolbar"><div><h2 style="margin:0">اندازه و نمایش صفحه</h2><div class="muted">چیدمان را متناسب با گوشی یا سلیقه‌ات تنظیم کن.</div></div><span class="badge" id="uiScaleValue">۱۰۰٪</span></div>
-        <div class="ui-scale-controls">
-          <button type="button" id="uiScaleDown" aria-label="کوچک‌تر کردن رابط">−</button>
-          <input type="range" id="uiScaleRange" min="80" max="120" step="5" value="100" aria-label="اندازه رابط کاربری" />
-          <button type="button" id="uiScaleUp" aria-label="بزرگ‌تر کردن رابط">+</button>
-          <button type="button" id="uiScaleReset">پیش‌فرض</button>
-        </div>
-        <div class="muted ui-scale-hint">کوچک‌تر: محتوای بیشتری در صفحه دیده می‌شود؛ بزرگ‌تر: نوشته‌ها و دکمه‌ها خواناتر می‌شوند. این تنظیم فقط روی همین مرورگر ذخیره می‌شود.</div>
+      <div class="hub-metrics" id="hubMetrics"></div>
+      <div id="tournamentList" class="tournament-grid"></div>
+      <div id="draftResume" class="draft-resume" hidden></div>
+    </div>
+
+    <div id="app-create" class="app-screen">
+      <div class="screen-topline">
+        <button type="button" class="ghost-btn" id="cancelCreateBtn">← بازگشت به تورنمنت‌ها</button>
+        <span class="badge">ساخت فضای مستقل</span>
       </div>
+      <section id="tab-setup" class="active">
+      <div class="card create-intro-card">
+        <div class="eyebrow">NEW TOURNAMENT · FIFA PS5</div>
+        <h2>ساخت تورنمنت اختصاصی</h2>
+        <p class="muted">برای هر رقابت یک فضای مستقل ساخته می‌شود. نام، بازیکنان، تیم‌ها، قوانین و تمام نتایج فقط متعلق به همین تورنمنت خواهند بود.</p>
+        <label for="tournamentNameInput">نام تورنمنت</label>
+        <input id="tournamentNameInput" type="text" maxlength="70" placeholder="مثلاً جام دوستانه زمستان ۱۴۰۵" />
+      </div>
+
       <div class="card">
-        <h2>تنظیمات تورنمنت</h2>
+        <h2>قوانین و ساختار مسابقات</h2>
         <div class="grid-2">
           <div>
             <label>تعداد نفرات (۲ تا ۱۲ نفر)</label>
@@ -544,25 +698,84 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
           <h3 style="margin:0">اسامی بازیکنان و تیم‌ها</h3>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button type="button" id="fillSampleTeamsBtn">پر کردن تیم‌های پیشنهادی</button>
-            <button type="button" class="primary" id="generateBtn">ساخت برنامه و قرعه‌کشی</button>
+            <button type="button" class="primary" id="generateBtn">ساخت تورنمنت و شروع مسابقات</button>
           </div>
         </div>
         <div class="players-grid" id="playersContainer"></div>
       </div>
 
-      <div class="card">
-        <h3>پشتیبان‌گیری و ریست</h3>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button type="button" id="exportJsonBtn">دانلود بکاپ JSON</button>
-          <button type="button" id="importJsonBtn">وارد کردن JSON</button>
-          <input type="file" id="importFileInput" accept=".json" style="display:none" />
-          <button type="button" class="danger" id="resetAllBtn">پاک کردن همه اطلاعات</button>
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
-    <!-- LEAGUE -->
-    <section id="tab-league">
+    <div id="app-settings" class="app-screen">
+      <div class="screen-topline">
+        <div><div class="eyebrow">PREFERENCES & DEVICE DATA</div><h1>تنظیمات برنامه</h1></div>
+        <button type="button" class="ghost-btn" id="settingsBackBtn">← بازگشت</button>
+      </div>
+      <div class="card appearance-card">
+        <div class="toolbar"><div><h2 style="margin:0">استایل و فضای گیمینگ</h2><div class="muted">تم دلخواهت را انتخاب کن؛ تغییرات فقط روی همین مرورگر ذخیره می‌شوند.</div></div><span class="badge" id="appearanceModeLabel">حالت تاریک</span></div>
+        <div class="appearance-mode-row">
+          <span class="appearance-label">حالت نمایش</span>
+          <div class="appearance-mode-switch" role="group" aria-label="حالت روشن یا تاریک">
+            <button type="button" class="appearance-mode-btn active" data-appearance-mode="dark">☾ تاریک</button>
+            <button type="button" class="appearance-mode-btn" data-appearance-mode="light">☀ روشن</button>
+          </div>
+        </div>
+        <div class="appearance-label" style="margin:14px 0 9px">پالت رنگی گیمری</div>
+        <div class="palette-grid" id="paletteGrid">
+          <button type="button" class="palette-option active" data-palette="cyber" aria-pressed="true"><span class="palette-swatches"><i style="background:#27e0d0"></i><i style="background:#4c8dff"></i><i style="background:#c5ff4a"></i></span><strong>Cyber Arena</strong><small>فیروزه‌ای · آبی نئونی</small></button>
+          <button type="button" class="palette-option" data-palette="purple"><span class="palette-swatches"><i style="background:#b56cff"></i><i style="background:#ff4fd8"></i><i style="background:#62d8ff"></i></span><strong>Neon Pulse</strong><small>بنفش · صورتی نئونی</small></button>
+          <button type="button" class="palette-option" data-palette="red"><span class="palette-swatches"><i style="background:#ff4d5e"></i><i style="background:#ff8a3d"></i><i style="background:#ffd166"></i></span><strong>Inferno</strong><small>قرمز · نارنجی آتشین</small></button>
+          <button type="button" class="palette-option" data-palette="green"><span class="palette-swatches"><i style="background:#a3ff12"></i><i style="background:#00d68f"></i><i style="background:#5eead4"></i></span><strong>Toxic Rush</strong><small>سبز اسیدی · زمردی</small></button>
+          <button type="button" class="palette-option" data-palette="gold"><span class="palette-swatches"><i style="background:#f5c451"></i><i style="background:#e69a36"></i><i style="background:#f5e6bd"></i></span><strong>Royal Gold</strong><small>طلایی · کهربایی</small></button>
+          <button type="button" class="palette-option" data-palette="ice"><span class="palette-swatches"><i style="background:#8bd5ff"></i><i style="background:#647bff"></i><i style="background:#c6f3ff"></i></span><strong>Arctic Ice</strong><small>یخی · آبی الکتریکی</small></button>
+        </div>
+        <div class="appearance-preview" id="appearancePreview"><span class="preview-dot"></span><span>پیش‌نمایش تم فعال</span><span class="preview-chip">MATCH READY</span></div>
+      </div>
+      
+      <div class="card ui-scale-card">
+        <div class="toolbar"><div><h2 style="margin:0">اندازه و نمایش صفحه</h2><div class="muted">چیدمان را متناسب با گوشی یا سلیقه‌ات تنظیم کن.</div></div><span class="badge" id="uiScaleValue">۱۰۰٪</span></div>
+        <div class="ui-scale-controls">
+          <button type="button" id="uiScaleDown" aria-label="کوچک‌تر کردن رابط">−</button>
+          <input type="range" id="uiScaleRange" min="80" max="120" step="5" value="100" aria-label="اندازه رابط کاربری" />
+          <button type="button" id="uiScaleUp" aria-label="بزرگ‌تر کردن رابط">+</button>
+          <button type="button" id="uiScaleReset">پیش‌فرض</button>
+        </div>
+        <div class="muted ui-scale-hint">کوچک‌تر: محتوای بیشتری در صفحه دیده می‌شود؛ بزرگ‌تر: نوشته‌ها و دکمه‌ها خواناتر می‌شوند. این تنظیم فقط روی همین مرورگر ذخیره می‌شود.</div>
+      </div>
+      
+      
+      <div class="card local-data-card">
+        <div class="eyebrow">LOCAL-FIRST STORAGE</div>
+        <h2>اطلاعات و پشتیبان‌گیری</h2>
+        <p class="muted">تمام تورنمنت‌ها روی همین دستگاه و داخل حافظهٔ مرورگر ذخیره می‌شوند. هیچ حساب کاربری، دیتابیس یا سرور ذخیره‌سازی برای نتایج استفاده نمی‌شود. برای انتقال به دستگاه دیگر، فایل پشتیبان بگیر.</p>
+        <div class="local-storage-status"><span class="storage-led"></span><strong>ذخیره‌سازی محلی فعال است</strong><span class="muted">اطلاعات به‌صورت خودکار ذخیره می‌شوند.</span></div>
+        <div class="settings-actions">
+          <button type="button" class="primary" id="exportJsonBtn">دانلود پشتیبان همهٔ تورنمنت‌ها</button>
+          <button type="button" id="importJsonBtn">بازیابی از فایل پشتیبان</button>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display:none" />
+          <button type="button" class="danger" id="resetAllBtn">حذف همهٔ اطلاعات این دستگاه</button>
+        </div>
+        <div class="muted">حذف داده‌های مرورگر یا تعویض گوشی می‌تواند اطلاعات محلی را از بین ببرد؛ فایل پشتیبان را در جای امن نگه دار.</div>
+      </div>
+    </div>
+
+    <div id="app-workspace" class="app-screen">
+      <div class="workspace-heading">
+        <div class="workspace-heading-main">
+          <button type="button" class="ghost-btn" id="backToTournamentsBtn">← همهٔ تورنمنت‌ها</button>
+          <div><div class="eyebrow">TOURNAMENT WORKSPACE</div><h1 id="activeTournamentTitle">تورنمنت</h1><span class="badge" id="modeBadge">حالت: ترکیبی</span></div>
+        </div>
+        <div class="workspace-tools"><span class="local-save-indicator"><span class="storage-led"></span> ذخیرهٔ خودکار محلی</span><button type="button" class="ghost-btn" id="workspaceSettingsBtn">تنظیمات ظاهری</button></div>
+      </div>
+      <nav class="workspace-nav">
+        <button class="active" type="button" data-tab="fixtures">مسابقات</button>
+        <button type="button" data-tab="league">جدول رده‌بندی</button>
+        <button type="button" data-tab="bracket">مرحلهٔ حذفی</button>
+        <button type="button" data-tab="stats">تحلیل و آمار</button>
+      </nav>
+      <div class="workspace-content">
+        <section id="tab-league">
       <div class="card">
         <div class="toolbar">
           <h2 style="margin:0">جدول رده‌بندی بازیکنان</h2>
@@ -648,10 +861,13 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
         <div class="card analytics-card" style="margin-top:16px"><div class="toolbar"><h3 style="margin:0">شانس قهرمانی لیگ</h3><span class="badge">شبیه‌سازی آماری</span></div><p class="muted" id="oddsSummary">با ثبت نتایج، احتمال قهرمانی محاسبه می‌شود.</p><div id="championshipOdds"></div></div>
       </div>
     </section>
+  
+      </div>
+    </div>
   </main>
-
   <script>
     const STORAGE_KEY = 'fifa_ps5_league_v5';
+    const WORKSPACE_KEY = 'fifa_ps5_tournaments_workspace_v2';
     const SAMPLE_TEAMS = [
       'رئال مادرید', 'منچستر سیتی', 'بایرن مونیخ', 'لیورپول',
       'اینتر', 'آرسنال', 'بارسلونا', 'پاری سن ژرمن',
@@ -707,7 +923,46 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
       };
     }
 
-    let state = loadState();
+    function cloneData(value){return JSON.parse(JSON.stringify(value));}
+    function newLocalId(){return 't_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);}
+    function normalizeTournamentData(raw){
+      const base=createDefaultState(),source=raw&&typeof raw==='object'?raw:{};
+      return {...base,...source,
+        players:Array.isArray(source.players)?source.players:base.players,
+        leagueMatches:Array.isArray(source.leagueMatches)?source.leagueMatches:[],
+        leagueArchiveMatches:Array.isArray(source.leagueArchiveMatches)?source.leagueArchiveMatches:[],
+        knockoutRounds:Array.isArray(source.knockoutRounds)?source.knockoutRounds:[],
+        leagueScheduledTotal:Number(source.leagueScheduledTotal)||0,
+        leagueArchived:Boolean(source.leagueArchived)
+      };
+    }
+    function loadWorkspace(){
+      try{
+        const saved=JSON.parse(localStorage.getItem(WORKSPACE_KEY)||'null');
+        if(saved&&Array.isArray(saved.tournaments)){
+          saved.tournaments=saved.tournaments.map(t=>({...t,id:t.id||newLocalId(),title:String(t.title||'تورنمنت بدون نام'),data:normalizeTournamentData(t.data),createdAt:t.createdAt||new Date().toISOString(),updatedAt:t.updatedAt||t.createdAt||new Date().toISOString()}));
+          return {...saved,version:2,activeTournamentId:null,draft:saved.draft?normalizeTournamentData(saved.draft):null,tournaments:saved.tournaments};
+        }
+      }catch(err){console.warn('Workspace data could not be parsed; legacy data was left untouched.',err);}
+      // One-time migration: import the previous single-tournament localStorage object as a standalone tournament.
+      try{
+        const legacy=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null');
+        if(legacy&&Array.isArray(legacy.players)){
+          const now=new Date().toISOString();
+          const migrated={version:2,tournaments:[{id:'legacy_'+newLocalId(),title:'تورنمنت قبلی',data:normalizeTournamentData(legacy),createdAt:now,updatedAt:now}],activeTournamentId:null,draft:null,draftTitle:''};
+          localStorage.setItem(WORKSPACE_KEY,JSON.stringify(migrated));
+          return migrated;
+        }
+      }catch(err){console.warn('Legacy tournament migration did not complete; source data was preserved.',err);}
+      return{version:2,tournaments:[],activeTournamentId:null,draft:null,draftTitle:''};
+    }
+    let workspace=loadWorkspace();
+    let activeTournamentId=null;
+    state=workspace.draft?normalizeTournamentData(workspace.draft):createDefaultState();
+    let settingsReturnView='home';
+
+
+    let state;
 
     const APPEARANCE_KEY='fifa_ps5_appearance_v1';
     const PALETTES=['cyber','purple','red','green','gold','ice'];
@@ -752,18 +1007,21 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
       if(range)range.value=String(scale);
       if(label)label.textContent=scale.toLocaleString('fa-IR')+'٪';
     }
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return createDefaultState();
-        return { ...createDefaultState(), ...JSON.parse(raw) };
-      } catch {
-        return createDefaultState();
-      }
-    }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function persistWorkspace(showError=false){
+      try{localStorage.setItem(WORKSPACE_KEY,JSON.stringify(workspace));return true;}
+      catch(err){console.error('Local tournament storage failed',err);if(showError)alert('ذخیره‌سازی محلی ناموفق بود. فضای آزاد مرورگر را بررسی و از تورنمنت‌ها پشتیبان بگیر.');return false;}
+    }
+    function saveState(){
+      if(activeTournamentId){
+        const record=workspace.tournaments.find(t=>t.id===activeTournamentId);
+        if(record){record.data=cloneData(state);record.updatedAt=new Date().toISOString();workspace.activeTournamentId=activeTournamentId;}
+      }else if(document.getElementById('app-create')?.classList.contains('active')){
+        workspace.draft=cloneData(state);
+        const title=document.getElementById('tournamentNameInput')?.value?.trim();
+        workspace.draftTitle=title||workspace.draftTitle||'تورنمنت جدید';
+      }
+      persistWorkspace(false);
     }
 
     function syncPlayersArray() {
@@ -1204,14 +1462,132 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
     }
     function escapeAttr(s) { return escapeHtml(s); }
 
-    document.querySelectorAll('nav button').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        document.querySelectorAll('main section').forEach(s => s.classList.remove('active'));
-        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-      });
+
+    function modeLabel(mode){return mode==='league'?'لیگ':mode==='knockout'?'حذفی':'ترکیبی';}
+    function tournamentProgress(data){
+      const matches=[...(data.leagueArchiveMatches||[]),...(data.leagueMatches||[])];
+      const played=matches.filter(m=>m.homeGoals!==''&&m.awayGoals!=='').length;
+      const total=Number(data.leagueScheduledTotal)||matches.length;
+      return{played,total,percent:total?Math.min(100,Math.round(played/total*100)):0,remaining:Math.max(0,total-played)};
+    }
+    function renderTournamentDashboard(){
+      const list=document.getElementById('tournamentList');
+      const metrics=document.getElementById('hubMetrics');
+      if(!list||!metrics)return;
+      const all=workspace.tournaments||[];
+      const totalPlayed=all.reduce((sum,t)=>sum+tournamentProgress(t.data).played,0);
+      const totalPlayers=all.reduce((sum,t)=>sum+(t.data.players?.length||0),0);
+      metrics.innerHTML=`<div class="hub-metric"><strong>${all.length.toLocaleString('fa-IR')}</strong><span>تورنمنت مستقل</span></div><div class="hub-metric"><strong>${totalPlayed.toLocaleString('fa-IR')}</strong><span>مسابقهٔ ثبت‌شده</span></div><div class="hub-metric"><strong>${totalPlayers.toLocaleString('fa-IR')}</strong><span>مجموع جایگاه‌های بازیکنان در تورنمنت‌ها</span></div>`;
+      if(!all.length){
+        list.innerHTML='<div class="empty-hub"><div class="empty-icon">🏆</div><h3>هنوز تورنمنتی نساخته‌ای</h3><p class="muted">اولین رقابتت را بساز؛ همهٔ نتایج و تنظیمات در یک فضای مستقل نگهداری می‌شوند.</p><button type="button" class="primary" id="emptyCreateBtn">ساخت اولین تورنمنت</button></div>';
+      }else{
+        list.innerHTML=all.slice().sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt)).map(t=>{
+          const p=tournamentProgress(t.data),date=new Date(t.updatedAt||t.createdAt).toLocaleDateString('fa-IR');
+          const status=t.data.leagueArchived?'لیگ بایگانی‌شده':p.remaining===0&&p.total>0?'مسابقات لیگ کامل':'در جریان';
+          const count=t.data.players?.length||0,teams=(t.data.players||[]).reduce((n,x)=>n+(x.teams?.length||0),0);
+          return `<article class="tournament-card">
+            <div class="tournament-card-top"><div><h3>${escapeHtml(t.title)}</h3><div class="tournament-meta">${modeLabel(t.data.mode)} · ${count.toLocaleString('fa-IR')} بازیکن · ${teams.toLocaleString('fa-IR')} تیم</div></div><span class="tournament-status">${status}</span></div>
+            <div class="tournament-progress"><i style="width:${p.percent}%"></i></div>
+            <div class="tournament-card-bottom"><span>${p.played.toLocaleString('fa-IR')} از ${p.total.toLocaleString('fa-IR')} بازی لیگ · ${p.remaining.toLocaleString('fa-IR')} باقی‌مانده</span><span>آخرین تغییر: ${date}</span></div>
+            <div class="tournament-actions"><button type="button" class="primary" data-tournament-action="open" data-tournament-id="${escapeAttr(t.id)}">ورود به تورنمنت</button><button type="button" data-tournament-action="duplicate" data-tournament-id="${escapeAttr(t.id)}">ساخت نسخهٔ مستقل</button><button type="button" class="danger" data-tournament-action="delete" data-tournament-id="${escapeAttr(t.id)}">حذف</button></div>
+          </article>`;
+        }).join('');
+      }
+      const draft=document.getElementById('draftResume');
+      if(workspace.draft){
+        draft.hidden=false;
+        draft.innerHTML=`<span><strong>پیش‌نویس ذخیره‌شده:</strong> ${escapeHtml(workspace.draftTitle||'تورنمنت جدید')} <small class="muted">· هنوز به فهرست تورنمنت‌ها اضافه نشده</small></span><button type="button" class="primary" id="resumeDraftBtn">ادامه ساخت</button>`;
+      }else{draft.hidden=true;draft.innerHTML='';}
+    }
+    function updateWorkspaceHeading(){
+      const record=workspace.tournaments.find(t=>t.id===activeTournamentId);
+      const title=document.getElementById('activeTournamentTitle');
+      if(title)title.textContent=record?.title||'تورنمنت';
+    }
+    function showAppView(view){
+      document.querySelectorAll('.app-screen').forEach(el=>el.classList.toggle('active',el.id==='app-'+view));
+      document.querySelectorAll('[data-app-view]').forEach(btn=>btn.classList.toggle('active',btn.dataset.appView===view));
+      if(view==='home')renderTournamentDashboard();
+      if(view==='workspace')updateWorkspaceHeading();
+    }
+    function switchWorkspaceTab(tab){
+      document.querySelectorAll('.workspace-nav button[data-tab]').forEach(btn=>btn.classList.toggle('active',btn.dataset.tab===tab));
+      document.querySelectorAll('#app-workspace .workspace-content>section').forEach(sec=>sec.classList.toggle('active',sec.id==='tab-'+tab));
+    }
+    function goHome(){
+      if(activeTournamentId)saveState();
+      activeTournamentId=null;workspace.activeTournamentId=null;persistWorkspace(false);
+      showAppView('home');
+    }
+    function startNewTournament(resume=false){
+      if(activeTournamentId)saveState();
+      activeTournamentId=null;workspace.activeTournamentId=null;
+      if(resume&&workspace.draft){state=normalizeTournamentData(workspace.draft);}
+      else{state=createDefaultState();workspace.draft=null;workspace.draftTitle='';}
+      const name=document.getElementById('tournamentNameInput');
+      if(name)name.value=resume?(workspace.draftTitle||'تورنمنت جدید'):'';
+      renderAll();showAppView('create');
+      if(!resume){workspace.draft=cloneData(state);workspace.draftTitle='';persistWorkspace(false);}
+    }
+    function openTournament(id){
+      const record=workspace.tournaments.find(t=>t.id===id);if(!record)return;
+      if(activeTournamentId)saveState();
+      activeTournamentId=id;workspace.activeTournamentId=id;state=normalizeTournamentData(cloneData(record.data));
+      renderAll();showAppView('workspace');
+      switchWorkspaceTab(state.mode==='knockout'?'bracket':'fixtures');
+      persistWorkspace(false);
+    }
+    function finishTournamentCreation(){
+      const title=(document.getElementById('tournamentNameInput')?.value||'').trim()||`تورنمنت ${workspace.tournaments.length+1}`;
+      if(!state.players.length||state.players.length<2){alert('برای ساخت تورنمنت حداقل دو بازیکن لازم است.');return;}
+      const teams=state.players.reduce((n,p)=>n+(p.teams||[]).filter(x=>(x||'').trim()).length,0);
+      if(teams<2){alert('برای ساخت مسابقات حداقل دو تیم لازم است.');return;}
+      if(state.mode==='knockout')buildKnockoutFromEntrants(getAllTeamEntrants());
+      else generateLeagueMatches({preserveResults:false});
+      const now=new Date().toISOString(),record={id:newLocalId(),title,data:cloneData(state),createdAt:now,updatedAt:now};
+      workspace.tournaments.unshift(record);workspace.draft=null;workspace.draftTitle='';activeTournamentId=record.id;workspace.activeTournamentId=record.id;
+      persistWorkspace(true);renderAll();renderTournamentDashboard();showAppView('workspace');
+      switchWorkspaceTab(state.mode==='knockout'?'bracket':'fixtures');
+    }
+    document.querySelectorAll('.workspace-nav button[data-tab]').forEach(btn=>btn.addEventListener('click',()=>switchWorkspaceTab(btn.dataset.tab)));
+    document.querySelectorAll('[data-app-view]').forEach(btn=>btn.addEventListener('click',()=>{
+      const view=btn.dataset.appView;
+      if(view==='home')goHome();
+      else if(view==='create')startNewTournament(false);
+      else if(view==='settings'){settingsReturnView=activeTournamentId?'workspace':'home';showAppView('settings');}
+    }));
+    document.getElementById('newTournamentHomeBtn').onclick=()=>startNewTournament(false);
+    document.getElementById('newTournamentListBtn').onclick=()=>startNewTournament(false);
+    document.getElementById('emptyCreateBtn')?.addEventListener('click',()=>startNewTournament(false));
+    document.getElementById('cancelCreateBtn').onclick=()=>{saveState();goHome();};
+    document.getElementById('backToTournamentsBtn').onclick=goHome;
+    document.getElementById('settingsBackBtn').onclick=()=>showAppView(settingsReturnView==='workspace'&&activeTournamentId?'workspace':'home');
+    document.getElementById('workspaceSettingsBtn').onclick=()=>{settingsReturnView='workspace';showAppView('settings');};
+    document.getElementById('tournamentList').addEventListener('click',e=>{
+      const btn=e.target.closest('[data-tournament-action]');if(!btn)return;
+      const id=btn.dataset.tournamentId,action=btn.dataset.tournamentAction,record=workspace.tournaments.find(t=>t.id===id);if(!record)return;
+      if(action==='open'){openTournament(id);return;}
+      if(action==='duplicate'){
+        const now=new Date().toISOString(),copy={id:newLocalId(),title:record.title+' (نسخه)',data:cloneData(record.data),createdAt:now,updatedAt:now};
+        workspace.tournaments.unshift(copy);persistWorkspace(true);renderTournamentDashboard();return;
+      }
+      if(action==='delete'){
+        if(!confirm(`تورنمنت «${record.title}» و تمام نتایج محلی آن حذف شود؟ این کار قابل بازگشت نیست؛ قبل از حذف می‌توانی پشتیبان بگیری.`))return;
+        workspace.tournaments=workspace.tournaments.filter(t=>t.id!==id);
+        if(activeTournamentId===id){activeTournamentId=null;workspace.activeTournamentId=null;showAppView('home');}
+        persistWorkspace(true);renderTournamentDashboard();
+      }
     });
+    document.getElementById('tournamentList').addEventListener('click',e=>{
+      if(e.target.id==='emptyCreateBtn')startNewTournament(false);
+    });
+    document.getElementById('draftResume').addEventListener('click',e=>{
+      if(e.target.closest('#resumeDraftBtn'))startNewTournament(true);
+    });
+    document.getElementById('tournamentNameInput').addEventListener('input',e=>{
+      workspace.draftTitle=e.target.value;saveState();
+    });
+
 
     document.getElementById('decPlayers').onclick = () => {
       if (state.playerCount > 2) {
@@ -1314,20 +1690,7 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
       renderAll();
     };
 
-    document.getElementById('generateBtn').onclick=()=>{
-      if(state.mode==='knockout'){
-        const pending=(state.leagueMatches||[]).filter(m=>m.homeGoals===''||m.awayGoals==='').length;
-        if(pending&&!confirm(`ساخت حذفی مستقیم، ${pending} بازی لیگ باقی‌مانده را از فهرست فعال خارج می‌کند؛ نتایج ثبت‌شده و جدول لیگ حفظ می‌شوند. ادامه می‌دهید؟`))return;
-        if(state.leagueMatches.length)archiveFinishedLeague();
-        buildKnockoutFromEntrants(getAllTeamEntrants());
-        document.querySelector('nav button[data-tab="bracket"]').click();
-      }else{
-        state.leagueArchiveMatches=[];state.leagueArchived=false;
-        generateLeagueMatches({preserveResults:false});
-        document.querySelector('nav button[data-tab="fixtures"]').click();
-      }
-      renderAll();
-    };
+    document.getElementById('generateBtn').onclick=finishTournamentCreation;
 
     document.getElementById('reshuffleBtn').onclick=()=>{
       if(state.leagueArchived)return alert('مرحلهٔ لیگ بایگانی شده است؛ برای شروع لیگ جدید از تنظیمات برنامهٔ تازه بسازید.');
@@ -1353,41 +1716,42 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
       buildKnockoutFromEntrants(getAllTeamEntrants());renderAll();
     };
 
-    document.getElementById('exportJsonBtn').onclick = () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'fifa-league-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-    };
 
-    document.getElementById('importJsonBtn').onclick = () => document.getElementById('importFileInput').click();
-    document.getElementById('importFileInput').onchange = async e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      try {
-        const parsed = JSON.parse(await file.text());
-        state = { ...createDefaultState(), ...parsed };
-        state.leagueArchiveMatches ||= [];
-        state.knockoutLegType ||= 'single';
-        state.leagueScheduledTotal ||= (state.leagueArchiveMatches.length + (state.leagueMatches || []).length);
-        state.leagueArchived = Boolean(state.leagueArchived);
-        renderAll();
-      } catch {
-        alert('فایل JSON معتبر نیست.');
-      }
+    document.getElementById('exportJsonBtn').onclick=()=>{
+      saveState();
+      const backup={format:'fifa-ps5-workspace',version:2,exportedAt:new Date().toISOString(),tournaments:workspace.tournaments.map(t=>({...t,data:cloneData(t.data)}))};
+      const blob=new Blob([JSON.stringify(backup,null,2)],{type:'application/json'});
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='fifa-ps5-all-tournaments-backup.json';a.click();URL.revokeObjectURL(url);
     };
-
-    document.getElementById('resetAllBtn').onclick = () => {
-      if (!confirm('همه اطلاعات و نتایج پاک شوند؟')) return;
-      localStorage.removeItem(STORAGE_KEY);
-      state = createDefaultState();
-      renderAll();
+    document.getElementById('importJsonBtn').onclick=()=>document.getElementById('importFileInput').click();
+    document.getElementById('importFileInput').onchange=async e=>{
+      const selected=e.target.files?.[0];if(!selected)return;
+      try{
+        const parsed=JSON.parse(await selected.text()),incoming=Array.isArray(parsed.tournaments)?parsed.tournaments:null;
+        if(incoming){
+          incoming.forEach(t=>{
+            const now=new Date().toISOString();
+            workspace.tournaments.push({id:newLocalId(),title:String(t.title||'تورنمنت واردشده'),data:normalizeTournamentData(t.data),createdAt:now,updatedAt:now});
+          });
+        }else if(Array.isArray(parsed.players)){
+          const now=new Date().toISOString();
+          workspace.tournaments.push({id:newLocalId(),title:'تورنمنت واردشده',data:normalizeTournamentData(parsed),createdAt:now,updatedAt:now});
+        }else throw new Error('Unsupported backup');
+        persistWorkspace(true);renderTournamentDashboard();alert('اطلاعات فایل به فهرست تورنمنت‌ها اضافه شد. داده‌های قبلی دست‌نخورده باقی ماندند.');
+      }catch(err){console.error(err);alert('فایل پشتیبان معتبر نیست یا ساختار آن پشتیبانی نمی‌شود.');}
+      e.target.value='';
+    };
+    document.getElementById('resetAllBtn').onclick=()=>{
+      if(!confirm('تمام تورنمنت‌ها، نتایج و پیش‌نویس‌های ذخیره‌شده روی این دستگاه حذف شوند؟ این کار قابل بازگشت نیست. قبل از ادامه پشتیبان بگیر.'))return;
+      localStorage.removeItem(WORKSPACE_KEY);localStorage.removeItem(STORAGE_KEY);
+      workspace={version:2,tournaments:[],activeTournamentId:null,draft:null,draftTitle:''};activeTournamentId=null;state=createDefaultState();
+      persistWorkspace(true);renderAll();showAppView('home');
     };
 
     renderAll();
+    renderTournamentDashboard();
+    showAppView('home');
+    if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});
   </script>
 </body>
 </html>
