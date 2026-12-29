@@ -364,6 +364,15 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
 }
 
 
+
+/* Unified esports palette and clearer probability dashboard. */
+body{background:radial-gradient(ellipse at 10% 0%,rgba(39,224,208,.12),transparent 36%),radial-gradient(ellipse at 90% 12%,rgba(76,141,255,.13),transparent 38%),#070b13}
+button.primary{background:linear-gradient(115deg,#0e9fbd,#2563eb);box-shadow:0 7px 22px rgba(39,224,208,.16)}
+.mode-pill.selected{background:linear-gradient(120deg,rgba(39,224,208,.16),rgba(76,141,255,.12));border-color:#27e0d0}
+.analytics-card{background:linear-gradient(140deg,rgba(13,29,48,.98),rgba(12,22,42,.98));border-color:rgba(39,224,208,.22)}
+.odds-fill{background:linear-gradient(90deg,#27e0d0,#4c8dff 70%,#c5ff4a)}
+.odds-recommendation{margin:10px 0 14px;padding:12px 14px;border:1px solid rgba(39,224,208,.24);border-radius:12px;background:rgba(39,224,208,.06);font-size:.86rem;line-height:1.9}
+.odds-top3{display:block;color:#9eafc3;font-size:.72rem;font-weight:500;margin-top:3px}
 </style>
 </head>
 <body>
@@ -876,6 +885,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
       const played=allLeagueMatches().filter(m=>m.homeGoals!==''&&m.awayGoals!==''),rates=new Map();
       base.forEach(p=>{let gf=0,ga=0,mp=0;played.forEach(m=>{if(m.homePlayerId===p.id){gf+=Number(m.homeGoals);ga+=Number(m.awayGoals);mp++;}else if(m.awayPlayerId===p.id){gf+=Number(m.awayGoals);ga+=Number(m.homeGoals);mp++;}});rates.set(p.id,{attack:(gf+1.5)/(mp+1),defense:(ga+1.5)/(mp+1)});});
       const wins=new Map(base.map(p=>[p.id,0]));
+      const podium=new Map(base.map(p=>[p.id,0]));
       for(let run=0;run<iterations;run++){
         const table=new Map(base.map(p=>[p.id,{id:p.id,name:p.name,pts:p.pts,gf:p.gf,ga:p.ga}]));
         remaining.forEach(m=>{const h=table.get(m.homePlayerId),a=table.get(m.awayPlayerId);if(!h||!a)return;const hr=rates.get(m.homePlayerId),ar=rates.get(m.awayPlayerId);
@@ -883,9 +893,10 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
           h.gf+=hg;h.ga+=ag;a.gf+=ag;a.ga+=hg;if(hg>ag)h.pts+=3;else if(ag>hg)a.pts+=3;else{h.pts++;a.pts++;}
         });
         const sorted=[...table.values()].sort((a,b)=>(b.pts-a.pts)||((b.gf-b.ga)-(a.gf-a.ga))||(b.gf-a.gf)||a.name.localeCompare(b.name,'fa'));
+        sorted.slice(0,Math.min(3,sorted.length)).forEach(p=>podium.set(p.id,(podium.get(p.id)||0)+1));
         if(sorted[0])wins.set(sorted[0].id,wins.get(sorted[0].id)+1);
       }
-      return{rows:base.map(p=>({...p,probability:(wins.get(p.id)||0)*100/iterations})).sort((a,b)=>b.probability-a.probability),remaining:remaining.length,iterations};
+      return{rows:base.map(p=>({...p,probability:(wins.get(p.id)||0)*100/iterations,top3Probability:(podium.get(p.id)||0)*100/iterations})).sort((a,b)=>b.probability-a.probability),remaining:remaining.length,iterations};
     }
     function renderChampionshipOdds(){
       const host=document.getElementById('championshipOdds'),summary=document.getElementById('oddsSummary');if(!host||!summary)return;
@@ -894,7 +905,10 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
       if(odds.archived){summary.innerHTML='لیگ بسته شده و بازی‌های باقی‌مانده از فهرست فعال خارج شده‌اند؛ نتایج ثبت‌شده و جدول حفظ شده‌اند. <span class="phase-chip">لیگ بایگانی‌شده</span>';host.innerHTML='<div class="muted">پس از بایگانی لیگ، شانس قهرمانی محاسبه نمی‌شود؛ چون مسابقات باقی‌مانده دیگر فعال نیستند.</div>';return;}
       if(odds.completed&&odds.tied)summary.textContent='تمام مسابقات لیگ ثبت شده‌اند؛ صدر جدول از نظر امتیاز، تفاضل گل و گل زده برابر است.';
       else summary.innerHTML=`بر اساس ${odds.remaining} بازی باقی‌مانده، نتایج ثبت‌شده و ${odds.iterations.toLocaleString('fa-IR')} شبیه‌سازی مستقل. <span class="phase-chip">${odds.completed?'لیگ پایان‌یافته':'لیگ در جریان'}</span>`;
-      host.innerHTML=odds.rows.map((p,i)=>`<div class="odds-row"><div class="odds-name">${i+1}. ${escapeHtml(p.name)}</div><div class="odds-track"><div class="odds-fill" style="width:${Number(p.probability||0).toFixed(2)}%"></div></div><div class="odds-pct">${p.probability==null?'نامشخص':p.probability.toFixed(1)+'٪'}</div></div>`).join('')+'<div class="odds-foot">تخمین با میانگین گل زده و خوردهٔ بازیکنان و شبیه‌سازی پواسون؛ معیار رتبه‌بندی امتیاز، تفاضل گل و گل زده است. درصدها تخمینی‌اند، نه تضمین نتیجه.</div>';
+      const recommendation=odds.remaining>0
+        ? `<div class="odds-recommendation"><strong>پیشنهاد برنامه:</strong> هنوز ${odds.remaining} مسابقه از لیگ باقی مانده است. اگر هدف تعیین قهرمان بر اساس کل برنامه است، بهتر است این بازی‌ها ثبت شوند؛ ورود زودهنگام به حذفی، شانس قهرمانی لیگ را قطعی نمی‌کند.</div>`
+        : '<div class="odds-recommendation">برنامهٔ لیگ مسابقهٔ ثبت‌نشدهٔ فعالی ندارد.</div>';
+      host.innerHTML=recommendation+odds.rows.map((p,i)=>`<div class="odds-row"><div class="odds-name">${i+1}. ${escapeHtml(p.name)}<small class="odds-top3">شانس حضور در سه نفر اول: ${p.top3Probability==null?'—':p.top3Probability.toFixed(1)+'٪'}</small></div><div class="odds-track"><div class="odds-fill" style="width:${Number(p.probability||0).toFixed(2)}%"></div></div><div class="odds-pct">${p.probability==null?'نامشخص':p.probability.toFixed(1)+'٪'}</div></div>`).join('')+'<div class="odds-foot">تخمین با میانگین گل زده و خوردهٔ بازیکنان و شبیه‌سازی پواسون؛ معیار رتبه‌بندی امتیاز، تفاضل گل و گل زده است. «شانس قهرمانی» احتمال رتبهٔ اول و «شانس سه نفر اول» احتمال قرارگرفتن در رتبه‌های اول تا سوم است. درصدها تخمینی‌اند، نه تضمین نتیجه.</div>';
     }
 
     function renderAll() {
