@@ -1166,7 +1166,7 @@ button.primary{background:linear-gradient(115deg,#0e9fbd,#2563eb);box-shadow:0 7
     document.getElementById('qualifiersSelect').onchange = e => { state.qualifiers = Number(e.target.value); renderAll(); };
     document.getElementById('knockoutTypeSelect').onchange=e=>{state.knockoutLegType=e.target.value;renderAll();};
     document.getElementById('leagueTypeSelect').onchange=e=>{
-      if(state.leagueArchived&&(state.leagueArchiveMatches||[]).length){alert('مرحلهٔ لیگ بایگانی شده است. برای تغییر رفت‌وبرگشت، برنامهٔ لیگ تازه بسازید.');e.target.value=state.leagueType;return;}
+      if(state.leagueArchived){alert('مرحلهٔ لیگ بایگانی شده است. برای تغییر رفت‌وبرگشت، از تنظیمات برنامهٔ لیگ تازه بسازید.');e.target.value=state.leagueType;return;}
       state.leagueType=e.target.value;
       if(state.leagueMatches.length)generateLeagueMatches({preserveResults:true});
       renderAll();
@@ -1235,7 +1235,7 @@ button.primary{background:linear-gradient(115deg,#0e9fbd,#2563eb);box-shadow:0 7
     };
 
     document.getElementById('reshuffleBtn').onclick=()=>{
-      if(state.leagueArchived)return alert('مرحلهٔ لیگ بایگانی شده است؛ از تنظیمات برنامهٔ تازه بسازید.');
+      if(state.leagueArchived)return alert('مرحلهٔ لیگ بایگانی شده است؛ برای شروع لیگ جدید از تنظیمات برنامهٔ تازه بسازید.');
       if(!confirm('قرعه‌کشی مجدد نتایج فعلی لیگ را پاک می‌کند. ادامه می‌دهید؟'))return;
       generateLeagueMatches({preserveResults:false});renderAll();
     };
