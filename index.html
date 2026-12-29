@@ -155,8 +155,14 @@
     .ko-inputs input { width: 52px; text-align: center; padding: 6px; font-weight: 700; }
     .ko-tag { font-size: 0.72rem; color: var(--muted); }
 
-    .bracket { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 10px; }
-    .round { min-width: 280px; flex: 1; }
+    /* Stable desktop knockout columns: overflow stays inside the bracket region. */
+    .bracket{display:flex;align-items:flex-start;gap:18px;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;padding:4px 2px 14px;overscroll-behavior-x:contain;scrollbar-width:thin}
+    .round{flex:0 0 320px;width:320px;min-width:320px;max-width:360px}
+    .round .ko-card{width:100%;min-width:0}
+    .ko-row{min-width:0}
+    .ko-meta{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+    .ko-inputs{flex:0 0 auto}
+    .ko-leg-title{margin:8px 0 5px;padding:6px 9px;border-radius:8px;background:rgba(67,213,255,.09);color:#65ddff;font-size:.78rem;font-weight:800}
     .round-title { text-align: center; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
@@ -960,9 +966,9 @@
                   </div>
                 </div>
                 ${isDouble ? `
-                  <div class="ko-leg-title">بازی برگشت</div>
-                  <div class="ko-row ${aWin ? 'winner-row' : ''}"><div class="ko-meta"><strong>${escapeHtml(aLabel)}</strong><span class="player-tag">${escapeHtml(m.a?.sub || '')}</span></div><div class="ko-inputs"><span class="ko-tag">گل</span><input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${aLeg2}" data-r="${rIdx}" data-m="${mIdx}" data-f="hg2" class="ko-score" /></div></div>
-                  <div class="ko-row ${bWin ? 'winner-row' : ''}"><div class="ko-meta"><strong>${escapeHtml(bLabel)}</strong><span class="player-tag">${escapeHtml(m.b?.sub || '')}</span></div><div class="ko-inputs"><span class="ko-tag">گل</span><input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${bLeg2}" data-r="${rIdx}" data-m="${mIdx}" data-f="ag2" class="ko-score" /></div></div>
+                  <div class="ko-leg-title">بازی برگشت · میزبان: ${escapeHtml(bLabel)}</div>
+                  <div class="ko-row ${aWin ? 'winner-row' : ''}"><div class="ko-meta"><strong>${escapeHtml(aLabel)}</strong><span class="player-tag">${escapeHtml(m.a?.sub || '')} · مهمان</span></div><div class="ko-inputs"><span class="ko-tag">گل</span><input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${aLeg2}" data-r="${rIdx}" data-m="${mIdx}" data-f="hg2" class="ko-score" /></div></div>
+                  <div class="ko-row ${bWin ? 'winner-row' : ''}"><div class="ko-meta"><strong>${escapeHtml(bLabel)}</strong><span class="player-tag">${escapeHtml(m.b?.sub || '')} · میزبان</span></div><div class="ko-inputs"><span class="ko-tag">گل</span><input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${bLeg2}" data-r="${rIdx}" data-m="${mIdx}" data-f="ag2" class="ko-score" /></div></div>
                   ${hasLeg1 && hasLeg2 ? `<div class="pen-note">مجموع دو بازی: ${escapeHtml(aLabel)} ${aggregateA} - ${aggregateB} ${escapeHtml(bLabel)}</div>` : '<div class="muted" style="padding:6px 2px">برای تعیین صعودکننده، نتیجه هر دو بازی را وارد کنید.</div>'}
                 ` : ''}
                 ${m.winner ? `<div class="pen-note" style="color:var(--accent-2)">صعودکننده: ${escapeHtml(m.winner.label)} (${escapeHtml(m.winner.sub || '')})</div>` : ''}
