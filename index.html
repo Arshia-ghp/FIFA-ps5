@@ -88,12 +88,15 @@
     .stepper { display: inline-flex; align-items: center; gap: 8px; }
     .stepper span { min-width: 34px; text-align: center; font-weight: 700; font-size: 1.05rem; }
 
-    .mode-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .mode-pills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
     .mode-pill {
-      padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border);
+      padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
       background: #0c1328; cursor: pointer; font-weight: 600;
+      display: flex; flex-direction: column; gap: 4px;
     }
     .mode-pill.selected { border-color: var(--accent); background: rgba(56,189,248,0.16); color: var(--accent); }
+    .mode-count { font-size: 0.84rem; color: var(--accent-2); font-weight: 700; }
+    .mode-sub { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
 
     .team-inputs { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
     .team-row { display: flex; gap: 6px; align-items: center; }
@@ -180,12 +183,25 @@
         </div>
 
         <div style="margin-top: 14px;">
-          <label>نوع تورنمنت</label>
+          <label>نوع تورنمنت و تعداد کل بازی‌های تخمینی</label>
           <div class="mode-pills" id="modePills">
-            <div class="mode-pill" data-mode="league">فقط لیگ</div>
-            <div class="mode-pill" data-mode="knockout">فقط حذفی</div>
-            <div class="mode-pill selected" data-mode="hybrid">ترکیبی (لیگ + حذفی)</div>
+            <div class="mode-pill" data-mode="league">
+              <span>فقط لیگ</span>
+              <span class="mode-count" id="countLeague">۰ بازی</span>
+              <span class="mode-sub" id="timeLeague">~۰ ساعت</span>
+            </div>
+            <div class="mode-pill" data-mode="knockout">
+              <span>فقط حذفی</span>
+              <span class="mode-count" id="countKnockout">۰ بازی</span>
+              <span class="mode-sub" id="timeKnockout">~۰ ساعت</span>
+            </div>
+            <div class="mode-pill selected" data-mode="hybrid">
+              <span>ترکیبی (لیگ + حذفی)</span>
+              <span class="mode-count" id="countHybrid">۰ بازی</span>
+              <span class="mode-sub" id="timeHybrid">~۰ ساعت</span>
+            </div>
           </div>
+          <div class="muted" id="matchBreakdownHint" style="margin-top:8px;"></div>
         </div>
 
         <div class="grid-2" style="margin-top: 14px;">
@@ -318,7 +334,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'fifa_ps5_league_v2';
+    const STORAGE_KEY = 'fifa_ps5_league_v3';
     const SAMPLE_TEAMS = [
       'رئال مادرید', 'منچستر سیتی', 'بایرن مونیخ', 'لیورپول',
       'اینتر', 'آرسنال', 'بارسلونا', 'پاری سن ژرمن',
@@ -333,6 +349,38 @@
       if (playerCount <= 6) return 2;
       if (playerCount <= 8) return 2;
       return 1;
+    }
+
+    function computeMatchCounts() {
+      const P = state.playerCount;
+      const T = state.teamsPerPlayer;
+      const N = P * T;
+      const totalPairs = (N * (N - 1)) / 2;
+      const intraPlayerPairs = P * ((T * (T - 1)) / 2);
+      const baseLeague = Math.max(0, totalPairs - intraPlayerPairs);
+      const leagueMatches = state.leagueType === 'double' ? baseLeague * 2 : baseLeague;
+      const knockoutDirect = Math.max(0, P - 1);
+      const qualifiers = Math.min(state.qualifiers, P);
+      const hybridKnockout = qualifiers >= 2 ? qualifiers - 1 : 0;
+      const hybridMatches = leagueMatches + hybridKnockout;
+
+      const fmtTime = (m) => {
+        const mins = m * 12;
+        if (mins < 60) return `حدود ${mins} دقیقه`;
+        const h = (mins / 60).toFixed(1).replace('.', '/');
+        return `حدود ${h} ساعت (با فرض هر بازی ۱۲ دقیقه)`;
+      };
+
+      return {
+        leagueMatches,
+        knockoutDirect,
+        hybridMatches,
+        hybridKnockout,
+        qualifiers,
+        timeLeague: fmtTime(leagueMatches),
+        timeKnockout: fmtTime(knockoutDirect),
+        timeHybrid: fmtTime(hybridMatches)
+      };
     }
 
     function createDefaultState() {
@@ -411,7 +459,7 @@
       const pairs = [];
       for (let i = 0; i < entries.length; i++) {
         for (let j = i + 1; j < entries.length; j++) {
-          if (entries[i].playerId === entries[j].playerId) continue; // جلوگیری از بازی دو تیم یک نفر با هم
+          if (entries[i].playerId === entries[j].playerId) continue;
           pairs.push([entries[i], entries[j]]);
           if (state.leagueType === 'double') {
             pairs.push([entries[j], entries[i]]);
@@ -419,7 +467,6 @@
         }
       }
 
-      // چیدمان متعادل با حداقل تکرار پیاپی بازیکن
       let pool = shuffle(pairs);
       const ordered = [];
       let lastPlayers = new Set();
@@ -552,10 +599,20 @@
 
     function renderAll() {
       const sug = suggestedTeamsPerPlayer(state.playerCount);
+      const counts = computeMatchCounts();
       document.getElementById('playerCountLabel').textContent = state.playerCount;
       document.getElementById('teamsPerPlayerLabel').textContent = state.teamsPerPlayer;
       document.getElementById('suggestionHint').textContent =
         `پیشنهاد معقول برای ${state.playerCount} نفر: ${sug} تیم برای هر نفر (مجموع ${state.playerCount * state.teamsPerPlayer} تیم)`;
+
+      document.getElementById('countLeague').textContent = `${counts.leagueMatches} بازی`;
+      document.getElementById('timeLeague').textContent = counts.timeLeague;
+      document.getElementById('countKnockout').textContent = `${counts.knockoutDirect} بازی`;
+      document.getElementById('timeKnockout').textContent = counts.timeKnockout;
+      document.getElementById('countHybrid').textContent = `${counts.hybridMatches} بازی`;
+      document.getElementById('timeHybrid').textContent = counts.timeHybrid;
+      document.getElementById('matchBreakdownHint').textContent =
+        `تفکیک ترکیبی: ${counts.leagueMatches} بازی لیگ + ${counts.hybridKnockout} بازی حذفی (صعود ${counts.qualifiers} نفر برتر) | بدون بازی بین دو تیمِ یک نفر.`;
 
       const modeNames = { league: 'فقط لیگ', knockout: 'فقط حذفی', hybrid: 'ترکیبی (لیگ + حذفی)' };
       document.getElementById('modeBadge').textContent = 'حالت: ' + modeNames[state.mode];
@@ -565,7 +622,6 @@
       document.getElementById('qualifiersSelect').value = String(state.qualifiers);
       document.getElementById('leagueTypeSelect').value = state.leagueType;
 
-      // Players setup
       const container = document.getElementById('playersContainer');
       container.innerHTML = '';
       state.players.forEach((p, pIdx) => {
@@ -587,7 +643,6 @@
         container.appendChild(card);
       });
 
-      // Standings
       const { players, teams } = computeStandings();
       document.querySelector('#playerStandingsTable tbody').innerHTML = players.map((p, i) => `
         <tr>
@@ -608,14 +663,12 @@
         </tr>
       `).join('');
 
-      // Filter dropdown
       const filterSel = document.getElementById('filterPlayerSelect');
       const prevFilter = filterSel.value;
       filterSel.innerHTML = '<option value="all">همه بازیکنان</option>' +
         state.players.map(p => `<option value="${p.id}">${escapeHtml(p.name)}</option>`).join('');
       if ([...filterSel.options].some(o => o.value === prevFilter)) filterSel.value = prevFilter;
 
-      // Fixtures
       const fContainer = document.getElementById('fixturesContainer');
       const filtered = state.leagueMatches.filter(m =>
         filterSel.value === 'all' || m.homePlayerId === filterSel.value || m.awayPlayerId === filterSel.value
@@ -638,7 +691,6 @@
         </div>
       `).join('') : '<div class="muted">هنوز برنامه‌ای ساخته نشده است. از تب تنظیمات روی «ساخت برنامه و قرعه‌کشی» بزنید.</div>';
 
-      // Bracket
       const bContainer = document.getElementById('bracketContainer');
       bContainer.innerHTML = state.knockoutRounds.length ? state.knockoutRounds.map((r, rIdx) => `
         <div class="round">
@@ -671,7 +723,6 @@
         </div>
       `).join('') : '<div class="muted">نمودار حذفی هنوز ساخته نشده است.</div>';
 
-      // Stats
       const played = state.leagueMatches.filter(m => m.homeGoals !== '' && m.awayGoals !== '');
       const totalGoals = played.reduce((s, m) => s + Number(m.homeGoals) + Number(m.awayGoals), 0);
       const leader = players[0];
@@ -693,7 +744,6 @@
     }
     function escapeAttr(s) { return escapeHtml(s); }
 
-    // Events
     document.querySelectorAll('nav button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
@@ -748,8 +798,8 @@
         renderAll();
       };
     });
-    document.getElementById('qualifiersSelect').onchange = e => { state.qualifiers = Number(e.target.value); saveState(); };
-    document.getElementById('leagueTypeSelect').onchange = e => { state.leagueType = e.target.value; saveState(); };
+    document.getElementById('qualifiersSelect').onchange = e => { state.qualifiers = Number(e.target.value); renderAll(); };
+    document.getElementById('leagueTypeSelect').onchange = e => { state.leagueType = e.target.value; renderAll(); };
 
     document.addEventListener('input', e => {
       if (e.target.classList.contains('player-name-input')) {
