@@ -220,7 +220,7 @@
               <span class="mode-sub" id="timeLeague">~۰ ساعت</span>
             </div>
             <div class="mode-pill" data-mode="knockout">
-              <span>فقط حذفی</span>
+              <span>فقط حذفی (بین همه تیم‌ها)</span>
               <span class="mode-count" id="countKnockout">۰ بازی</span>
               <span class="mode-sub" id="timeKnockout">~۰ ساعت</span>
             </div>
@@ -240,6 +240,7 @@
               <option value="2">۲ تیم برتر</option>
               <option value="4" selected>۴ تیم برتر</option>
               <option value="8">۸ تیم برتر</option>
+              <option value="16">۱۶ تیم برتر</option>
             </select>
           </div>
           <div>
@@ -279,7 +280,7 @@
       <div class="card">
         <div class="toolbar">
           <h2 style="margin:0">جدول رده‌بندی بازیکنان</h2>
-          <button type="button" class="success" id="promoteToKnockoutBtn">ارسال نفرات برتر به مرحله حذفی</button>
+          <button type="button" class="success" id="promoteToKnockoutBtn">ارسال تیم‌های برتر به مرحله حذفی</button>
         </div>
         <div style="overflow-x:auto">
           <table id="playerStandingsTable">
@@ -346,9 +347,9 @@
       <div class="card">
         <div class="toolbar">
           <h2 style="margin:0">نمودار حذفی (Knockout Bracket)</h2>
-          <button type="button" class="primary" id="buildDirectKnockoutBtn">ساخت حذفی مستقیم از بازیکنان</button>
+          <button type="button" class="primary" id="buildDirectKnockoutBtn">ساخت حذفی مستقیم از همه تیم‌ها</button>
         </div>
-        <div class="muted" style="margin-bottom:12px">هر کادرِ عددی دقیقاً جلوی همان بازیکن است. در صورت مساوی شدن، پنالتیِ همان ردیف را وارد کنید.</div>
+        <div class="muted" style="margin-bottom:12px">هر کادرِ عددی دقیقاً جلوی همان تیم و بازیکن است. در صورت مساوی شدن، پنالتیِ همان ردیف را وارد کنید.</div>
         <div class="bracket" id="bracketContainer"></div>
       </div>
     </section>
@@ -363,7 +364,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'fifa_ps5_league_v4';
+    const STORAGE_KEY = 'fifa_ps5_league_v5';
     const SAMPLE_TEAMS = [
       'رئال مادرید', 'منچستر سیتی', 'بایرن مونیخ', 'لیورپول',
       'اینتر', 'آرسنال', 'بارسلونا', 'پاری سن ژرمن',
@@ -383,13 +384,13 @@
     function computeMatchCounts() {
       const P = state.playerCount;
       const T = state.teamsPerPlayer;
-      const N = P * T;
+      const N = P * T; // تعداد کل تیم‌ها
       const totalPairs = (N * (N - 1)) / 2;
       const intraPlayerPairs = P * ((T * (T - 1)) / 2);
       const baseLeague = Math.max(0, totalPairs - intraPlayerPairs);
       const leagueMatches = state.leagueType === 'double' ? baseLeague * 2 : baseLeague;
-      const knockoutDirect = Math.max(0, P - 1);
-      const qualifiers = Math.min(state.qualifiers, P);
+      const knockoutDirect = Math.max(0, N - 1); // حذفی مستقیم روی کل تیم‌ها
+      const qualifiers = Math.min(state.qualifiers, N);
       const hybridKnockout = qualifiers >= 2 ? qualifiers - 1 : 0;
       const hybridMatches = leagueMatches + hybridKnockout;
 
@@ -401,6 +402,7 @@
       };
 
       return {
+        totalTeams: N,
         leagueMatches,
         knockoutDirect,
         hybridMatches,
@@ -470,6 +472,20 @@
         [a[i], a[j]] = [a[j], a[i]];
       }
       return a;
+    }
+
+    function getAllTeamEntrants() {
+      const list = [];
+      state.players.forEach(p => {
+        p.teams.forEach((teamName, idx) => {
+          list.push({
+            label: (teamName || '').trim() || `تیم ${idx + 1}`,
+            sub: p.name,
+            playerId: p.id
+          });
+        });
+      });
+      return list;
     }
 
     function generateLeagueMatches() {
@@ -610,6 +626,7 @@
       if (count === 4) return 'نیمه‌نهایی';
       if (count === 8) return 'یک‌چهارم نهایی';
       if (count === 16) return 'یک‌هشتم نهایی';
+      if (count === 32) return 'یک‌شانزدهم نهایی';
       return `مرحله ${count} تیمی`;
     }
 
@@ -632,16 +649,16 @@
       document.getElementById('playerCountLabel').textContent = state.playerCount;
       document.getElementById('teamsPerPlayerLabel').textContent = state.teamsPerPlayer;
       document.getElementById('suggestionHint').textContent =
-        `پیشنهاد معقول برای ${state.playerCount} نفر: ${sug} تیم برای هر نفر (مجموع ${state.playerCount * state.teamsPerPlayer} تیم)`;
+        `پیشنهاد معقول برای ${state.playerCount} نفر: ${sug} تیم برای هر نفر (مجموع ${counts.totalTeams} تیم)`;
 
       document.getElementById('countLeague').textContent = `${counts.leagueMatches} بازی`;
       document.getElementById('timeLeague').textContent = counts.timeLeague;
-      document.getElementById('countKnockout').textContent = `${counts.knockoutDirect} بازی`;
+      document.getElementById('countKnockout').textContent = `${counts.knockoutDirect} بازی (${counts.totalTeams} تیم)`;
       document.getElementById('timeKnockout').textContent = counts.timeKnockout;
       document.getElementById('countHybrid').textContent = `${counts.hybridMatches} بازی`;
       document.getElementById('timeHybrid').textContent = counts.timeHybrid;
       document.getElementById('matchBreakdownHint').textContent =
-        `تفکیک ترکیبی: ${counts.leagueMatches} بازی لیگ + ${counts.hybridKnockout} بازی حذفی (صعود ${counts.qualifiers} نفر برتر) | بدون بازی بین دو تیمِ یک نفر.`;
+        `تفکیک ترکیبی: ${counts.leagueMatches} بازی لیگ + ${counts.hybridKnockout} بازی حذفی (صعود ${counts.qualifiers} تیم برتر) | حذفی مستقیم شامل تمام ${counts.totalTeams} تیم است.`;
 
       const modeNames = { league: 'فقط لیگ', knockout: 'فقط حذفی', hybrid: 'ترکیبی (لیگ + حذفی)' };
       document.getElementById('modeBadge').textContent = 'حالت: ' + modeNames[state.mode];
@@ -729,8 +746,8 @@
             const bLabel = m.b ? m.b.label : 'در انتظار...';
             const canEdit = m.a && m.b && !m.a.isBye && !m.b.isBye;
             const isDraw = canEdit && m.hg !== '' && m.ag !== '' && Number(m.hg) === Number(m.ag);
-            const aWin = m.winner && m.a && m.winner.label === m.a.label;
-            const bWin = m.winner && m.b && m.winner.label === m.b.label;
+            const aWin = m.winner && m.a && m.winner.label === m.a.label && m.winner.sub === m.a.sub;
+            const bWin = m.winner && m.b && m.winner.label === m.b.label && m.winner.sub === m.b.sub;
             return `
               <div class="ko-card">
                 <div class="ko-row ${aWin ? 'winner-row' : ''}">
@@ -761,7 +778,7 @@
                     ` : ''}
                   </div>
                 </div>
-                ${m.winner ? `<div class="pen-note" style="color:var(--accent-2)">صعودکننده: ${escapeHtml(m.winner.label)}</div>` : ''}
+                ${m.winner ? `<div class="pen-note" style="color:var(--accent-2)">صعودکننده: ${escapeHtml(m.winner.label)} (${escapeHtml(m.winner.sub || '')})</div>` : ''}
               </div>
             `;
           }).join('')}
@@ -892,8 +909,7 @@
         generateLeagueMatches();
       }
       if (state.mode === 'knockout') {
-        const entrants = state.players.map(p => ({ label: p.name, sub: p.teams[0] || '' }));
-        buildKnockoutFromEntrants(entrants);
+        buildKnockoutFromEntrants(getAllTeamEntrants());
         document.querySelector('nav button[data-tab="bracket"]').click();
       } else {
         document.querySelector('nav button[data-tab="fixtures"]').click();
@@ -909,17 +925,16 @@
     document.getElementById('filterPlayerSelect').onchange = renderAll;
 
     document.getElementById('promoteToKnockoutBtn').onclick = () => {
-      const { players } = computeStandings();
-      const top = players.slice(0, Math.min(state.qualifiers, players.length)).map(p => ({ label: p.name, sub: 'صعود از لیگ' }));
-      if (top.length < 2) return alert('حداقل ۲ بازیکن باید در جدول باشند.');
+      const { teams } = computeStandings();
+      const top = teams.slice(0, Math.min(state.qualifiers, teams.length)).map(t => ({ label: t.teamName, sub: t.owner }));
+      if (top.length < 2) return alert('حداقل ۲ تیم باید در جدول باشند.');
       buildKnockoutFromEntrants(top);
       renderAll();
       document.querySelector('nav button[data-tab="bracket"]').click();
     };
 
     document.getElementById('buildDirectKnockoutBtn').onclick = () => {
-      const entrants = state.players.map(p => ({ label: p.name, sub: p.teams[0] || '' }));
-      buildKnockoutFromEntrants(entrants);
+      buildKnockoutFromEntrants(getAllTeamEntrants());
       renderAll();
     };
 
