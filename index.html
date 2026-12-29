@@ -596,36 +596,18 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
     }
 
     function computeMatchCounts() {
-      const P = state.playerCount;
-      const T = state.teamsPerPlayer;
-      const N = P * T; // تعداد کل تیم‌ها
-      const totalPairs = (N * (N - 1)) / 2;
-      const intraPlayerPairs = P * ((T * (T - 1)) / 2);
-      const baseLeague = Math.max(0, totalPairs - intraPlayerPairs);
-      const leagueMatches = state.leagueType === 'double' ? baseLeague * 2 : baseLeague;
-      const knockoutDirect = Math.max(0, N - 1) * (state.knockoutLegType === 'double' ? 2 : 1); // احتساب دو بازی هر مرحله
-      const qualifiers = Math.min(state.qualifiers, N);
-      const hybridKnockout = qualifiers >= 2 ? (qualifiers - 1) * (state.knockoutLegType === 'double' ? 2 : 1) : 0;
-      const hybridMatches = leagueMatches + hybridKnockout;
-
-      const fmtTime = (m) => {
-        const mins = m * 12;
-        if (mins < 60) return `حدود ${mins} دقیقه`;
-        const h = (mins / 60).toFixed(1).replace('.', '/');
-        return `حدود ${h} ساعت (با فرض هر بازی ۱۲ دقیقه)`;
-      };
-
-      return {
-        totalTeams: N,
-        leagueMatches,
-        knockoutDirect,
-        hybridMatches,
-        hybridKnockout,
-        qualifiers,
-        timeLeague: fmtTime(leagueMatches),
-        timeKnockout: fmtTime(knockoutDirect),
-        timeHybrid: fmtTime(hybridMatches)
-      };
+      const entries=state.players.flatMap(p=>(p.teams||[]).map((team,idx)=>({playerId:p.id,teamName:(team||'').trim()||`تیم ${idx+1}`})));
+      const N=entries.length;
+      let baseLeague=0;
+      for(let i=0;i<entries.length;i++)for(let j=i+1;j<entries.length;j++)if(entries[i].playerId!==entries[j].playerId)baseLeague++;
+      const leagueMatches=baseLeague*(state.leagueType==='double'?2:1);
+      const legs=state.knockoutLegType==='double'?2:1;
+      const knockoutDirect=Math.max(0,N-1)*legs;
+      const qualifiers=Math.min(Number(state.qualifiers)||0,N);
+      const hybridKnockout=qualifiers>=2?(qualifiers-1)*legs:0;
+      const hybridMatches=leagueMatches+hybridKnockout;
+      const fmtTime=m=>{const mins=m*12;return mins<60?`حدود ${mins} دقیقه`:`حدود ${(mins/60).toFixed(1).replace('.', '/')} ساعت (با فرض هر بازی ۱۲ دقیقه)`;};
+      return{totalTeams:N,leagueMatches,knockoutDirect,hybridMatches,hybridKnockout,qualifiers,timeLeague:fmtTime(leagueMatches),timeKnockout:fmtTime(knockoutDirect),timeHybrid:fmtTime(hybridMatches)};
     }
 
     function createDefaultState() {
@@ -890,7 +872,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
     function getChampionshipOdds(iterations=5000){
       const base=computeStandings().players;if(!base.length)return{rows:[],remaining:0,iterations:0};
       const remaining=state.leagueMatches.filter(m=>m.homeGoals===''||m.awayGoals==='');
-      if(!remaining.length)return{rows:base.map((p,i)=>({...p,probability:i===0?100:0})),remaining:0,iterations:0};
+      if(!remaining.length){if(state.leagueArchived)return{rows:base.map(p=>({...p,probability:null})),remaining:0,iterations:0,archived:true};const tied=base.length>1&&base[0].pts===base[1].pts&&base[0].gd===base[1].gd&&base[0].gf===base[1].gf;return{rows:base.map((p,i)=>({...p,probability:tied?null:(i===0?100:0)})),remaining:0,iterations:0,completed:true,tied};}
       const played=allLeagueMatches().filter(m=>m.homeGoals!==''&&m.awayGoals!==''),rates=new Map();
       base.forEach(p=>{let gf=0,ga=0,mp=0;played.forEach(m=>{if(m.homePlayerId===p.id){gf+=Number(m.homeGoals);ga+=Number(m.awayGoals);mp++;}else if(m.awayPlayerId===p.id){gf+=Number(m.awayGoals);ga+=Number(m.homeGoals);mp++;}});rates.set(p.id,{attack:(gf+1.5)/(mp+1),defense:(ga+1.5)/(mp+1)});});
       const wins=new Map(base.map(p=>[p.id,0]));
@@ -909,8 +891,10 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
       const host=document.getElementById('championshipOdds'),summary=document.getElementById('oddsSummary');if(!host||!summary)return;
       if(!state.leagueMatches.length&&!(state.leagueArchiveMatches||[]).length){summary.textContent='ابتدا برنامهٔ لیگ را بساز تا امکان تحلیل شانس قهرمانی فراهم شود.';host.innerHTML='<div class="muted">هنوز داده‌ای برای تحلیل لیگ وجود ندارد.</div>';return;}
       const odds=getChampionshipOdds();
-      summary.innerHTML=`بر اساس ${odds.remaining} بازی باقی‌مانده، نتایج ثبت‌شده و ${odds.iterations.toLocaleString('fa-IR')} شبیه‌سازی مستقل. <span class="phase-chip">${state.leagueArchived?'مرحلهٔ لیگ بایگانی شده':'لیگ در جریان'}</span>`;
-      host.innerHTML=odds.rows.map((p,i)=>`<div class="odds-row"><div class="odds-name">${i+1}. ${escapeHtml(p.name)}</div><div class="odds-track"><div class="odds-fill" style="width:${p.probability.toFixed(2)}%"></div></div><div class="odds-pct">${p.probability.toFixed(1)}٪</div></div>`).join('')+'<div class="odds-foot">تخمین با میانگین گل زده و خوردهٔ بازیکنان و شبیه‌سازی پواسون؛ معیار رتبه‌بندی امتیاز، تفاضل گل و گل زده است. درصدها تخمینی‌اند، نه تضمین نتیجه.</div>';
+      if(odds.archived){summary.innerHTML='لیگ بسته شده و بازی‌های باقی‌مانده از فهرست فعال خارج شده‌اند؛ نتایج ثبت‌شده و جدول حفظ شده‌اند. <span class="phase-chip">لیگ بایگانی‌شده</span>';host.innerHTML='<div class="muted">پس از بایگانی لیگ، شانس قهرمانی محاسبه نمی‌شود؛ چون مسابقات باقی‌مانده دیگر فعال نیستند.</div>';return;}
+      if(odds.completed&&odds.tied)summary.textContent='تمام مسابقات لیگ ثبت شده‌اند؛ صدر جدول از نظر امتیاز، تفاضل گل و گل زده برابر است.';
+      else summary.innerHTML=`بر اساس ${odds.remaining} بازی باقی‌مانده، نتایج ثبت‌شده و ${odds.iterations.toLocaleString('fa-IR')} شبیه‌سازی مستقل. <span class="phase-chip">${odds.completed?'لیگ پایان‌یافته':'لیگ در جریان'}</span>`;
+      host.innerHTML=odds.rows.map((p,i)=>`<div class="odds-row"><div class="odds-name">${i+1}. ${escapeHtml(p.name)}</div><div class="odds-track"><div class="odds-fill" style="width:${Number(p.probability||0).toFixed(2)}%"></div></div><div class="odds-pct">${p.probability==null?'نامشخص':p.probability.toFixed(1)+'٪'}</div></div>`).join('')+'<div class="odds-foot">تخمین با میانگین گل زده و خوردهٔ بازیکنان و شبیه‌سازی پواسون؛ معیار رتبه‌بندی امتیاز، تفاضل گل و گل زده است. درصدها تخمینی‌اند، نه تضمین نتیجه.</div>';
     }
 
     function renderAll() {
@@ -1074,7 +1058,7 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
 
       const allPlayed=allLeagueMatches().filter(m=>m.homeGoals!==''&&m.awayGoals!=='');
       const totalScheduled=state.leagueScheduledTotal||allPlayed.length+state.leagueMatches.length;
-      const remainingMatches=Math.max(0,totalScheduled-allPlayed.length);
+      const remainingMatches=state.leagueArchived?0:(state.leagueMatches||[]).filter(m=>m.homeGoals===''||m.awayGoals==='').length;
       const completion=totalScheduled?Math.round(allPlayed.length/totalScheduled*100):0;
       const totalGoals=allPlayed.reduce((s,m)=>s+Number(m.homeGoals)+Number(m.awayGoals),0);
       const averageGoals=allPlayed.length?(totalGoals/allPlayed.length).toFixed(2):'۰';
@@ -1222,14 +1206,15 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
     };
 
     document.getElementById('generateBtn').onclick=()=>{
-      if(state.mode!=='knockout'){
-        state.leagueArchiveMatches=[];state.leagueArchived=false;
-        generateLeagueMatches({preserveResults:false});
-      }
-      if (state.mode === 'knockout') {
+      if(state.mode==='knockout'){
+        const pending=(state.leagueMatches||[]).filter(m=>m.homeGoals===''||m.awayGoals==='').length;
+        if(pending&&!confirm(`ساخت حذفی مستقیم، ${pending} بازی لیگ باقی‌مانده را از فهرست فعال خارج می‌کند؛ نتایج ثبت‌شده و جدول لیگ حفظ می‌شوند. ادامه می‌دهید؟`))return;
+        if(state.leagueMatches.length)archiveFinishedLeague();
         buildKnockoutFromEntrants(getAllTeamEntrants());
         document.querySelector('nav button[data-tab="bracket"]').click();
-      } else {
+      }else{
+        state.leagueArchiveMatches=[];state.leagueArchived=false;
+        generateLeagueMatches({preserveResults:false});
         document.querySelector('nav button[data-tab="fixtures"]').click();
       }
       renderAll();
