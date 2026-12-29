@@ -885,6 +885,52 @@ html[data-appearance-mode="light"] .celebration-footer{color:#61738a}
 @media(max-width:520px){.arena-celebration{margin-top:20px;padding:14px 11px;border-radius:17px}.celebration-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.celebration-tile{min-height:132px}.celebration-art{height:73px}.celebration-heading{align-items:flex-start}.celebration-heading p{font-size:.74rem}.celebration-footer{gap:6px;font-size:.49rem;letter-spacing:.08em}}
 @media(prefers-reduced-motion:reduce){.arena-celebration *,.arena-celebration *:before,.arena-celebration *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
+
+/* ===== CINEMATIC STADIUM EXPERIENCE · DESKTOP FIRST ===== */
+.arena-cinematic{height:390px;position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(225,190,105,.26);border-radius:19px;margin:0 0 25px;background:radial-gradient(ellipse at 50% 86%,rgba(34,197,94,.28),transparent 42%),linear-gradient(180deg,#07101d 0%,#101b2b 45%,#07120f 100%);box-shadow:inset 0 1px rgba(255,255,255,.08),0 24px 65px rgba(0,0,0,.32)}
+.arena-cinematic:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 68px,rgba(255,255,255,.018) 69px 70px);opacity:.5}
+.arena-roof{position:absolute;left:7%;right:7%;top:-49%;height:95%;border:2px solid rgba(147,174,199,.22);border-bottom:0;border-radius:50% 50% 0 0;box-shadow:0 12px 35px rgba(0,0,0,.5),inset 0 18px 35px rgba(255,255,255,.035)}
+.arena-stand{position:absolute;left:4%;right:4%;height:90px;border-radius:50%;background:repeating-linear-gradient(90deg,rgba(180,205,225,.18) 0 2px,transparent 2px 7px),repeating-linear-gradient(0deg,rgba(90,120,150,.18) 0 3px,transparent 3px 9px),linear-gradient(180deg,#34465a,#101c2a);transform:perspective(180px) rotateX(-24deg);filter:drop-shadow(0 10px 12px #020812)}
+.stand-upper{top:31px;left:8%;right:8%;opacity:.75}.stand-lower{top:112px;left:2%;right:2%;height:75px;opacity:.9}
+.arena-beam{position:absolute;top:24px;width:35%;height:270px;opacity:.24;filter:blur(17px);background:linear-gradient(180deg,rgba(255,255,225,.9),transparent 80%);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:top;animation:stadiumBeam 5s ease-in-out infinite alternate}
+.beam-left{left:13%;transform:rotate(17deg)}.beam-right{right:13%;transform:rotate(-17deg);animation-delay:-2.5s;background:linear-gradient(180deg,rgba(88,220,255,.9),transparent 80%)}
+.arena-crowd-lights{position:absolute;left:5%;right:5%;top:82px;height:78px;background-image:radial-gradient(circle,#ffe9a8 0 1px,transparent 2px),radial-gradient(circle,#8deaff 0 1px,transparent 2px),radial-gradient(circle,#fff 0 1px,transparent 2px);background-size:31px 19px,43px 23px,57px 17px;background-position:0 0,13px 8px,22px 2px;opacity:.55;animation:crowdTwinkle 2.4s steps(2,end) infinite}
+.arena-scoreline{position:absolute;top:17px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:7px 17px;border:1px solid rgba(222,193,126,.24);border-radius:6px;background:rgba(3,9,17,.74);color:#c4d1df;font-size:.58rem;letter-spacing:.17em;white-space:nowrap}
+.arena-scoreline b{color:#f2d58d;font-size:.7rem}.arena-scoreline i{font-style:normal;color:#6f849b}
+.arena-pitch{position:absolute;left:9%;right:9%;bottom:-79px;height:205px;border:2px solid rgba(121,214,153,.4);border-radius:50% 50% 0 0/35% 35% 0 0;background:repeating-linear-gradient(90deg,rgba(29,111,68,.25) 0 80px,rgba(45,150,83,.18) 80px 160px),linear-gradient(180deg,rgba(22,107,61,.35),rgba(3,31,20,.95));box-shadow:0 -14px 45px rgba(50,220,125,.12),inset 0 12px 22px rgba(117,255,165,.1)}
+.pitch-line{position:absolute;left:50%;top:0;bottom:0;border-left:1px solid rgba(189,255,205,.42)}.pitch-circle{position:absolute;width:110px;height:110px;left:50%;top:-8px;transform:translateX(-50%);border:1px solid rgba(189,255,205,.42);border-radius:50%}
+.pitch-box{position:absolute;top:0;width:23%;height:53px;border:1px solid rgba(189,255,205,.38);border-top:0}.pitch-box-left{left:0}.pitch-box-right{right:0}
+.arena-pedestal{position:absolute;bottom:37px;left:50%;width:210px;height:24px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgba(255,206,91,.5),rgba(255,206,91,.04) 68%,transparent);filter:blur(7px)}
+.arena-cup{position:absolute;z-index:3;width:178px;height:220px;left:50%;bottom:49px;transform:translateX(-50%);filter:drop-shadow(0 0 22px rgba(255,199,83,.32));animation:championLift 4.5s cubic-bezier(.45,0,.35,1) infinite}
+.arena-champions-word{position:absolute;z-index:4;left:50%;bottom:14px;transform:translateX(-50%);text-align:center;color:#f5d991;font-size:1.12rem;font-weight:1000;letter-spacing:.24em;text-shadow:0 2px 20px rgba(255,191,71,.38);white-space:nowrap}
+.arena-champions-word span{display:block;margin-top:1px;color:#8fa6b7;font-size:.48rem;letter-spacing:.38em}
+.arena-orb{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffe7a0;box-shadow:0 0 16px 4px rgba(255,215,117,.5);animation:orbRise 5s ease-in-out infinite}
+.orb-one{left:34%;bottom:105px}.orb-two{right:33%;bottom:170px;animation-delay:-1.8s}.orb-three{right:40%;bottom:85px;animation-delay:-3.2s}
+.arena-particle-field{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,220,140,.8) 0 1px,transparent 2px);background-size:83px 71px;opacity:.24;animation:particleDrift 12s linear infinite}
+@keyframes stadiumBeam{to{opacity:.42;filter:blur(23px)}}@keyframes crowdTwinkle{50%{opacity:.9;filter:brightness(1.8)}}@keyframes championLift{0%,100%{translate:0 5px}50%{translate:0 -13px}}@keyframes orbRise{0%,100%{translate:0 10px;opacity:.3}50%{translate:0 -35px;opacity:1}}@keyframes particleDrift{to{background-position:83px -142px}} 
+.arena-feature-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.arena-feature{display:grid;grid-template-columns:54px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:15px 17px;border:1px solid rgba(157,184,207,.16);border-radius:14px;background:linear-gradient(120deg,rgba(255,255,255,.06),rgba(255,255,255,.018));}
+.arena-feature .feature-icon{grid-row:1/3;width:50px;height:50px;display:grid;place-items:center;border-radius:13px;color:#e9c778;background:rgba(226,184,91,.1);border:1px solid rgba(226,184,91,.22)}
+.arena-feature svg{width:31px;height:31px}.arena-feature b{font-size:.82rem;color:#edf4fb}.arena-feature small{font-size:.69rem;color:#8fa3b8}
+.create-arena-banner{position:relative;isolation:isolate;overflow:hidden;min-height:245px;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:29px 38px;margin:5px 0 23px;border:1px solid rgba(67,213,255,.22);border-radius:21px;background:radial-gradient(ellipse at 80% 45%,rgba(67,213,255,.13),transparent 37%),linear-gradient(112deg,#0a1422,#10253a 62%,#0a1726);box-shadow:0 22px 55px rgba(0,0,0,.22)}
+.create-arena-banner:after{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;background-image:linear-gradient(rgba(155,185,215,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(155,185,215,.13) 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(90deg,transparent,black)}
+.create-arena-copy{max-width:720px;position:relative;z-index:2}.create-arena-copy h1{margin:0 0 8px;color:#f4f8ff;font-size:clamp(1.5rem,3vw,2.35rem);line-height:1.4}.create-arena-copy h1 span{color:#65ddf2}.create-arena-copy p{margin:0;color:#a7bbce;font-size:.86rem}
+.create-arena-tags{display:flex;gap:18px;flex-wrap:wrap;margin-top:23px;color:#7893a9;font-size:.61rem;letter-spacing:.14em;font-weight:800}.create-arena-tags span:first-child{color:#76e5d7}.create-arena-tags i{display:inline-block;width:7px;height:7px;margin-left:6px;border-radius:50%;background:#77efac;box-shadow:0 0 10px #77efac}
+.create-arena-visual{position:relative;width:245px;height:190px;flex:0 0 245px;display:grid;place-items:center}
+.create-stadium-ring{position:absolute;inset:8px 0;border:1px solid rgba(89,221,241,.35);border-radius:50%;transform:rotate(-25deg) scaleY(.5);box-shadow:0 0 24px rgba(65,207,232,.09)}
+.ring-b{inset:20px -15px;border-color:rgba(238,198,108,.32);transform:rotate(25deg) scaleY(.52)}
+.create-light-ray{position:absolute;top:0;width:90px;height:170px;background:linear-gradient(180deg,rgba(164,247,255,.38),transparent);filter:blur(18px);clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);animation:raySweep 3.5s ease-in-out infinite alternate}
+.ray-a{left:20px}.ray-b{right:20px;animation-delay:-1.7s;background:linear-gradient(180deg,rgba(255,213,125,.42),transparent)}
+.create-football{position:relative;z-index:2;width:130px;height:130px;filter:drop-shadow(0 20px 19px rgba(0,0,0,.45));animation:footballHover 3.4s ease-in-out infinite}
+.create-ball-shadow{position:absolute;bottom:14px;width:110px;height:15px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(8px);animation:shadowPulse 3.4s ease-in-out infinite}
+.create-ball-orbit{position:absolute;inset:12px 22px;border:1px dashed rgba(104,225,238,.5);border-radius:50%;transform:rotate(-27deg) scaleY(.45);animation:orbitSpin 12s linear infinite}
+.create-ball-glint{position:absolute;top:27px;right:51px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 20px 8px rgba(255,255,255,.45);animation:glintPulse 2s ease-in-out infinite}
+.create-arena-label{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);color:#91a9bd;font-size:.53rem;letter-spacing:.2em;white-space:nowrap}
+@keyframes footballHover{0%,100%{transform:translateY(4px) rotate(-7deg)}50%{transform:translateY(-12px) rotate(9deg)}}@keyframes shadowPulse{50%{transform:scaleX(.72);opacity:.55}}@keyframes orbitSpin{to{rotate:360deg}}@keyframes raySweep{to{opacity:.65;transform:scaleX(1.3)}}@keyframes glintPulse{50%{opacity:.35;scale:.65}}
+@media(min-width:1100px){.arena-cinematic{height:420px}.create-arena-banner{min-height:265px}.arena-feature{padding:17px 21px}}
+@media(max-width:760px){.arena-cinematic{height:310px}.arena-feature-row{grid-template-columns:1fr}.create-arena-banner{padding:23px;min-height:220px}.create-arena-visual{width:175px;flex-basis:175px}.create-football{width:105px;height:105px}.arena-cup{width:140px;height:190px}}
+@media(prefers-reduced-motion:reduce){.arena-cinematic *,.create-arena-banner *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -926,6 +972,27 @@ html[data-appearance-mode="light"] .celebration-footer{color:#61738a}
       <div id="draftResume" class="draft-resume" hidden></div>
 
       <section class="arena-celebration" id="arenaCelebration" aria-label="جشن و هیجان استادیوم">
+        <div class="arena-cinematic home-cinematic" aria-hidden="true">
+          <div class="arena-roof"></div><div class="arena-beam beam-left"></div><div class="arena-beam beam-right"></div>
+          <div class="arena-stand stand-upper"></div><div class="arena-stand stand-lower"></div>
+          <div class="arena-crowd-lights"></div><div class="arena-scoreline"><span>FIFA PS5 ARENA</span><b>THE ROAD TO GLORY</b><i>EST. 2026</i></div>
+          <div class="arena-pitch"><span class="pitch-line halfway"></span><span class="pitch-circle"></span><span class="pitch-box pitch-box-left"></span><span class="pitch-box pitch-box-right"></span></div>
+          <div class="arena-pedestal"></div>
+          <svg class="arena-cup" viewBox="0 0 220 270" role="img" aria-label="جام قهرمانی طلایی">
+            <defs><linearGradient id="cupGoldHome" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fff2a6"/><stop offset=".28" stop-color="#d99a27"/><stop offset=".55" stop-color="#fff0a0"/><stop offset=".78" stop-color="#a96713"/><stop offset="1" stop-color="#f8d76a"/></linearGradient><filter id="cupGlowHome"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <ellipse cx="110" cy="244" rx="61" ry="9" fill="#f6c85b" opacity=".3"/>
+            <g fill="url(#cupGoldHome)" stroke="#fff0a4" stroke-width="2" filter="url(#cupGlowHome)">
+              <path d="M67 31h86l-8 74c-4 35-20 53-35 53s-31-18-35-53z"/>
+              <path d="M67 44H31c0 42 18 67 49 70l7-19C65 88 57 69 57 52h12zm86 0h36c0 42-18 67-49 70l-7-19c22-7 30-26 30-43h-12z" fill="none" stroke-width="10"/>
+              <path d="M99 154h22v45H99zM78 198h64v19H78zM67 218h86v15H67z"/>
+            </g>
+            <path d="M82 45h12l-5 65" stroke="#fff9d4" stroke-width="4" opacity=".65" fill="none"/>
+            <path d="M110 13v-9m-48 18-6-7m102 7 6-7" stroke="#ffe58a" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="arena-orb orb-one"></div><div class="arena-orb orb-two"></div><div class="arena-orb orb-three"></div>
+          <div class="arena-champions-word">CHAMPIONS <span>ARE MADE HERE</span></div>
+          <div class="arena-particle-field"></div>
+        </div>
         <div class="celebration-heading">
           <div>
             <div class="eyebrow">THE ARENA NEVER SLEEPS</div>
@@ -934,37 +1001,25 @@ html[data-appearance-mode="light"] .celebration-footer{color:#61738a}
           </div>
           <span class="arena-live"><i></i> ARENA LIVE</span>
         </div>
-        <div class="celebration-grid">
-          <div class="celebration-tile trophy-scene">
-            <div class="celebration-art"><span class="trophy-emoji">🏆</span><i class="trophy-spark spark-one"></i><i class="trophy-spark spark-two"></i><i class="trophy-spark spark-three"></i></div>
-            <strong>جام قهرمانی</strong><small>لحظهٔ بالا بردن جام</small>
-          </div>
-          <div class="celebration-tile ball-scene">
-            <div class="celebration-art"><span class="rolling-ball">⚽</span><i class="ball-shadow"></i></div>
-            <strong>سوت شروع</strong><small>توپ همیشه در حرکته</small>
-          </div>
-          <div class="celebration-tile crowd-scene">
-            <div class="celebration-art crowd-art"><span>🙌</span><span>🙌</span><span>🙌</span><span>🙌</span></div>
-            <strong>صدای هواداران</strong><small>استادیوم روی موج تشویق</small>
-          </div>
-          <div class="celebration-tile confetti-scene">
-            <div class="celebration-art"><span class="confetti-piece cp-one">✦</span><span class="confetti-piece cp-two">✦</span><span class="confetti-piece cp-three">✦</span><span class="confetti-piece cp-four">✦</span><span class="confetti-trophy">🏆</span></div>
-            <strong>جشن قهرمانی</strong><small>بارش نور و کنفتی</small>
-          </div>
-          <div class="celebration-tile firework-scene">
-            <div class="celebration-art"><span class="firework-burst">✹</span><span class="firework-burst second">✹</span><span class="firework-core">✨</span></div>
-            <strong>نورافشانی</strong><small>شب‌های فراموش‌نشدنی</small>
-          </div>
-          <div class="celebration-tile flag-scene">
-            <div class="celebration-art"><span class="flag-pole">🏁</span><span class="medal-float">🥇</span></div>
-            <strong>خط پایان</strong><small>رقابت تا آخرین ثانیه</small>
-          </div>
+        <div class="arena-feature-row">
+          <div class="arena-feature"><span class="feature-icon"><svg viewBox="0 0 48 48"><path d="M24 4 29 17 43 18 32 27 36 42 24 34 12 42 16 27 5 18 19 17Z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m24 12 3 8 8 1-6 5 2 8-7-5-7 5 2-8-6-5 8-1z" fill="currentColor"/></svg></span><b>مسیر قهرمانی</b><small>از اولین سوت تا آخرین فینال</small></div>
+          <div class="arena-feature"><span class="feature-icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m24 6 6 12-6 7-10-3-8 8m24-12 8 6-4 12-10 8m-10-22 3 12 13 4" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><b>رقابت نفس‌گیر</b><small>هر امتیاز، یک قدم تا جام</small></div>
+          <div class="arena-feature"><span class="feature-icon"><svg viewBox="0 0 48 48"><path d="M9 40h30M14 40V17h20v23M10 17h28L24 5 10 17Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 40V27h8v13" fill="none" stroke="currentColor" stroke-width="2.5"/></svg></span><b>شب فینال</b><small>جایی که افسانه‌ها ساخته می‌شوند</small></div>
         </div>
         <div class="celebration-footer"><span class="footer-pulse"></span> GAME ON <b>•</b> PLAY WITH PASSION <b>•</b> MAKE HISTORY</div>
       </section>
     </div>
 
     <div id="app-create" class="app-screen">
+      <div class="create-arena-banner">
+        <div class="create-arena-copy"><div class="eyebrow">BUILD YOUR LEGACY · SEASON 2026</div><h1>هر قهرمانی، از <span>اینجا</span> شروع می‌شود.</h1><p>زمین را آماده کن، رقبا را دعوت کن و جام بعدی را برای خودت بساز.</p><div class="create-arena-tags"><span><i></i> COMPETITION MODE</span><span>01 / CREATE YOUR ARENA</span></div></div>
+        <div class="create-arena-visual" aria-hidden="true">
+          <div class="create-stadium-ring ring-a"></div><div class="create-stadium-ring ring-b"></div><div class="create-light-ray ray-a"></div><div class="create-light-ray ray-b"></div>
+          <div class="create-ball-shadow"></div>
+          <svg class="create-football" viewBox="0 0 160 160"><defs><radialGradient id="ballWhiteCreate" cx="35%" cy="28%"><stop stop-color="#fff"/><stop offset=".7" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></radialGradient></defs><circle cx="80" cy="80" r="69" fill="url(#ballWhiteCreate)" stroke="#f8fafc" stroke-width="3"/><g fill="#111827" stroke="#111827" stroke-width="2"><path d="m80 48 19 14-7 23H68l-7-23z"/><path d="m80 11 15 9-5 19-10 9-10-9-5-19zM21 49l19-5 18 12-7 20-22 4-13-14zM139 49l-19-5-18 12 7 20 22 4 13-14zM47 121l4-22 21-8 8 13-8 23-18 7zM113 121l-4-22-21-8-8 13 8 23 18 7z"/></g><path d="M80 11v37m58 1-37 13m18 59-26-20M21 49l40 9m-14 63 21-30" stroke="#334155" stroke-width="3" fill="none"/></svg>
+          <div class="create-ball-orbit"></div><div class="create-ball-glint"></div><div class="create-arena-label">KICK OFF YOUR TOURNAMENT</div>
+        </div>
+      </div>
       <div class="screen-topline">
         <button type="button" class="ghost-btn" id="cancelCreateBtn">← بازگشت به تورنمنت‌ها</button>
         <span class="badge">ساخت فضای مستقل</span>
