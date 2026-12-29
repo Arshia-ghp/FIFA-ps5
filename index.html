@@ -581,6 +581,46 @@ html[data-appearance-mode="light"] .odds-recommendation strong{color:#17263b!imp
 html[data-appearance-mode="light"] .local-storage-status strong{color:#263b54!important}
 html[data-appearance-mode="light"] .hero-visual .hero-ball{filter:drop-shadow(0 14px 18px rgba(31,51,77,.16))}
 html[data-appearance-mode="light"] body:before{opacity:.05}
+
+/* Per-tournament player performance dashboard */
+.player-dashboard-intro{border-color:color-mix(in srgb,var(--accent) 35%,var(--border))}
+.player-dashboard-intro h2{font-size:1.35rem;margin:0 0 6px}
+.player-dashboard-intro p{max-width:900px;line-height:1.9}
+.player-dashboard-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:16px}
+.player-kpi{background:var(--field);border:1px solid var(--border);border-radius:12px;padding:11px 13px;min-width:0}
+.player-kpi strong{display:block;color:var(--accent);font-size:1.05rem;overflow-wrap:anywhere}
+.player-kpi span{font-size:.7rem;color:var(--muted)}
+.player-dashboard-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:19px 0 12px}
+.player-dashboard-toolbar h2{margin:0 0 4px}.player-dashboard-toolbar p{margin:0}
+.player-dashboard-toolbar select{width:auto;min-width:160px}
+.player-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.player-profile-card{min-width:0;padding:16px;border-radius:17px;border:1px solid var(--border);background:var(--card-bg);box-shadow:0 10px 30px rgba(0,0,0,.1)}
+.player-profile-head{display:flex;align-items:center;gap:11px;min-width:0}
+.player-rank{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:12px;background:var(--field);border:1px solid var(--border);font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums}
+.player-rank.rank-gold{color:#b98712;background:rgba(245,196,81,.12);border-color:rgba(245,196,81,.4)}
+.player-rank.rank-silver{color:#8191a8;background:rgba(148,163,184,.13)}
+.player-rank.rank-bronze{color:#b76b3e;background:rgba(183,107,62,.12)}
+.player-profile-name{min-width:0;flex:1}.player-profile-name h3{margin:0 0 3px;overflow-wrap:anywhere}.player-profile-name span,.player-points small{font-size:.69rem;color:var(--muted)}
+.player-points{text-align:left;flex:0 0 auto}.player-points strong{display:block;font-size:1.25rem;color:var(--accent-2);font-variant-numeric:tabular-nums}.player-points small{display:block}
+.player-performance-bar{height:6px;background:var(--field);border-radius:99px;overflow:hidden;margin:13px 0}
+.player-performance-bar i{height:100%;display:block;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:99px}
+.player-profile-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.player-profile-stats>div{padding:8px 5px;text-align:center;border-radius:10px;background:var(--field);border:1px solid var(--border)}
+.player-profile-stats strong{display:block;font-size:.98rem;font-variant-numeric:tabular-nums;color:var(--text)}
+.player-profile-stats span{display:block;font-size:.64rem;color:var(--muted);margin-top:2px}
+.player-extra-stats{display:flex;flex-wrap:wrap;gap:7px 13px;padding:11px 2px 9px;font-size:.7rem;color:var(--muted)}
+.player-extra-stats b{color:var(--accent)}
+.player-owned-teams{border-top:1px solid var(--border);padding-top:10px}
+.player-owned-title{font-weight:800;font-size:.76rem;margin-bottom:7px;color:var(--text)}
+.owned-team-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:9px;padding:7px 8px;border-radius:8px;background:var(--field);margin-top:5px;font-size:.67rem;color:var(--muted)}
+.owned-team-row>span:first-child{color:var(--text);font-weight:700;overflow-wrap:anywhere}
+.owned-team-row b{color:var(--accent-2)}
+html[data-appearance-mode="light"] .player-profile-card{background:#fff!important;color:#17263b!important;border-color:rgba(34,55,83,.15)!important;box-shadow:0 7px 23px rgba(24,44,69,.055)!important}
+html[data-appearance-mode="light"] .player-profile-stats>div,html[data-appearance-mode="light"] .player-kpi,html[data-appearance-mode="light"] .player-rank,html[data-appearance-mode="light"] .owned-team-row{background:#f5f8fc!important;border-color:rgba(34,55,83,.12)!important}
+html[data-appearance-mode="light"] .player-profile-stats strong,html[data-appearance-mode="light"] .player-profile-name h3,html[data-appearance-mode="light"] .player-owned-title,html[data-appearance-mode="light"] .owned-team-row>span:first-child{color:#17263b!important}
+html[data-appearance-mode="light"] .player-kpi span,html[data-appearance-mode="light"] .player-profile-name span,html[data-appearance-mode="light"] .player-points small,html[data-appearance-mode="light"] .player-profile-stats span,html[data-appearance-mode="light"] .player-extra-stats{color:#56677d!important}
+@media(max-width:900px){.player-dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.player-dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.player-dashboard-toolbar{align-items:flex-start;flex-direction:column}.player-dashboard-toolbar select{width:100%}.player-profile-card{padding:12px}.owned-team-row{grid-template-columns:minmax(0,1fr) auto;gap:5px}.player-profile-stats{gap:5px}.player-profile-stats>div{padding:7px 3px}}
 </style>
 </head>
 <body>
@@ -787,7 +827,8 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
         <button class="active" type="button" data-tab="fixtures">مسابقات</button>
         <button type="button" data-tab="league">جدول رده‌بندی</button>
         <button type="button" data-tab="bracket">مرحلهٔ حذفی</button>
-        <button type="button" data-tab="stats">تحلیل و آمار</button>
+        <button type="button" data-tab="players">داشبورد بازیکنان</button>
+        <button type="button" data-tab="stats">داشبورد آماری</button>
       </nav>
       <div class="workspace-content">
         <section id="tab-league">
@@ -869,6 +910,25 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
     </section>
 
     <!-- STATS -->
+    <section id="tab-players">
+      <div class="card player-dashboard-intro">
+        <div class="eyebrow">PLAYER PERFORMANCE CENTER</div>
+        <h2>داشبورد اختصاصی بازیکنان</h2>
+        <p class="muted">عملکرد هر بازیکن فقط بر اساس نتایج همین تورنمنت محاسبه می‌شود؛ آمار لیگ، تیم‌های اختصاصی و نتایج مراحل حذفی در پروفایل هر بازیکن کنار هم نمایش داده می‌شوند.</p>
+        <div class="player-dashboard-kpis" id="playerDashboardKpis"></div>
+      </div>
+      <div class="player-dashboard-toolbar">
+        <div><h2>پروفایل و عملکرد بازیکنان</h2><p class="muted">رتبه‌بندی بر اساس امتیاز، تفاضل گل و گل زده</p></div>
+        <select id="playerDashboardSort" aria-label="مرتب‌سازی بازیکنان">
+          <option value="points">رتبهٔ لیگ</option>
+          <option value="winrate">درصد برد</option>
+          <option value="goals">بیشترین گل زده</option>
+          <option value="knockout">عملکرد حذفی</option>
+        </select>
+      </div>
+      <div id="playerDashboardCards" class="player-dashboard-grid"></div>
+    </section>
+
     <section id="tab-stats">
       <div class="card">
         <h2>آمار و ترین‌های تورنمنت</h2>
@@ -1278,6 +1338,94 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
       host.innerHTML=recommendation+odds.rows.map((p,i)=>`<div class="odds-row"><div class="odds-name">${i+1}. ${escapeHtml(p.name)}<small class="odds-top3">شانس حضور در سه نفر اول: ${p.top3Probability==null?'—':p.top3Probability.toFixed(1)+'٪'}</small></div><div class="odds-track"><div class="odds-fill" style="width:${Number(p.probability||0).toFixed(2)}%"></div></div><div class="odds-pct">${p.probability==null?'نامشخص':p.probability.toFixed(1)+'٪'}</div></div>`).join('')+'<div class="odds-foot">تخمین با میانگین گل زده و خوردهٔ بازیکنان و شبیه‌سازی پواسون؛ معیار رتبه‌بندی امتیاز، تفاضل گل و گل زده است. «شانس قهرمانی» احتمال رتبهٔ اول و «شانس سه نفر اول» احتمال قرارگرفتن در رتبه‌های اول تا سوم است. درصدها تخمینی‌اند، نه تضمین نتیجه.</div>';
     }
 
+
+    function renderPlayerDashboard(players,teams){
+      const kpis=document.getElementById('playerDashboardKpis');
+      const host=document.getElementById('playerDashboardCards');
+      const sortSelect=document.getElementById('playerDashboardSort');
+      if(!kpis||!host||!sortSelect)return;
+      const leagueById=new Map(players.map(p=>[p.id,p]));
+      const teamByOwner=new Map();
+      teams.forEach(t=>{if(!teamByOwner.has(t.owner))teamByOwner.set(t.owner,[]);teamByOwner.get(t.owner).push(t);});
+      const knockoutById=new Map(state.players.map(p=>[p.id,{played:0,wins:0,gf:0,ga:0}]));
+      const resolvePlayerId=entrant=>{
+        if(!entrant)return null;
+        if(entrant.playerId&&knockoutById.has(entrant.playerId))return entrant.playerId;
+        const owner=state.players.find(p=>p.name===entrant.sub);
+        return owner?.id||null;
+      };
+      (state.knockoutRounds||[]).forEach(round=>(round.matches||[]).forEach(match=>{
+        if(!match.a||!match.b)return;
+        const isDouble=(state.knockoutLegType||'single')==='double';
+        const leg1=match.hg!==''&&match.ag!=='';
+        const leg2=match.hg2!==''&&match.ag2!=='';
+        const complete=isDouble?leg1&&leg2:leg1;
+        if(!complete)return;
+        const aId=resolvePlayerId(match.a),bId=resolvePlayerId(match.b);
+        const a=knockoutById.get(aId),b=knockoutById.get(bId);
+        const aGoals=Number(match.hg)+(isDouble?Number(match.hg2):0);
+        const bGoals=Number(match.ag)+(isDouble?Number(match.ag2):0);
+        if(a){a.played++;a.gf+=aGoals;a.ga+=bGoals;if(match.winner&&match.winner.label===match.a.label&&match.winner.sub===match.a.sub)a.wins++;}
+        if(b){b.played++;b.gf+=bGoals;b.ga+=aGoals;if(match.winner&&match.winner.label===match.b.label&&match.winner.sub===match.b.sub)b.wins++;}
+      }));
+      const rows=state.players.map(p=>{
+        const league=leagueById.get(p.id)||{mp:0,w:0,d:0,l:0,gf:0,ga:0,gd:0,pts:0};
+        const ko=knockoutById.get(p.id)||{played:0,wins:0,gf:0,ga:0};
+        const owned=(teamByOwner.get(p.name)||[]).slice().sort((a,b)=>b.pts-a.pts||b.gd-a.gd||b.gf-a.gf);
+        const winRate=league.mp?league.w/league.mp*100:0;
+        return{...p,league,ko,owned,winRate,scoreRate:league.mp?league.pts/(league.mp*3)*100:0};
+      });
+      const totalMatches=rows.reduce((n,p)=>n+p.league.mp,0)/2;
+      const totalWins=rows.reduce((n,p)=>n+p.league.w,0);
+      const leader=rows.slice().sort((a,b)=>b.league.pts-a.league.pts||b.league.gd-a.league.gd)[0];
+      kpis.innerHTML=`
+        <div class="player-kpi"><strong>${rows.length.toLocaleString('fa-IR')}</strong><span>بازیکن حاضر</span></div>
+        <div class="player-kpi"><strong>${teams.length.toLocaleString('fa-IR')}</strong><span>تیم ثبت‌شده</span></div>
+        <div class="player-kpi"><strong>${Math.round(totalMatches).toLocaleString('fa-IR')}</strong><span>مسابقهٔ لیگ ثبت‌شده</span></div>
+        <div class="player-kpi"><strong>${leader?escapeHtml(leader.name):'—'}</strong><span>صدرنشین فعلی · ${leader?leader.league.pts+' امتیاز':'بدون نتیجه'}</span></div>`;
+      const mode=sortSelect.value;
+      const sorted=rows.slice().sort((a,b)=>{
+        if(mode==='winrate')return b.winRate-a.winRate||b.league.pts-a.league.pts;
+        if(mode==='goals')return b.league.gf-a.league.gf||b.league.gd-a.league.gd;
+        if(mode==='knockout')return b.ko.wins-a.ko.wins||b.ko.played-a.ko.played;
+        return b.league.pts-a.league.pts||b.league.gd-a.league.gd||b.league.gf-a.league.gf;
+      });
+      if(!rows.length){host.innerHTML='<div class="empty-hub"><h3>هنوز بازیکنی ثبت نشده است</h3><p class="muted">بازیکنان را در تنظیمات تورنمنت تعریف کن.</p></div>';return;}
+      host.innerHTML=sorted.map((p,index)=>{
+        const best=p.owned[0];
+        const place=index===0?'rank-gold':index===1?'rank-silver':index===2?'rank-bronze':'';
+        const goalsPerGame=p.league.mp?(p.league.gf/p.league.mp).toFixed(2):'۰';
+        const cleanSheetHint=p.league.mp?(p.league.ga/p.league.mp).toFixed(2):'۰';
+        return `<article class="player-profile-card">
+          <div class="player-profile-head">
+            <div class="player-rank ${place}">${String(index+1).padStart(2,'0')}</div>
+            <div class="player-profile-name"><h3>${escapeHtml(p.name)}</h3><span>${p.owned.length.toLocaleString('fa-IR')} تیم در این تورنمنت</span></div>
+            <div class="player-points"><strong>${p.league.pts.toLocaleString('fa-IR')}</strong><small>امتیاز لیگ</small></div>
+          </div>
+          <div class="player-performance-bar"><i style="width:${Math.max(0,Math.min(100,p.scoreRate))}%"></i></div>
+          <div class="player-profile-stats">
+            <div><strong>${p.league.mp}</strong><span>بازی</span></div>
+            <div><strong>${p.league.w}</strong><span>برد</span></div>
+            <div><strong>${p.league.d}</strong><span>مساوی</span></div>
+            <div><strong>${p.league.l}</strong><span>باخت</span></div>
+            <div><strong>${p.league.gf}</strong><span>گل زده</span></div>
+            <div><strong>${p.league.ga}</strong><span>گل خورده</span></div>
+            <div><strong>${p.league.gd>0?'+':''}${p.league.gd}</strong><span>تفاضل</span></div>
+            <div><strong>${p.winRate.toFixed(0)}٪</strong><span>درصد برد</span></div>
+          </div>
+          <div class="player-extra-stats">
+            <span>میانگین گل زده: <b>${goalsPerGame}</b></span>
+            <span>میانگین گل خورده: <b>${cleanSheetHint}</b></span>
+            <span>حذفی: <b>${p.ko.wins} برد از ${p.ko.played} بازی</b></span>
+          </div>
+          <div class="player-owned-teams">
+            <div class="player-owned-title">عملکرد تیم‌ها</div>
+            ${p.owned.length?p.owned.map(t=>`<div class="owned-team-row"><span>${escapeHtml(t.teamName)}</span><span>${t.mp} بازی</span><b>${t.pts} امتیاز</b><span>تفاضل ${t.gd>0?'+':''}${t.gd}</span></div>`).join(''):'<span class="muted">هنوز نتیجه‌ای برای تیم‌های این بازیکن ثبت نشده است.</span>'}
+          </div>
+        </article>`;
+      }).join('');
+    }
+
     function renderAll() {
       const focused=document.activeElement,focusData=focused&&focused.dataset?{cls:['league-score','ko-score','player-name-input','team-name-input'].find(c=>focused.classList.contains(c)),mid:focused.dataset.mid,r:focused.dataset.r,m:focused.dataset.m,f:focused.dataset.f,pidx:focused.dataset.pidx,start:typeof focused.selectionStart==='number'?focused.selectionStart:null,end:typeof focused.selectionEnd==='number'?focused.selectionEnd:null}:null;
       const sug = suggestedTeamsPerPlayer(state.playerCount);
@@ -1461,6 +1609,7 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
       `;
 
       renderChampionshipOdds();
+      renderPlayerDashboard(players,teams);
       saveState();
       if(focusData?.cls){
         let selector='.'+focusData.cls;
@@ -1569,6 +1718,8 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
       persistWorkspace(true);renderAll();renderTournamentDashboard();showAppView('workspace');
       switchWorkspaceTab(state.mode==='knockout'?'bracket':'fixtures');
     }
+
+    document.getElementById('playerDashboardSort').addEventListener('change',()=>renderAll());
     document.querySelectorAll('.workspace-nav button[data-tab]').forEach(btn=>btn.addEventListener('click',()=>switchWorkspaceTab(btn.dataset.tab)));
     document.querySelectorAll('[data-app-view]').forEach(btn=>btn.addEventListener('click',()=>{
       const view=btn.dataset.appView;
