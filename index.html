@@ -424,7 +424,7 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
 .app-screen{display:none;min-height:62vh}.app-screen.active{display:block}
 .app-main{max-width:1420px;margin:24px auto;padding:0 clamp(12px,2.4vw,34px) 72px}
 .app-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px clamp(14px,3vw,38px)!important}
-.brand>span:first-child{font-size:1.12rem;letter-spacing:.02em}.brand small{font-size:.62em;letter-spacing:.18em;color:var(--accent);margin-right:5px}
+.brand>span:first-child{font-size:1.12rem;letter-spacing:.02em}.brand-mark{display:flex;align-items:center;gap:7px}.brand-mark svg{width:30px;height:30px;color:var(--accent)}.brand small{font-size:.62em;letter-spacing:.18em;color:var(--accent);margin-right:5px}
 .global-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .global-nav button{padding:9px 15px;border-radius:11px}
 .global-nav button.active{background:linear-gradient(115deg,var(--accent),var(--accent-2));color:#08131d;border:0}
@@ -439,7 +439,7 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#176fae;--accent
 .hero-visual{width:250px;height:220px;position:relative;flex:0 0 250px;margin:0 4%}
 .hero-ring{position:absolute;border:1px solid rgba(39,224,208,.3);border-radius:50%;inset:8px 20px;transform:rotate(-28deg) scaleY(.53)}
 .hero-ring-two{inset:20px 4px;border-color:rgba(197,255,74,.24);transform:rotate(38deg) scaleY(.55)}
-.hero-ball{position:absolute;inset:0;display:grid;place-items:center;font-size:6.5rem;filter:drop-shadow(0 15px 25px rgba(0,0,0,.4));animation:arenaFloat 5s ease-in-out infinite}
+.hero-ball{position:absolute;inset:0;display:block;width:100%;height:100%;padding:65px;filter:drop-shadow(0 15px 25px rgba(0,0,0,.4));animation:arenaFloat 5s ease-in-out infinite}.hero-ball-svg{overflow:visible}
 .hero-orbit{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 22px var(--accent)}
 .orbit-a{top:28px;right:42px}.orbit-b{bottom:35px;left:28px;background:var(--accent-2);box-shadow:0 0 20px var(--accent-2)}
 .hero-visual-caption{position:absolute;bottom:-3px;left:50%;transform:translateX(-50%);font-size:.57rem;letter-spacing:.2em;color:#7d91aa;white-space:nowrap}
@@ -936,7 +936,7 @@ html[data-appearance-mode="light"] .celebration-footer{color:#61738a}
 <body>
   <header class="app-header">
     <div class="brand">
-      <span>⚽ FIFA PS5 <small>ARENA</small></span>
+      <span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 10 7 5-3 8h-8l-3-8zM20 10l-6 5m13 0 6 5m-9 3 4 8m-12-8-4 8m-7-11 9-5m9 5 9-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M20 10 27 15 24 23 16 23 13 15Z" fill="currentColor" opacity=".35"/></svg> FIFA PS5 <small>ARENA</small></span>
       <span class="badge">TOURNAMENT MANAGER</span>
     </div>
     <div class="global-nav">
@@ -959,7 +959,7 @@ html[data-appearance-mode="light"] .celebration-footer{color:#61738a}
         </div>
         <div class="hero-visual" aria-hidden="true">
           <div class="hero-ring hero-ring-one"></div><div class="hero-ring hero-ring-two"></div>
-          <div class="hero-ball">⚽</div><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+          <svg class="hero-ball hero-ball-svg" viewBox="0 0 160 160" aria-hidden="true"><defs><radialGradient id="heroBallGrad" cx="32%" cy="24%"><stop stop-color="#fff"/><stop offset=".72" stop-color="#dbe5ef"/><stop offset="1" stop-color="#718096"/></radialGradient></defs><circle cx="80" cy="80" r="67" fill="url(#heroBallGrad)" stroke="#fff" stroke-width="3"/><g fill="#111827"><path d="m80 48 19 14-7 23H68l-7-23zM80 13l15 9-5 19-10 9-10-9-5-19zM21 49l19-5 18 12-7 20-22 4-13-14zM139 49l-19-5-18 12 7 20 22 4 13-14zM47 121l4-22 21-8 8 13-8 23-18 7zM113 121l-4-22-21-8-8 13 8 23 18 7z"/></g></svg><div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
           <div class="hero-visual-caption">MATCH DAY / READY</div>
         </div>
       </div>
