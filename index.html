@@ -352,8 +352,15 @@
           <div>
             <label>نوع بازی لیگ</label>
             <select id="leagueTypeSelect">
-              <option value="single" selected>رفت (تک‌دور)</option>
+              <option value="single" selected>تک‌دور</option>
               <option value="double">رفت و برگشت</option>
+            </select>
+          </div>
+          <div>
+            <label>نوع بازی حذفی</label>
+            <select id="knockoutTypeSelect">
+              <option value="single" selected>تک‌بازی</option>
+              <option value="double">رفت و برگشت (مجموع دو نتیجه)</option>
             </select>
           </div>
         </div>
@@ -496,9 +503,9 @@
       const intraPlayerPairs = P * ((T * (T - 1)) / 2);
       const baseLeague = Math.max(0, totalPairs - intraPlayerPairs);
       const leagueMatches = state.leagueType === 'double' ? baseLeague * 2 : baseLeague;
-      const knockoutDirect = Math.max(0, N - 1); // حذفی مستقیم روی کل تیم‌ها
+      const knockoutDirect = Math.max(0, N - 1) * (state.knockoutLegType === 'double' ? 2 : 1); // احتساب دو بازی هر مرحله
       const qualifiers = Math.min(state.qualifiers, N);
-      const hybridKnockout = qualifiers >= 2 ? qualifiers - 1 : 0;
+      const hybridKnockout = qualifiers >= 2 ? (qualifiers - 1) * (state.knockoutLegType === 'double' ? 2 : 1) : 0;
       const hybridMatches = leagueMatches + hybridKnockout;
 
       const fmtTime = (m) => {
@@ -527,6 +534,7 @@
       return {
         mode: 'hybrid',
         leagueType: 'single',
+        knockoutLegType: 'single',
         qualifiers: 4,
         playerCount,
         teamsPerPlayer: tpp,
@@ -830,6 +838,7 @@
       });
       document.getElementById('qualifiersSelect').value = String(state.qualifiers);
       document.getElementById('leagueTypeSelect').value = state.leagueType;
+      document.getElementById('knockoutTypeSelect').value = state.knockoutLegType || 'single';
 
       const container = document.getElementById('playersContainer');
       container.innerHTML = '';
@@ -910,7 +919,7 @@
             const aLabel = m.a ? m.a.label : 'در انتظار...';
             const bLabel = m.b ? m.b.label : 'در انتظار...';
             const canEdit = m.a && m.b && !m.a.isBye && !m.b.isBye;
-            const isDouble = state.leagueType === 'double';
+            const isDouble = (state.knockoutLegType || 'single') === 'double';
             const hasLeg1 = m.hg !== '' && m.ag !== '';
             const hasLeg2 = m.hg2 != null && m.ag2 != null && m.hg2 !== '' && m.ag2 !== '';
             const aggregateA = isDouble && hasLeg1 && hasLeg2 ? Number(m.hg) + Number(m.hg2) : Number(m.hg);
@@ -1048,6 +1057,7 @@
       };
     });
     document.getElementById('qualifiersSelect').onchange = e => { state.qualifiers = Number(e.target.value); renderAll(); };
+    document.getElementById('knockoutTypeSelect').onchange=e=>{state.knockoutLegType=e.target.value;renderAll();};
     document.getElementById('leagueTypeSelect').onchange=e=>{
       if(state.leagueArchived&&(state.leagueArchiveMatches||[]).length){alert('مرحلهٔ لیگ بایگانی شده است. برای تغییر رفت‌وبرگشت، برنامهٔ لیگ تازه بسازید.');e.target.value=state.leagueType;return;}
       state.leagueType=e.target.value;
@@ -1072,7 +1082,7 @@
         const r = Number(e.target.dataset.r), mIdx = Number(e.target.dataset.m), f = e.target.dataset.f;
         const match = state.knockoutRounds[r].matches[mIdx];
         match[f] = e.target.value === '' ? '' : Math.max(0, Number(e.target.value));
-        const doubleLeg=state.leagueType==='double';
+        const doubleLeg=(state.knockoutLegType||'single')==='double';
         const firstComplete=match.hg!==''&&match.ag!=='';
         const secondComplete=match.hg2!=null&&match.ag2!=null&&match.hg2!==''&&match.ag2!=='';
         const ready=doubleLeg?firstComplete&&secondComplete:firstComplete;
@@ -1158,6 +1168,7 @@
         const parsed = JSON.parse(await file.text());
         state = { ...createDefaultState(), ...parsed };
         state.leagueArchiveMatches ||= [];
+        state.knockoutLegType ||= 'single';
         state.leagueScheduledTotal ||= (state.leagueArchiveMatches.length + (state.leagueMatches || []).length);
         state.leagueArchived = Boolean(state.leagueArchived);
         renderAll();
