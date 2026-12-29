@@ -913,8 +913,8 @@
             const isDouble = state.leagueType === 'double';
             const hasLeg1 = m.hg !== '' && m.ag !== '';
             const hasLeg2 = m.hg2 !== '' && m.ag2 !== '';
-            const aggregateA = isDouble && hasLeg1 && hasLeg2 ? Number(m.hg) + Number(m.ag2) : Number(m.hg);
-            const aggregateB = isDouble && hasLeg1 && hasLeg2 ? Number(m.ag) + Number(m.hg2) : Number(m.ag);
+            const aggregateA = isDouble && hasLeg1 && hasLeg2 ? Number(m.hg) + Number(m.hg2) : Number(m.hg);
+            const aggregateB = isDouble && hasLeg1 && hasLeg2 ? Number(m.ag) + Number(m.ag2) : Number(m.ag);
             const isDraw = canEdit && (isDouble ? hasLeg1 && hasLeg2 && aggregateA === aggregateB : hasLeg1 && aggregateA === aggregateB);
             const aLeg2 = m.hg2 ?? '', bLeg2 = m.ag2 ?? '';
             const aWin = m.winner && m.a && m.winner.label === m.a.label && m.winner.sub === m.a.sub;
@@ -1076,8 +1076,8 @@
         const firstComplete=match.hg!==''&&match.ag!=='';
         const secondComplete=match.hg2!==''&&match.ag2!=='';
         const ready=doubleLeg?firstComplete&&secondComplete:firstComplete;
-        const totalA=doubleLeg?Number(match.hg)+Number(match.ag2):Number(match.hg);
-        const totalB=doubleLeg?Number(match.ag)+Number(match.hg2):Number(match.ag);
+        const totalA=doubleLeg?Number(match.hg)+Number(match.hg2):Number(match.hg);
+        const totalB=doubleLeg?Number(match.ag)+Number(match.ag2):Number(match.ag);
         if(ready&&totalA>totalB){match.winner=match.a;match.penA='';match.penB='';}
         else if(ready&&totalB>totalA){match.winner=match.b;match.penA='';match.penB='';}
         else if(ready&&match.penA!==''&&match.penB!==''&&Number(match.penA)!==Number(match.penB))match.winner=Number(match.penA)>Number(match.penB)?match.a:match.b;
