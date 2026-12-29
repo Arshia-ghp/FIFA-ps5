@@ -331,6 +331,39 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
 @media(max-width:700px){body{background-attachment:scroll}header{padding:8px 10px;background:rgba(7,11,19,.96)}main{margin:10px auto;padding:0 9px 34px}.card{padding:12px;margin-bottom:10px;border-radius:14px}.card:after{right:12px;width:48px}.toolbar{align-items:flex-start}.mode-pills{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mode-pill{padding:10px 8px}.stat-box{padding:11px}.match-card{padding:9px}.ko-card{padding:9px}.bracket{padding-bottom:12px;scroll-snap-type:x proximity}.round{scroll-snap-align:start;flex-basis:min(82vw,300px);width:min(82vw,300px);min-width:min(82vw,300px)}.ko-row{align-items:center}.ko-meta strong{font-size:.78rem}.ko-inputs input{width:39px;min-width:39px}.ui-scale-controls{gap:6px}.ui-scale-controls button{min-width:36px;padding:7px 9px}table{min-width:510px}}
 @media(max-width:390px){.mode-pills{grid-template-columns:1fr}.mode-pill{display:grid;grid-template-columns:1fr auto;align-items:center}.mode-sub{grid-column:1/3}.grid-2,.players-grid{grid-template-columns:1fr}.round{flex-basis:86vw;width:86vw;min-width:86vw}}
 
+/* Phones with Chrome "Desktop site" enabled still need a touch-first layout.
+   Coarse-pointer targets the physical interaction mode, not the emulated CSS viewport. */
+@media(hover:none) and (pointer:coarse) and (orientation:portrait){
+  header{position:sticky;top:0;padding:10px 12px;display:block}
+  .brand{font-size:1rem;margin-bottom:8px}
+  nav{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:7px;padding-bottom:5px}
+  nav button{flex:0 0 auto;font-size:.88rem;padding:9px 13px}
+  main{width:100%;max-width:none;margin:12px auto;padding:0 10px 40px}
+  .card{padding:14px;margin-bottom:12px;border-radius:15px}
+  h2{font-size:1.12rem}h3{font-size:1rem}
+  .muted{font-size:.86rem}
+  .grid-2,.players-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mode-pills{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .mode-pill{padding:11px 9px}
+  .bracket{display:flex;flex-direction:column;overflow-x:visible;overflow-y:visible;gap:16px;width:100%;padding:4px 0}
+  .round{flex:1 1 auto;width:100%;min-width:0;max-width:none}
+  .round .ko-card{width:100%}
+  .ko-row{gap:8px;padding:8px}
+  .ko-meta strong{font-size:.92rem}
+  .ko-inputs input{width:48px;min-width:48px}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  table{min-width:540px}
+}
+@media(hover:none) and (pointer:coarse) and (orientation:portrait) and (max-width:520px){
+  .grid-2,.players-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mode-pills{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mode-pill{min-height:76px}
+  .ko-row{align-items:center}
+  .ko-inputs input{width:42px;min-width:42px}
+}
+
+
 </style>
 </head>
 <body>
