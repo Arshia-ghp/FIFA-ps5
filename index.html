@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لیگ فیفا PS5 — مدیریت لیگ، حذفی و ترکیبی</title>
+  <title>FIFA PS5 Arena | مدیریت حرفه‌ای تورنمنت‌ها</title>
+  <meta name="description" content="ساخت و مدیریت تورنمنت‌های مستقل FIFA PS5؛ لیگ، حذفی، آمار و ذخیره‌سازی خصوصی روی دستگاه." />
+  <meta name="theme-color" content="#070b13" />
   <style>
     :root {
       --bg: #0b1020;
@@ -1372,7 +1374,7 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
         </div>
       `).join('') : (state.leagueArchived
         ? '<div class="empty">مرحلهٔ لیگ بایگانی شده است؛ نتایج ثبت‌شده و جدول حفظ شده‌اند و بازی‌های باقی‌مانده از فهرست فعال حذف شده‌اند.</div>'
-        : '<div class="empty">هنوز برنامه‌ای ساخته نشده است. از تب تنظیمات روی «ساخت برنامه و قرعه‌کشی» بزنید.</div>');
+        : '<div class="empty">هنوز مسابقه‌ای ساخته نشده است. به فهرست تورنمنت‌ها برگرد و یک تورنمنت جدید بساز.</div>');
 
       const bContainer = document.getElementById('bracketContainer');
       bContainer.innerHTML = state.knockoutRounds.length ? state.knockoutRounds.map((r, rIdx) => `
@@ -1477,6 +1479,12 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
 
     function modeLabel(mode){return mode==='league'?'لیگ':mode==='knockout'?'حذفی':'ترکیبی';}
     function tournamentProgress(data){
+      if(data.mode==='knockout'){
+        const teams=(data.players||[]).reduce((n,p)=>n+(p.teams||[]).length,0);
+        const total=Math.max(0,teams-1);
+        const played=(data.knockoutRounds||[]).flatMap(r=>r.matches||[]).filter(m=>Boolean(m.winner)).length;
+        return{played,total,percent:total?Math.min(100,Math.round(played/total*100)):0,remaining:Math.max(0,total-played)};
+      }
       const matches=[...(data.leagueArchiveMatches||[]),...(data.leagueMatches||[])];
       const played=matches.filter(m=>m.homeGoals!==''&&m.awayGoals!=='').length;
       const total=Number(data.leagueScheduledTotal)||matches.length;
@@ -1495,13 +1503,13 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
       }else{
         list.innerHTML=all.slice().sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt)).map(t=>{
           const p=tournamentProgress(t.data),date=new Date(t.updatedAt||t.createdAt).toLocaleDateString('fa-IR');
-          const status=t.data.leagueArchived?'لیگ بایگانی‌شده':p.remaining===0&&p.total>0?'مسابقات لیگ کامل':'در جریان';
+          const status=t.data.leagueArchived?'لیگ بایگانی‌شده':p.total===0?'آمادهٔ شروع':p.remaining===0?'مسابقات کامل':'در جریان';
           const count=t.data.players?.length||0,teams=(t.data.players||[]).reduce((n,x)=>n+(x.teams?.length||0),0);
           return `<article class="tournament-card">
             <div class="tournament-card-top"><div><h3>${escapeHtml(t.title)}</h3><div class="tournament-meta">${modeLabel(t.data.mode)} · ${count.toLocaleString('fa-IR')} بازیکن · ${teams.toLocaleString('fa-IR')} تیم</div></div><span class="tournament-status">${status}</span></div>
             <div class="tournament-progress"><i style="width:${p.percent}%"></i></div>
             <div class="tournament-card-bottom"><span>${p.played.toLocaleString('fa-IR')} از ${p.total.toLocaleString('fa-IR')} بازی لیگ · ${p.remaining.toLocaleString('fa-IR')} باقی‌مانده</span><span>آخرین تغییر: ${date}</span></div>
-            <div class="tournament-actions"><button type="button" class="primary" data-tournament-action="open" data-tournament-id="${escapeAttr(t.id)}">ورود به تورنمنت</button><button type="button" data-tournament-action="duplicate" data-tournament-id="${escapeAttr(t.id)}">ساخت نسخهٔ مستقل</button><button type="button" class="danger" data-tournament-action="delete" data-tournament-id="${escapeAttr(t.id)}">حذف</button></div>
+            <div class="tournament-actions"><button type="button" class="primary" data-tournament-action="open" data-tournament-id="${escapeAttr(t.id)}">ورود به تورنمنت</button><button type="button" data-tournament-action="rename" data-tournament-id="${escapeAttr(t.id)}">تغییر نام</button><button type="button" data-tournament-action="duplicate" data-tournament-id="${escapeAttr(t.id)}">ساخت نسخهٔ مستقل</button><button type="button" class="danger" data-tournament-action="delete" data-tournament-id="${escapeAttr(t.id)}">حذف</button></div>
           </article>`;
         }).join('');
       }
@@ -1570,7 +1578,6 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
     }));
     document.getElementById('newTournamentHomeBtn').onclick=()=>startNewTournament(false);
     document.getElementById('newTournamentListBtn').onclick=()=>startNewTournament(false);
-    document.getElementById('emptyCreateBtn')?.addEventListener('click',()=>startNewTournament(false));
     document.getElementById('cancelCreateBtn').onclick=()=>{saveState();goHome();};
     document.getElementById('backToTournamentsBtn').onclick=goHome;
     document.getElementById('settingsBackBtn').onclick=()=>showAppView(settingsReturnView==='workspace'&&activeTournamentId?'workspace':'home');
@@ -1579,6 +1586,11 @@ html[data-appearance-mode="light"] body:before{opacity:.05}
       const btn=e.target.closest('[data-tournament-action]');if(!btn)return;
       const id=btn.dataset.tournamentId,action=btn.dataset.tournamentAction,record=workspace.tournaments.find(t=>t.id===id);if(!record)return;
       if(action==='open'){openTournament(id);return;}
+      if(action==='rename'){
+        const next=prompt('نام جدید تورنمنت را وارد کن:',record.title);
+        if(next&&next.trim()){record.title=next.trim().slice(0,70);record.updatedAt=new Date().toISOString();persistWorkspace(true);renderTournamentDashboard();}
+        return;
+      }
       if(action==='duplicate'){
         const now=new Date().toISOString(),copy={id:newLocalId(),title:record.title+' (نسخه)',data:cloneData(record.data),createdAt:now,updatedAt:now};
         workspace.tournaments.unshift(copy);persistWorkspace(true);renderTournamentDashboard();return;
