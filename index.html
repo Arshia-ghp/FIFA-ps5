@@ -621,6 +621,177 @@ html[data-appearance-mode="light"] .player-profile-stats strong,html[data-appear
 html[data-appearance-mode="light"] .player-kpi span,html[data-appearance-mode="light"] .player-profile-name span,html[data-appearance-mode="light"] .player-points small,html[data-appearance-mode="light"] .player-profile-stats span,html[data-appearance-mode="light"] .player-extra-stats{color:#56677d!important}
 @media(max-width:900px){.player-dashboard-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.player-dashboard-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.player-dashboard-toolbar{align-items:flex-start;flex-direction:column}.player-dashboard-toolbar select{width:100%}.player-profile-card{padding:12px}.owned-team-row{grid-template-columns:minmax(0,1fr) auto;gap:5px}.player-profile-stats{gap:5px}.player-profile-stats>div{padding:7px 3px}}
+
+/* ===== FINAL LIGHT MODE CONTRAST SYSTEM — palette-aware for every screen ===== */
+html[data-appearance-mode="light"]{
+  color-scheme:light;
+  --bg:#edf2f8;--panel:#ffffff;--panel-2:#e7edf5;
+  --text:#17263b;--muted:#52647a;--field:#f7faff;
+  --header-bg:rgba(248,251,255,.97);--card-bg:#ffffff;
+  --border:rgba(34,55,83,.17);--glow:rgba(24,76,120,.07);
+  background:#edf2f8!important;color:#17263b!important;
+}
+html[data-appearance-mode="light"] body,
+html[data-appearance-mode="light"] #app-home,
+html[data-appearance-mode="light"] #app-create,
+html[data-appearance-mode="light"] #app-settings,
+html[data-appearance-mode="light"] #app-workspace,
+html[data-appearance-mode="light"] .workspace-content,
+html[data-appearance-mode="light"] main{
+  background:#edf2f8!important;color:#17263b!important;
+}
+html[data-appearance-mode="light"] header,
+html[data-appearance-mode="light"] .app-header{
+  background:rgba(248,251,255,.97)!important;
+  color:#17263b!important;
+  border-color:#d8e1ec!important;
+  box-shadow:0 7px 25px rgba(21,43,70,.075)!important;
+}
+html[data-appearance-mode="light"] .card,
+html[data-appearance-mode="light"] .card:after,
+html[data-appearance-mode="light"] .ko-card,
+html[data-appearance-mode="light"] .match-card,
+html[data-appearance-mode="light"] .mode-pill,
+html[data-appearance-mode="light"] .ko-row,
+html[data-appearance-mode="light"] .stat-box,
+html[data-appearance-mode="light"] .analytics-card,
+html[data-appearance-mode="light"] .players-grid>.card,
+html[data-appearance-mode="light"] .tournament-card,
+html[data-appearance-mode="light"] .hub-metric,
+html[data-appearance-mode="light"] .workspace-heading,
+html[data-appearance-mode="light"] .player-profile-card,
+html[data-appearance-mode="light"] .local-storage-status,
+html[data-appearance-mode="light"] .empty-hub{
+  background:#fff!important;
+  color:#17263b!important;
+  border-color:#dce4ee!important;
+  box-shadow:0 6px 22px rgba(24,44,69,.055)!important;
+}
+html[data-appearance-mode="light"] h1,
+html[data-appearance-mode="light"] h2,
+html[data-appearance-mode="light"] h3,
+html[data-appearance-mode="light"] h4,
+html[data-appearance-mode="light"] p,
+html[data-appearance-mode="light"] label,
+html[data-appearance-mode="light"] th,
+html[data-appearance-mode="light"] td,
+html[data-appearance-mode="light"] .ko-meta,
+html[data-appearance-mode="light"] .side,
+html[data-appearance-mode="light"] .side strong,
+html[data-appearance-mode="light"] .tournament-card h3,
+html[data-appearance-mode="light"] .player-profile-name h3,
+html[data-appearance-mode="light"] .player-profile-stats strong,
+html[data-appearance-mode="light"] .player-owned-title,
+html[data-appearance-mode="light"] .owned-team-row>span:first-child{
+  color:#17263b!important;
+}
+html[data-appearance-mode="light"] .muted,
+html[data-appearance-mode="light"] .tournament-meta,
+html[data-appearance-mode="light"] .odds-foot,
+html[data-appearance-mode="light"] .odds-name small,
+html[data-appearance-mode="light"] .player-profile-name span,
+html[data-appearance-mode="light"] .player-points small,
+html[data-appearance-mode="light"] .player-profile-stats span,
+html[data-appearance-mode="light"] .player-extra-stats,
+html[data-appearance-mode="light"] .ko-tag,
+html[data-appearance-mode="light"] .team-num,
+html[data-appearance-mode="light"] .hero-local-note,
+html[data-appearance-mode="light"] .local-save-indicator{
+  color:#586b82!important;
+}
+html[data-appearance-mode="light"] input,
+html[data-appearance-mode="light"] select,
+html[data-appearance-mode="light"] textarea,
+html[data-appearance-mode="light"] .ui-scale-controls input[type="range"]{
+  background:#f7faff!important;color:#17263b!important;
+  border:1px solid #cbd7e5!important;box-shadow:none!important;color-scheme:light;
+}
+html[data-appearance-mode="light"] input::placeholder{color:#8492a5!important;opacity:1}
+html[data-appearance-mode="light"] input:disabled,
+html[data-appearance-mode="light"] select:disabled{background:#e8eef5!important;color:#748398!important}
+html[data-appearance-mode="light"] button:not(.primary):not(.success):not(.danger):not(.warn):not(.active){
+  background:#f1f5f9!important;color:#263951!important;
+  border:1px solid #d2dce8!important;box-shadow:none!important;
+}
+html[data-appearance-mode="light"] button:hover{border-color:var(--accent)!important}
+html[data-appearance-mode="light"] button.primary,
+html[data-appearance-mode="light"] .global-nav button.active,
+html[data-appearance-mode="light"] .workspace-nav button.active{
+  background:linear-gradient(115deg,var(--accent),var(--accent-2))!important;
+  color:#fff!important;border-color:transparent!important;
+  text-shadow:0 1px 1px rgba(0,0,0,.15);
+}
+html[data-appearance-mode="light"] button.success{background:#e7f5dd!important;color:#28620c!important;border-color:#b6d99e!important}
+html[data-appearance-mode="light"] button.warn{background:#fff4e4!important;color:#8a4b08!important;border-color:#f1d0a1!important}
+html[data-appearance-mode="light"] button.danger{background:#fff0f2!important;color:#a21d3a!important;border-color:#f2c5ce!important}
+html[data-appearance-mode="light"] .mode-pill.selected{
+  background:color-mix(in srgb,var(--accent) 9%,#fff)!important;
+  color:#17263b!important;border:1px solid var(--accent)!important;
+}
+html[data-appearance-mode="light"] .player-tag,
+html[data-appearance-mode="light"] .round-title,
+html[data-appearance-mode="light"] .ko-leg-title,
+html[data-appearance-mode="light"] .odds-pct,
+html[data-appearance-mode="light"] .stat-val,
+html[data-appearance-mode="light"] .player-kpi strong,
+html[data-appearance-mode="light"] .player-extra-stats b{
+  color:var(--accent)!important;text-shadow:none!important;
+}
+html[data-appearance-mode="light"] .badge,
+html[data-appearance-mode="light"] .tournament-status,
+html[data-appearance-mode="light"] .phase-chip{
+  background:color-mix(in srgb,var(--accent) 9%,#fff)!important;
+  color:var(--accent)!important;
+  border-color:color-mix(in srgb,var(--accent) 30%,#fff)!important;
+}
+html[data-appearance-mode="light"] .ko-leg-title,
+html[data-appearance-mode="light"] .appearance-preview,
+html[data-appearance-mode="light"] .palette-option,
+html[data-appearance-mode="light"] .draft-resume,
+html[data-appearance-mode="light"] .odds-recommendation,
+html[data-appearance-mode="light"] .player-kpi,
+html[data-appearance-mode="light"] .player-profile-stats>div,
+html[data-appearance-mode="light"] .player-rank,
+html[data-appearance-mode="light"] .owned-team-row{
+  background:#f4f7fb!important;color:#263951!important;border-color:#dce4ee!important;
+}
+html[data-appearance-mode="light"] .palette-option.active{
+  background:color-mix(in srgb,var(--accent) 8%,#fff)!important;
+  border-color:var(--accent)!important;
+}
+html[data-appearance-mode="light"] .odds-track,
+html[data-appearance-mode="light"] .tournament-progress,
+html[data-appearance-mode="light"] .player-performance-bar{
+  background:#e1e8f0!important;border-color:#d0dae6!important;
+}
+html[data-appearance-mode="light"] .ko-row.winner-row{background:#eef8e9!important;border-color:#a7cf91!important}
+html[data-appearance-mode="light"] th{background:#edf2f8!important;color:#43566e!important}
+html[data-appearance-mode="light"] td{color:#24364d!important}
+html[data-appearance-mode="light"] .hub-hero{
+  background:radial-gradient(ellipse at 78% 35%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 36%),linear-gradient(115deg,#fbfdff,#e9f0f7)!important;
+  border-color:#d2dce8!important;box-shadow:0 16px 38px rgba(30,52,78,.08)!important;
+}
+html[data-appearance-mode="light"] .hub-hero h1{color:#17263b!important}
+html[data-appearance-mode="light"] .hub-hero h1 span{color:var(--accent)!important}
+html[data-appearance-mode="light"] .hub-hero p{color:#52647a!important}
+html[data-appearance-mode="light"] .hero-visual-caption{color:#6c7e93!important}
+html[data-appearance-mode="light"] .local-storage-status strong{color:#263951!important}
+html[data-appearance-mode="light"] .workspace-heading .badge{color:var(--accent)!important}
+html[data-appearance-mode="light"] .pen-note{color:#8b5a17!important}
+html[data-appearance-mode="light"] .player-points strong{color:var(--accent)!important}
+html[data-appearance-mode="light"] .player-rank.rank-gold{color:#8a610b!important;background:#fff7df!important}
+html[data-appearance-mode="light"] .player-rank.rank-silver{color:#54657b!important;background:#eff3f8!important}
+html[data-appearance-mode="light"] .player-rank.rank-bronze{color:#965025!important;background:#fff0e6!important}
+html[data-appearance-mode="light"] .empty-hub{border-color:#c5d2e1!important}
+html[data-appearance-mode="light"] .preview-chip{color:var(--accent)!important}
+
+/* Light-mode accent colours are deliberately darkened for readable text and controls. */
+html[data-palette="cyber"][data-appearance-mode="light"]{--accent:#087f83;--accent-2:#47790a;--glow:rgba(8,127,131,.08)}
+html[data-palette="purple"][data-appearance-mode="light"]{--accent:#7135a6;--accent-2:#ad207c;--glow:rgba(113,53,166,.08)}
+html[data-palette="red"][data-appearance-mode="light"]{--accent:#bd293c;--accent-2:#b85316;--glow:rgba(189,41,60,.08)}
+html[data-palette="green"][data-appearance-mode="light"]{--accent:#347710;--accent-2:#08704d;--glow:rgba(52,119,16,.08)}
+html[data-palette="gold"][data-appearance-mode="light"]{--accent:#805600;--accent-2:#9a4d0a;--glow:rgba(128,86,0,.08)}
+html[data-palette="ice"][data-appearance-mode="light"]{--accent:#145f96;--accent-2:#4248a8;--glow:rgba(20,95,150,.08)}
 </style>
 </head>
 <body>
