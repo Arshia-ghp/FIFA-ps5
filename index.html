@@ -126,8 +126,37 @@
     .score-box input { width: 52px; text-align: center; padding: 6px; font-weight: 700; }
     .pen-note { font-size: 0.74rem; color: var(--warn); text-align: center; margin-top: 4px; }
 
+    .ko-card {
+      background: #0c1328;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ko-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .ko-row.winner-row {
+      border-color: rgba(34,197,94,0.55);
+      background: rgba(34,197,94,0.09);
+    }
+    .ko-meta { display: flex; flex-direction: column; min-width: 0; }
+    .ko-inputs { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .ko-inputs input { width: 52px; text-align: center; padding: 6px; font-weight: 700; }
+    .ko-tag { font-size: 0.72rem; color: var(--muted); }
+
     .bracket { display: flex; gap: 18px; overflow-x: auto; padding-bottom: 10px; }
-    .round { min-width: 250px; flex: 1; }
+    .round { min-width: 280px; flex: 1; }
     .round-title { text-align: center; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
 
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
@@ -319,7 +348,7 @@
           <h2 style="margin:0">نمودار حذفی (Knockout Bracket)</h2>
           <button type="button" class="primary" id="buildDirectKnockoutBtn">ساخت حذفی مستقیم از بازیکنان</button>
         </div>
-        <div class="muted" style="margin-bottom:12px">در صورت مساوی شدن در حذفی، برنده پنالتی را در کادر پنالتی وارد کنید تا به مرحله بعد صعود کند.</div>
+        <div class="muted" style="margin-bottom:12px">هر کادرِ عددی دقیقاً جلوی همان بازیکن است. در صورت مساوی شدن، پنالتیِ همان ردیف را وارد کنید.</div>
         <div class="bracket" id="bracketContainer"></div>
       </div>
     </section>
@@ -334,7 +363,7 @@
   </main>
 
   <script>
-    const STORAGE_KEY = 'fifa_ps5_league_v3';
+    const STORAGE_KEY = 'fifa_ps5_league_v4';
     const SAMPLE_TEAMS = [
       'رئال مادرید', 'منچستر سیتی', 'بایرن مونیخ', 'لیورپول',
       'اینتر', 'آرسنال', 'بارسلونا', 'پاری سن ژرمن',
@@ -680,9 +709,9 @@
             <span class="player-tag">${escapeHtml(m.homePlayerName)}</span>
           </div>
           <div class="score-box">
-            <input type="number" min="0" value="${m.homeGoals}" data-mid="${m.id}" data-side="homeGoals" class="league-score" />
+            <input type="number" min="0" value="${m.homeGoals}" data-mid="${m.id}" data-side="homeGoals" class="league-score" aria-label="گل میزبان" />
             <span>-</span>
-            <input type="number" min="0" value="${m.awayGoals}" data-mid="${m.id}" data-side="awayGoals" class="league-score" />
+            <input type="number" min="0" value="${m.awayGoals}" data-mid="${m.id}" data-side="awayGoals" class="league-score" aria-label="گل مهمان" />
           </div>
           <div class="side left">
             <strong>${escapeHtml(m.awayTeam)}</strong>
@@ -699,24 +728,40 @@
             const aLabel = m.a ? m.a.label : 'در انتظار...';
             const bLabel = m.b ? m.b.label : 'در انتظار...';
             const canEdit = m.a && m.b && !m.a.isBye && !m.b.isBye;
+            const isDraw = canEdit && m.hg !== '' && m.ag !== '' && Number(m.hg) === Number(m.ag);
+            const aWin = m.winner && m.a && m.winner.label === m.a.label;
+            const bWin = m.winner && m.b && m.winner.label === m.b.label;
             return `
-              <div class="match-card" style="grid-template-columns:1fr">
-                <div><strong>${escapeHtml(aLabel)}</strong> <span class="player-tag">${escapeHtml(m.a?.sub || '')}</span></div>
-                <div class="score-box">
-                  <input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${m.hg}" data-r="${rIdx}" data-m="${mIdx}" data-f="hg" class="ko-score" />
-                  <span>-</span>
-                  <input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${m.ag}" data-r="${rIdx}" data-m="${mIdx}" data-f="ag" class="ko-score" />
-                </div>
-                <div><strong>${escapeHtml(bLabel)}</strong> <span class="player-tag">${escapeHtml(m.b?.sub || '')}</span></div>
-                ${canEdit && m.hg !== '' && m.ag !== '' && Number(m.hg) === Number(m.ag) ? `
-                  <div class="pen-note">
-                    پنالتی:
-                    <input type="number" min="0" style="width:46px;display:inline" value="${m.penA}" data-r="${rIdx}" data-m="${mIdx}" data-f="penA" class="ko-score" />
-                    -
-                    <input type="number" min="0" style="width:46px;display:inline" value="${m.penB}" data-r="${rIdx}" data-m="${mIdx}" data-f="penB" class="ko-score" />
+              <div class="ko-card">
+                <div class="ko-row ${aWin ? 'winner-row' : ''}">
+                  <div class="ko-meta">
+                    <strong>${escapeHtml(aLabel)}</strong>
+                    <span class="player-tag">${escapeHtml(m.a?.sub || '')}</span>
                   </div>
-                ` : ''}
-                ${m.winner ? `<div class="pen-note" style="color:var(--accent-2)">برنده: ${escapeHtml(m.winner.label)}</div>` : ''}
+                  <div class="ko-inputs">
+                    <span class="ko-tag">گل</span>
+                    <input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${m.hg}" data-r="${rIdx}" data-m="${mIdx}" data-f="hg" class="ko-score" />
+                    ${isDraw ? `
+                      <span class="ko-tag">پنالتی</span>
+                      <input type="number" min="0" value="${m.penA}" data-r="${rIdx}" data-m="${mIdx}" data-f="penA" class="ko-score" />
+                    ` : ''}
+                  </div>
+                </div>
+                <div class="ko-row ${bWin ? 'winner-row' : ''}">
+                  <div class="ko-meta">
+                    <strong>${escapeHtml(bLabel)}</strong>
+                    <span class="player-tag">${escapeHtml(m.b?.sub || '')}</span>
+                  </div>
+                  <div class="ko-inputs">
+                    <span class="ko-tag">گل</span>
+                    <input type="number" min="0" ${canEdit ? '' : 'disabled'} value="${m.ag}" data-r="${rIdx}" data-m="${mIdx}" data-f="ag" class="ko-score" />
+                    ${isDraw ? `
+                      <span class="ko-tag">پنالتی</span>
+                      <input type="number" min="0" value="${m.penB}" data-r="${rIdx}" data-m="${mIdx}" data-f="penB" class="ko-score" />
+                    ` : ''}
+                  </div>
+                </div>
+                ${m.winner ? `<div class="pen-note" style="color:var(--accent-2)">صعودکننده: ${escapeHtml(m.winner.label)}</div>` : ''}
               </div>
             `;
           }).join('')}
