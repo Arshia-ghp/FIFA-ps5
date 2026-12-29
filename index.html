@@ -923,6 +923,7 @@ html[data-appearance-mode="light"] .empty-hub{background:#fff!important;color:#1
       };
     }
 
+    let state;
     function cloneData(value){return JSON.parse(JSON.stringify(value));}
     function newLocalId(){return 't_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8);}
     function normalizeTournamentData(raw){
@@ -961,8 +962,6 @@ html[data-appearance-mode="light"] .empty-hub{background:#fff!important;color:#1
     state=workspace.draft?normalizeTournamentData(workspace.draft):createDefaultState();
     let settingsReturnView='home';
 
-
-    let state;
 
     const APPEARANCE_KEY='fifa_ps5_appearance_v1';
     const PALETTES=['cyber','purple','red','green','gold','ice'];
