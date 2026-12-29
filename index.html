@@ -459,6 +459,7 @@
           teams: Array.from({ length: tpp }, (_, t) => SAMPLE_TEAMS[(i * tpp + t) % SAMPLE_TEAMS.length])
         })),
         leagueMatches: [],
+        leagueScheduledTotal: 0,
         leagueArchiveMatches: [],
         leagueArchived: false,
         knockoutRounds: []
@@ -532,8 +533,7 @@
             key: `${p.id}__${idx}`,
             playerId: p.id,
             playerName: p.name,
-            teamName: (teamName || '').trim() || `تیم ${idx + 1}`,
-            key: `${p.id}__${idx}`
+            teamName: (teamName || '').trim() || `تیم ${idx + 1}`
           });
         });
       });
@@ -569,6 +569,7 @@
       }
 
       state.leagueMatches = ordered;
+      state.leagueScheduledTotal = ordered.length;
       state.leagueArchived = false;
     }
 
@@ -866,7 +867,7 @@
       const topTeam = teams[0];
       const champion = state.knockoutRounds.at(-1)?.matches?.[0]?.winner;
       document.getElementById('statsGrid').innerHTML = `
-        <div class="stat-box"><div class="muted">بازی‌های انجام‌شده</div><div class="stat-val">${allPlayed.length} / ${allPlayed.length+state.leagueMatches.length}</div></div>
+        <div class="stat-box"><div class="muted">بازی‌های انجام‌شده</div><div class="stat-val">${allPlayed.length} / ${state.leagueScheduledTotal || allPlayed.length+state.leagueMatches.length}</div></div>
         <div class="stat-box"><div class="muted">مجموع گل‌ها</div><div class="stat-val">${totalGoals}</div></div>
         <div class="stat-box"><div class="muted">صدرنشین لیگ</div><div class="stat-val">${leader ? escapeHtml(leader.name) : '-'}</div></div>
         <div class="stat-box"><div class="muted">بهترین تیم لیگ</div><div class="stat-val">${topTeam ? escapeHtml(topTeam.teamName) : '-'}</div></div>
@@ -1048,6 +1049,7 @@
         const parsed = JSON.parse(await file.text());
         state = { ...createDefaultState(), ...parsed };
         state.leagueArchiveMatches ||= [];
+        state.leagueScheduledTotal ||= (state.leagueArchiveMatches.length + (state.leagueMatches || []).length);
         state.leagueArchived = Boolean(state.leagueArchived);
         renderAll();
       } catch {
