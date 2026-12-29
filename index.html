@@ -1040,17 +1040,26 @@ tbody tr:nth-child(even){background:rgba(255,255,255,.018)}tbody tr:hover{backgr
       `).join('') : '<div class="muted">نمودار حذفی هنوز ساخته نشده است.</div>';
 
       const allPlayed=allLeagueMatches().filter(m=>m.homeGoals!==''&&m.awayGoals!=='');
-      const played=state.leagueMatches.filter(m=>m.homeGoals!==''&&m.awayGoals!=='');
+      const totalScheduled=state.leagueScheduledTotal||allPlayed.length+state.leagueMatches.length;
+      const remainingMatches=Math.max(0,totalScheduled-allPlayed.length);
+      const completion=totalScheduled?Math.round(allPlayed.length/totalScheduled*100):0;
       const totalGoals=allPlayed.reduce((s,m)=>s+Number(m.homeGoals)+Number(m.awayGoals),0);
-      const leader = players[0];
-      const topTeam = teams[0];
-      const champion = state.knockoutRounds.at(-1)?.matches?.[0]?.winner;
+      const averageGoals=allPlayed.length?(totalGoals/allPlayed.length).toFixed(2):'۰';
+      const leader=players[0],topTeam=teams[0];
+      const champion=state.knockoutRounds.at(-1)?.matches?.[0]?.winner;
+      const biggestWin=allPlayed.reduce((best,m)=>{
+        const diff=Math.abs(Number(m.homeGoals)-Number(m.awayGoals));
+        return !best||diff>best.diff?{diff,home:m.homeTeam,away:m.awayTeam,hg:m.homeGoals,ag:m.awayGoals}:best;
+      },null);
       document.getElementById('statsGrid').innerHTML = `
-        <div class="stat-box"><div class="muted">بازی‌های انجام‌شده</div><div class="stat-val">${allPlayed.length} / ${state.leagueScheduledTotal || allPlayed.length+state.leagueMatches.length}</div></div>
-        <div class="stat-box"><div class="muted">مجموع گل‌ها</div><div class="stat-val">${totalGoals}</div></div>
-        <div class="stat-box"><div class="muted">صدرنشین لیگ</div><div class="stat-val">${leader ? escapeHtml(leader.name) : '-'}</div></div>
-        <div class="stat-box"><div class="muted">بهترین تیم لیگ</div><div class="stat-val">${topTeam ? escapeHtml(topTeam.teamName) : '-'}</div></div>
-        <div class="stat-box"><div class="muted">قهرمان حذفی</div><div class="stat-val">${champion ? escapeHtml(champion.label) : '-'}</div></div>
+        <div class="stat-box"><div class="muted">پیشرفت لیگ</div><div class="stat-val">${completion}٪</div><div class="muted">${allPlayed.length} از ${totalScheduled} مسابقه</div><div class="odds-track" style="margin-top:10px"><div class="odds-fill" style="width:${completion}%"></div></div></div>
+        <div class="stat-box"><div class="muted">بازی‌های باقی‌مانده</div><div class="stat-val">${remainingMatches}</div></div>
+        <div class="stat-box"><div class="muted">مجموع گل‌های ثبت‌شده</div><div class="stat-val">${totalGoals}</div></div>
+        <div class="stat-box"><div class="muted">میانگین گل در هر بازی</div><div class="stat-val">${averageGoals}</div></div>
+        <div class="stat-box"><div class="muted">صدرنشین فعلی لیگ</div><div class="stat-val">${leader?escapeHtml(leader.name):'-'}</div><div class="muted">${leader?leader.pts+' امتیاز · تفاضل '+leader.gd:'هنوز نتیجه‌ای ثبت نشده'}</div></div>
+        <div class="stat-box"><div class="muted">بهترین تیم از نظر امتیاز</div><div class="stat-val">${topTeam?escapeHtml(topTeam.teamName):'-'}</div><div class="muted">${topTeam?escapeHtml(topTeam.owner)+' · '+topTeam.pts+' امتیاز':''}</div></div>
+        <div class="stat-box"><div class="muted">قاطع‌ترین برد ثبت‌شده</div><div class="stat-val">${biggestWin?escapeHtml(biggestWin.home)+' '+biggestWin.hg+' - '+biggestWin.ag+' '+escapeHtml(biggestWin.away):'-'}</div><div class="muted">${biggestWin?'اختلاف '+biggestWin.diff+' گل':'هنوز مسابقه‌ای ثبت نشده'}</div></div>
+        <div class="stat-box"><div class="muted">قهرمان جام حذفی</div><div class="stat-val">${champion?escapeHtml(champion.label):'-'}</div><div class="muted">${champion?escapeHtml(champion.sub||''): 'در انتظار پایان مراحل حذفی'}</div></div>
       `;
 
       renderChampionshipOdds();
