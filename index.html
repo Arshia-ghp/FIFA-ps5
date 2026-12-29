@@ -792,6 +792,18 @@ html[data-palette="red"][data-appearance-mode="light"]{--accent:#bd293c;--accent
 html[data-palette="green"][data-appearance-mode="light"]{--accent:#347710;--accent-2:#08704d;--glow:rgba(52,119,16,.08)}
 html[data-palette="gold"][data-appearance-mode="light"]{--accent:#805600;--accent-2:#9a4d0a;--glow:rgba(128,86,0,.08)}
 html[data-palette="ice"][data-appearance-mode="light"]{--accent:#145f96;--accent-2:#4248a8;--glow:rgba(20,95,150,.08)}
+
+/* Creation wizard: tournament rules and participants are separate work steps. */
+.create-wizard-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0 16px}
+.create-wizard-tab{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 15px;border:1px solid var(--border)!important;border-radius:13px;background:var(--card-bg)!important;color:var(--muted)!important}
+.create-wizard-tab span{display:grid;place-items:center;width:27px;height:27px;border-radius:8px;background:var(--field);font-size:.68rem}
+.create-wizard-tab.active{border-color:var(--accent)!important;background:color-mix(in srgb,var(--accent) 9%,var(--card-bg))!important;color:var(--text)!important;box-shadow:0 5px 18px var(--glow)}
+.create-wizard-tab.active span{background:var(--accent);color:#07111a}
+.create-step{display:none}.create-step.active{display:block}
+.create-step-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 2px 17px}
+.create-step-actions .muted{max-width:570px}
+.create-step-back{padding-top:0}
+@media(max-width:600px){.create-wizard-tab{padding:10px 7px;font-size:.76rem;gap:6px}.create-step-actions{align-items:stretch;flex-direction:column}.create-step-actions button{width:100%}}
 </style>
 </head>
 <body>
@@ -847,6 +859,11 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#145f96;--accent
         <input id="tournamentNameInput" type="text" maxlength="70" placeholder="مثلاً جام دوستانه زمستان ۱۴۰۵" />
       </div>
 
+      <div class="create-wizard-steps" role="tablist" aria-label="مراحل ساخت تورنمنت">
+        <button type="button" class="create-wizard-tab active" data-create-step="rules" aria-selected="true"><span>01</span> قوانین تورنمنت</button>
+        <button type="button" class="create-wizard-tab" data-create-step="participants" aria-selected="false"><span>02</span> بازیکنان و تیم‌ها</button>
+      </div>
+      <div class="create-step active" id="createStepRules">
       <div class="card">
         <h2>قوانین و ساختار مسابقات</h2>
         <div class="grid-2">
@@ -919,6 +936,17 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#145f96;--accent
         </div>
       </div>
 
+
+        <div class="create-step-actions">
+          <span class="muted">بعد از تعیین قوانین، بازیکنان و تیم‌های شرکت‌کننده را وارد کن.</span>
+          <button type="button" class="primary" id="nextToParticipantsBtn">ادامه: بازیکنان و تیم‌ها ←</button>
+        </div>
+      </div>
+      <div class="create-step" id="createStepParticipants">
+        <div class="create-step-actions create-step-back">
+          <button type="button" class="ghost-btn" id="backToRulesBtn">→ بازگشت به قوانین</button>
+          <span class="muted">اطلاعات این مرحله فقط متعلق به همین تورنمنت است.</span>
+        </div>
       <div class="card">
         <div class="toolbar">
           <h3 style="margin:0">اسامی بازیکنان و تیم‌ها</h3>
@@ -927,10 +955,9 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#145f96;--accent
             <button type="button" class="primary" id="generateBtn">ساخت تورنمنت و شروع مسابقات</button>
           </div>
         </div>
-        <div class="players-grid" id="playersContainer"></div>
+
       </div>
 
-      </section>
     </div>
 
     <div id="app-settings" class="app-screen">
@@ -1930,6 +1957,19 @@ html[data-palette="ice"][data-appearance-mode="light"]{--accent:#145f96;--accent
     document.getElementById('draftResume').addEventListener('click',e=>{
       if(e.target.closest('#resumeDraftBtn'))startNewTournament(true);
     });
+
+    function switchCreateStep(step){
+      document.querySelectorAll('.create-wizard-tab').forEach(btn=>{
+        const active=btn.dataset.createStep===step;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',String(active));
+      });
+      document.getElementById('createStepRules').classList.toggle('active',step==='rules');
+      document.getElementById('createStepParticipants').classList.toggle('active',step==='participants');
+      if(step==='participants')document.getElementById('playersContainer')?.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+    document.querySelectorAll('.create-wizard-tab').forEach(btn=>btn.addEventListener('click',()=>switchCreateStep(btn.dataset.createStep)));
+    document.getElementById('nextToParticipantsBtn').onclick=()=>switchCreateStep('participants');
+    document.getElementById('backToRulesBtn').onclick=()=>switchCreateStep('rules');
+
     document.getElementById('tournamentNameInput').addEventListener('input',e=>{
       workspace.draftTitle=e.target.value;saveState();
     });
